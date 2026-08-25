@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack - Investimentos</title>
+
+    <link rel="icon" type="image/png" href="./imagem/fintrack-favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Mantenha seu common.css existente -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="./css/investimentos.css">
+    <link rel="stylesheet" href="./css/theme.css">
+<script>
+    (function(){
+        try {
+            const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}");
+            let theme = c.tema || "dark";
+            if (theme === "system") {
+                theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            }
+            document.documentElement.dataset.theme = theme;
+        } catch(e) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    })();
+</script>
+</head>
+
+<body>
+
+    <button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="dashboard">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-area">
+                <img src="./imagem/logo.png" alt="FinTrack">
+            </div>
+
+            <nav class="menu">
+
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Visão geral</span>
+                </a>
+
+                <a href="transacoes.html" class="menu-item">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    <span>Transações</span>
+                </a>
+
+                <a href="orcamento.html" class="menu-item">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Orçamento</span>
+                </a>
+
+                <a href="relatorios.html" class="menu-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Relatórios</span>
+                </a>
+
+                <a href="investimentos.html" class="menu-item active">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Investimentos</span>
+                </a>
+
+                <a href="metas.html" class="menu-item">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Metas</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="configuracoes.html" class="menu-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Configurações</span>
+                </a>
+
+                <button type="button" id="btnLogout" class="menu-item logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <span class="welcome-small">Finanças</span>
+                    <h1>Investimentos</h1>
+                </div>
+
+                <div class="user-area">
+                    <button class="notification-button" type="button" aria-label="Notificações">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+
+                    <div class="user-info">
+                        <div class="avatar">
+                            <img id="fotoUsuario" src="./imagem/user-default.svg" alt="Usuário">
+                        </div>
+
+                        <div class="user-text">
+                            <strong id="nomeTopo">Usuário</strong>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="investments-page">
+
+                <div class="page-heading">
+                    <div>
+                        <h2>Minha carteira</h2>
+                        <p>Acompanhe seus investimentos automaticamente.</p>
+                    </div>
+
+                    <button type="button" id="abrirModalInvestimento" class="btn-primary">
+                        <i class="fa-solid fa-plus"></i>
+                        Adicionar investimento
+                    </button>
+                </div>
+
+                <div class="summary-grid">
+
+                    <article class="summary-card">
+                        <div class="summary-icon green">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <div>
+                            <span>Patrimônio atual</span>
+                            <strong id="patrimonioAtual">R$ 0,00</strong>
+                        </div>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="summary-icon green">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
+                        <div>
+                            <span>Total investido</span>
+                            <strong id="totalInvestido">R$ 0,00</strong>
+                        </div>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="summary-icon blue">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <span>Rentabilidade</span>
+                            <strong id="rentabilidade" class="profit">+0,00%</strong>
+                        </div>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="summary-icon purple">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <span>Ativos</span>
+                            <strong id="totalAtivos">0</strong>
+                        </div>
+                    </article>
+
+                </div>
+
+                <section class="investments-panel">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Seus investimentos</h3>
+                            <p>Os preços atuais são atualizados automaticamente.</p>
+                        </div>
+
+                        <button type="button" id="atualizarCotacoes" class="refresh-button" title="Atualizar cotações">
+                            <i class="fa-solid fa-rotate"></i>
+                        </button>
+                    </div>
+
+                    <div id="investimentosLoading" class="loading-state">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        Carregando carteira...
+                    </div>
+
+                    <div id="tabelaInvestimentosWrapper" class="table-wrapper" style="display:none;">
+                        <table class="investments-table">
+                            <thead>
+                                <tr>
+                                    <th>Ativo</th>
+                                    <th>Tipo</th>
+                                    <th>Quantidade</th>
+                                    <th>Preço médio</th>
+                                    <th>Preço atual</th>
+                                    <th>Valor atual</th>
+                                    <th>Rentabilidade</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaInvestimentos"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="investimentosVazio" class="empty-investments" style="display:none;">
+                        <div class="empty-investments-icon">
+                            <i class="fa-solid fa-chart-column"></i>
+                        </div>
+
+                        <h3>Sua carteira está vazia</h3>
+                        <p>Adicione seu primeiro investimento para começar a acompanhar seu patrimônio.</p>
+
+                        <button type="button" id="abrirModalVazio" class="btn-primary">
+                            <i class="fa-solid fa-plus"></i>
+                            Adicionar investimento
+                        </button>
+                    </div>
+
+                </section>
+
+                <div class="investments-notice">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>
+                        As cotações são obtidas automaticamente por uma fonte de dados de mercado.
+                        O valor pode representar o último preço disponível.
+                    </span>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL INVESTIMENTO -->
+    <div class="modal-overlay" id="investimentoModal">
+
+        <div class="investment-modal">
+
+            <button type="button" class="modal-close" id="fecharModalInvestimento" aria-label="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-chart-column"></i>
+            </div>
+
+            <div class="modal-title">
+                <h2 id="tituloModalInvestimento">Adicionar investimento</h2>
+                <p id="subtituloModalInvestimento">Pesquise o ativo, confira a cotação e informe quantas cotas você possui.</p>
+            </div>
+
+            <form id="formInvestimento" autocomplete="off">
+
+                <div class="form-group">
+                    <label for="ticker">Código ou nome do ativo</label>
+
+                    <div class="input-with-icon">
+
+
+                        <div class="ticker-autocomplete">
+
+                            <input type="text" id="ticker" name="ticker" placeholder="Digite o nome ou código do ativo"
+                                autocomplete="off">
+
+                            <div id="tickerSuggestions" class="ticker-suggestions"></div>
+
+                        </div>
+
+
+                    </div>
+
+                    <div id="resultadosAtivos" class="asset-results"></div>
+
+                    <small>
+                        Você pode digitar o ticker ou o nome da empresa/fundo.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipoAtivo">Tipo de investimento</label>
+
+                    <select id="tipoAtivo">
+                        <option value="auto">Automático</option>
+                        <option value="acao">Ação</option>
+                        <option value="fii">FII</option>
+                        <option value="etf">ETF</option>
+                        <option value="bdr">BDR</option>
+                        <option value="unit">Unit</option>
+                        <option value="fi-infra">FI-Infra</option>
+                        <option value="fi-agro">FI-Agro</option>
+                        <option value="fip">FIP</option>
+                        <option value="fidc">FIDC</option>
+                    </select>
+
+                    <small id="tipoAjuda">
+                        O tipo pode ser ajustado manualmente quando necessário.
+                    </small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group compact-group">
+                    <label for="quantidade">Quantidade</label>
+
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-hashtag"></i>
+                        <input type="number" id="quantidade" min="0.0001" step="0.0001" value="1" required>
+                    </div>
+                    </div>
+
+                    <div class="form-group compact-group" id="precoCompraGroup" style="display:none;">
+                        <label for="precoCompraEdicao">Preço médio / compra</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-brazilian-real-sign"></i>
+                            <input type="number" id="precoCompraEdicao" min="0.0001" step="0.0001" placeholder="0,00">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quotePreview" class="quote-preview">
+                    <div class="quote-loading">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Digite o código ou nome do ativo para consultar a cotação.
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="button" id="cancelarInvestimento" class="btn-cancel">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" id="salvarInvestimento" class="btn-primary">
+                        <i class="fa-solid fa-check"></i>
+                        Adicionar investimento
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DE EXCLUSÃO -->
+    <div class="modal-overlay delete-overlay" id="exclusaoInvestimentoModal" aria-hidden="true">
+        <div class="delete-modal" role="dialog" aria-modal="true" aria-labelledby="tituloExclusaoInvestimento">
+            <div class="delete-icon">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h2 id="tituloExclusaoInvestimento">Excluir investimento?</h2>
+            <p id="textoExclusaoInvestimento">Essa ação removerá o investimento da sua carteira.</p>
+            <div class="delete-actions">
+                <button type="button" id="cancelarExclusaoInvestimento" class="btn-cancel">Cancelar</button>
+                <button type="button" id="confirmarExclusaoInvestimento" class="btn-danger">
+                    <i class="fa-solid fa-trash-can"></i> Excluir investimento
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE MENSAGEM -->
+    <div class="modal-overlay message-overlay" id="mensagemModal">
+
+        <div class="message-modal">
+
+            <div id="mensagemIcon" class="message-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 id="mensagemTitulo">Mensagem</h2>
+            <p id="mensagemTexto"></p>
+
+            <button type="button" id="fecharMensagem" class="btn-primary">
+                Entendi
+            </button>
+        </div>
+    </div>
+
+    <!-- Supabase primeiro -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./JS/supabase.js"></script>
+    <script src="./JS/notificacoes.js"></script>
+    <script src="./JS/preferencias.js"></script>
+    <script src="./JS/investimentos.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,667 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #08101c;
+    --background-secondary: #0b1422;
+    --card: #0e1928;
+    --card-hover: #111d2d;
+
+    --green: #00d26a;
+    --green-dark: #00b85c;
+
+    --white: #ffffff;
+    --text: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --border: rgba(255, 255, 255, 0.07);
+
+    --danger: #ff4d67;
+    --warning: #f5b942;
+    --blue: #49c2ff;
+
+    --sidebar-width: 250px;
+    --radius: 16px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+
+.dashboard {
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: var(--sidebar-width);
+    height: 100vh;
+
+    background: var(--background-secondary);
+
+    border-right: 1px solid var(--border);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 0 15px;
+
+    z-index: 1000;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: none;
+
+    transition:
+        width 0.25s ease,
+        transform 0.25s ease;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.logo-area {
+    height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 10px;
+
+    border-bottom: 1px solid var(--border);
+
+    margin-bottom: 20px;
+}
+
+.logo-area img {
+    width: 155px;
+
+    height: auto;
+
+    transition: width 0.25s ease;
+}
+
+
+/* =========================================================
+   MENU
+   ========================================================= */
+
+.menu {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.menu-item {
+    width: 100%;
+
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 0 16px;
+
+    border-radius: 10px;
+
+    color: var(--text-secondary);
+
+    white-space: nowrap;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.menu-item i {
+    width: 20px;
+
+    min-width: 20px;
+
+    text-align: center;
+
+    font-size: 16px;
+}
+
+.menu-item:hover {
+    background: var(--card-hover);
+
+    color: var(--white);
+}
+
+.menu-item.active {
+    background: var(--green);
+
+    color: #04150d;
+}
+
+.menu-item.active:hover {
+    background: var(--green);
+}
+
+
+/* =========================================================
+   PARTE INFERIOR DA SIDEBAR
+   ========================================================= */
+
+.sidebar-bottom {
+    margin-top: auto;
+
+    padding: 15px 0;
+
+    border-top: 1px solid var(--border);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+.logout {
+    width: 100%;
+
+    min-height: 48px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #ff7b8d;
+
+    padding: 0 16px;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    transition: 0.2s;
+}
+
+.logout:hover {
+    background: rgba(255, 77, 103, 0.08);
+
+    color: var(--danger);
+}
+
+.logout i {
+    width: 20px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   SIDEBAR COLLAPSED
+   ========================================================= */
+
+.sidebar.collapsed {
+    width: 78px;
+}
+
+.sidebar.collapsed .logo-area img {
+    width: 42px;
+}
+
+.sidebar.collapsed .menu-item span,
+.sidebar.collapsed .logout span {
+    display: none;
+}
+
+.sidebar.collapsed .menu-item,
+.sidebar.collapsed .logout {
+    justify-content: center;
+
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+
+/* =========================================================
+   BOTÃO MENU
+   ========================================================= */
+
+.menu-toggle {
+    position: fixed;
+
+    top: 18px;
+    left: 18px;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 10px;
+
+    background: var(--card-hover);
+
+    color: var(--white);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+
+    z-index: 3000;
+
+    transition:
+        left 0.25s ease,
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.menu-toggle:hover {
+    background: #172537;
+
+    color: var(--green);
+}
+
+
+
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+.main-content {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    min-width: 0;
+}
+
+/* =========================================================
+   TOPBAR — PADRÃO FINTRACK
+   ========================================================= */
+.topbar {
+    min-height: 100px;
+    padding: 0 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8, 16, 28, 0.92);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.topbar > div:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Reserva espaço para o botão do menu sem sobrepor o título */
+@media (min-width: 851px) {
+    .topbar > div:first-child {
+        padding-left: 58px;
+    }
+}
+
+.welcome-small {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.topbar h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-shrink: 0;
+}
+
+.notification,
+.notification-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.notification:hover,
+.notification-button:hover {
+    color: var(--white);
+    background: var(--card-hover);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.user-text {
+    min-width: 0;
+    max-width: 180px;
+}
+
+.user-info img,
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.user-info div,
+.user-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.user-info strong,
+.user-text strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.user-info small,
+.user-text small,
+.user-text span {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+@media (max-width: 850px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content,
+    .sidebar.collapsed ~ .main-content {
+        margin-left: 0;
+    }
+
+    .topbar {
+        min-height: 90px;
+        padding: 0 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .topbar {
+        align-items: center;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .user-info div {
+        display: none;
+    }
+
+    .user-area {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        min-height: 82px;
+        padding: 0 15px;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .notification {
+        width: 38px;
+        height: 38px;
+    }
+
+    .user-info img {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+
+/* =========================================================
+   TEMAS / PREFERÊNCIAS GLOBAIS
+========================================================= */
+html[data-theme="light"] {
+    --background:#f4f7fb;
+    --background-secondary:#ffffff;
+    --card:#ffffff;
+    --card-hover:#eef3f8;
+    --white:#172033;
+    --text:#263246;
+    --text-secondary:#5d6b80;
+    --text-muted:#7b8798;
+    --border:rgba(20,35,55,.10);
+}
+html[data-theme="light"] body{background:var(--background);color:var(--text)}
+html[data-theme="light"] .topbar{background:rgba(244,247,251,.92)}
+html[data-theme="light"] .menu-toggle{box-shadow:0 4px 16px rgba(20,35,55,.08)}
+html[data-theme="light"] .sidebar{box-shadow:3px 0 20px rgba(20,35,55,.04)}
+html[data-animations="false"] *,html[data-animations="false"] *::before,html[data-animations="false"] *::after{
+    transition:none!important;
+    animation:none!important;
+    scroll-behavior:auto!important;
+}
+
+/* =========================================================
+   TEMA CLARO - FINTRACK
+========================================================= */
+html[data-theme="light"] {
+    --background: #f4f7fb;
+    --background-secondary: #ffffff;
+    --card: #ffffff;
+    --card-hover: #f0f4f8;
+
+    --white: #172033;
+    --text: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+
+    --border: rgba(15, 23, 42, 0.09);
+
+    --danger: #e54861;
+    --warning: #c78a17;
+    --blue: #1687bd;
+}
+
+html[data-theme="light"] body {
+    background: var(--background);
+    color: var(--text);
+}
+
+html[data-theme="light"] .sidebar {
+    background: var(--background-secondary);
+    border-right-color: var(--border);
+}
+
+html[data-theme="light"] .logo-area {
+    border-bottom-color: var(--border);
+}
+
+html[data-theme="light"] .menu-item {
+    color: #64748b;
+}
+
+html[data-theme="light"] .menu-item:hover,
+html[data-theme="light"] .menu-item.active {
+    color: var(--green);
+    background: rgba(0, 210, 106, .08);
+}
+
+html[data-theme="light"] .topbar {
+    border-bottom-color: var(--border);
+}
+
+html[data-theme="light"] .notification-button,
+html[data-theme="light"] .user-info {
+    background: var(--card);
+    border-color: var(--border);
+}
+
+html[data-theme="light"] .notification-button {
+    color: #64748b;
+}
+
+html[data-theme="light"] .notification-button:hover {
+    color: var(--green);
+    background: var(--card-hover);
+}
+
+html[data-theme="light"] .menu-toggle {
+    background: var(--card);
+    color: #475569;
+    border-color: var(--border);
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+    background: #f8fafc;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+    color: #94a3b8;
+}
+
+html[data-theme="light"] .modal-overlay {
+    background: rgba(15, 23, 42, .35);
+}
+
+html[data-theme="light"] .card,
+html[data-theme="light"] .panel {
+    background: var(--card);
+    border-color: var(--border);
+}
+
+html[data-theme="light"] {
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+/* Modo privacidade */
+html[data-privacy="true"] .privacy-value,
+html[data-privacy="true"] .money-value {
+    filter: blur(7px);
+    user-select: none;
+}
+
+/* Desativar animações */
+html[data-animations="false"] *,
+html[data-animations="false"] *::before,
+html[data-animations="false"] *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+}

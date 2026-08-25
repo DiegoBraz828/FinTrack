@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack - Planos</title>
+    <link rel="icon" type="image/png" href="./imagem/fintrack-favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        (function () { try { const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}"); let t = c.tema || "dark"; if (t === "system") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; document.documentElement.dataset.theme = t; } catch (e) { document.documentElement.dataset.theme = "dark"; } })();
+    </script>
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/planos.css">
+    <link rel="stylesheet" href="./css/theme.css">
+</head>
+
+<body>
+    <button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menu"><i
+            class="fa-solid fa-bars"></i></button>
+    <div class="dashboard">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-area"><img src="./imagem/logo.png" alt="FinTrack"></div>
+            <nav class="menu">
+                <a href="dashboard.html" class="menu-item"><i class="fa-solid fa-chart-line"></i><span>Visão
+                        geral</span></a>
+                <a href="transacoes.html" class="menu-item"><i
+                        class="fa-solid fa-arrow-right-arrow-left"></i><span>Transações</span></a>
+                <a href="orcamento.html" class="menu-item"><i class="fa-solid fa-wallet"></i><span>Orçamento</span></a>
+                <a href="relatorios.html" class="menu-item"><i
+                        class="fa-solid fa-chart-pie"></i><span>Relatórios</span></a>
+                <a href="investimentos.html" class="menu-item"><i
+                        class="fa-solid fa-chart-column"></i><span>Investimentos</span></a>
+                <a href="metas.html" class="menu-item"><i class="fa-solid fa-bullseye"></i><span>Metas</span></a>
+            </nav>
+            <div class="sidebar-bottom"><a href="configuracoes.html" class="menu-item"><i
+                        class="fa-solid fa-gear"></i><span>Configurações</span></a><button id="btnLogout" class="logout"
+                    type="button"><i class="fa-solid fa-right-from-bracket"></i><span>Sair</span></button></div>
+        </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="welcome-small">FinTrack</p>
+                    <h1>Planos</h1>
+                </div>
+                <div class="user-area">
+                    <div class="notification"><i class="fa-regular fa-bell"></i></div>
+                    <div class="user-info"><img src="./imagem/user-default.svg" alt="Usuário">
+                        <div class="user-text"><strong id="nomeUsuario">Usuário</strong></div>
+                    </div>
+                </div>
+            </header>
+            <section class="plan-page">
+                <div class="plan-hero">
+                    <div><span class="plan-badge"><i class="fa-solid fa-sparkles"></i> Escolha seu plano</span>
+                        <h2>Mais inteligência para suas finanças.</h2>
+                        <p>Comece grátis e faça upgrade quando quiser. O plano Pro libera recursos premium sem alterar o
+                            que você já usa no FinTrack.</p>
+                    </div>
+                </div>
+                <div class="plan-grid">
+                    <article class="plan-card">
+                        <div class="plan-name">Free</div>
+                        <div class="plan-price">R$ 0 <small>/ mês</small></div>
+                        <p class="plan-description">Para organizar sua vida financeira manualmente.</p>
+                        <ul class="plan-features">
+                            <li><i class="fa-solid fa-check"></i> Dashboard</li>
+                            <li><i class="fa-solid fa-check"></i> Transações</li>
+                            <li><i class="fa-solid fa-check"></i> Orçamentos</li>
+                            <li><i class="fa-solid fa-check"></i> Metas</li>
+                            <li><i class="fa-solid fa-check"></i> Investimentos</li>
+                            <li><i class="fa-solid fa-check"></i> Relatórios básicos</li>
+                            <li class="locked"><i class="fa-solid fa-lock"></i> Assistente financeiro com IA</li>
+                            <li class="locked"><i class="fa-solid fa-lock"></i> Open Finance</li>
+                        </ul><button class="plan-button secondary" id="btnFree" type="button" disabled>Plano
+                            atual</button>
+                    </article>
+                    <article class="plan-card pro">
+                        <div class="plan-name">Pro</div>
+                        <div class="plan-price">R$ 19,90 <small>/ mês</small></div>
+                        <p class="plan-description">Para quem quer automatizar e entender melhor suas finanças.</p>
+                        <ul class="plan-features">
+                            <li><i class="fa-solid fa-check"></i> Tudo do plano Free</li>
+                            <li><i class="fa-solid fa-check"></i> Assistente financeiro com IA</li>
+                            <li><i class="fa-solid fa-check"></i> Open Finance</li>
+                            <li><i class="fa-solid fa-check"></i> Análises avançadas</li>
+                            <li><i class="fa-solid fa-check"></i> Alertas inteligentes</li>
+                            <li><i class="fa-solid fa-check"></i> Análise avançada de investimentos</li>
+                        </ul><button class="plan-button primary" id="btnAssinar" type="button">Assinar Pro</button>
+                    </article>
+                </div>
+                <div class="plan-status">
+                    <div><strong id="planStatusTitle">Carregando seu plano...</strong><br><span
+                            id="planStatusText">Verificando sua assinatura.</span></div><button
+                        class="plan-button secondary" id="btnGerenciar" type="button"
+                        style="display:none; width:auto; padding:0 18px">Gerenciar assinatura</button>
+                </div>
+                <p class="plan-feedback" id="planFeedback"></p>
+                <div class="plan-note"><i class="fa-solid fa-lock"></i> O pagamento é processado pela Stripe. O FinTrack
+                    não armazena os dados do seu cartão.</div>
+            </section>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./JS/supabase.js"></script>
+    <script src="./JS/preferencias.js"></script>
+    <script src="./JS/assinatura.js"></script>
+    <script src="./JS/planos.js"></script>
+</body>
+
+</html>

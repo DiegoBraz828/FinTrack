@@ -1,0 +1,112 @@
+* {
+  margin: 0;
+  padding: 10px;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: url("/imagem/background-site.png") no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+}
+
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px 80px;
+
+}
+.logo img {
+  width: 200px;
+  height: auto;
+}
+
+.sobre-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-left: 100px;
+}
+
+#titulo-sobre{
+    font-size: 40px;
+    color: #00d26a;
+    margin-top: 50px;
+    margin-bottom: 20px;
+
+}
+
+.sobre-fintrack{
+    font-size: 30px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    padding-left: 20px 40px;
+}
+.sobre-itens {
+    border-left: 1px solid #1a3038;
+    padding: 200px 40px;
+    font-size: 20px;
+}
+
+
+.fa-regular.fa-clock.fa-2xl{
+    color:#00d26a;
+}
+.fa-solid.fa-square-poll-vertical.fa-2xl{
+    color:#00d26a;
+}
+.fa-regular.fa-calendar-check.fa-2xl{
+    color:#00d26a;
+}
+.fa-solid.fa-shield-halved.fa-2xl{
+    color:#00d26a;
+}
+
+/* NAVBAR */
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.logo img {
+  width: 400px;
+  height: auto;
+}
+
+
+nav ul {
+  display: flex;
+  gap: 50px;
+  list-style: none;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-size: 25px;
+  transition: .3s;
+}
+
+nav ul li a:hover {
+  color: #00d26a;
+}
+
+.voltar-btn {
+  background: #00d26a;
+  color: #fff;
+  border: none;
+  padding: 12px 300px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 15px;
+  margin-left: 30%
+
+}
+
+.voltar-btn:hover {
+  background: #00b35a;
+}

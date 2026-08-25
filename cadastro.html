@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro - FinTrack</title>
+
+    <link rel="icon" type="image/png" href="./imagem/fintrack-favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="./css/cadastro.css">
+</head>
+
+<body>
+    <nav>
+
+            <div class="logo">
+                <a href="index.html"><img src="./imagem/logo.png" alt="Logo FinTrack"></a>
+            </div>
+        </nav>
+
+    <div class="container">
+
+        <div class="content">
+
+            <!-- ==================================================
+                 ÁREA DE CADASTRO
+            ================================================== -->
+
+            <div class="first-content">
+
+                <div class="first-column">
+
+                    <h2 class="title">
+                        Já tem uma conta<br>
+                        na FinTrack?
+                    </h2>
+
+                    <p class="description">
+                        Entre agora mesmo!
+                    </p>
+
+                    <button
+                        id="signin"
+                        class="btn-primary"
+                        type="button"
+                    >
+                        Entrar
+                    </button>
+
+                </div>
+
+
+                <div class="second-column">
+
+                    <h2 class="title title-2">
+                        Criar Conta
+                    </h2>
+
+                    <p class="description description-2">
+                        Crie sua conta com seu email:
+                    </p>
+
+
+                    <!-- FORMULÁRIO DE CADASTRO -->
+
+                    <form
+                        class="form"
+                        id="formCadastro"
+                    >
+
+                        <!-- NOME -->
+
+                        <label>
+
+                            <i class="fa-solid fa-user icon"></i>
+
+                            <input
+                                id="nomeCadastro"
+                                type="text"
+                                placeholder="Nome Completo"
+                                autocomplete="name"
+                                required
+                            >
+
+                        </label>
+
+
+                        <!-- CPF -->
+
+                        <label>
+
+                            <i class="fa-solid fa-id-card icon"></i>
+
+                            <input
+                                id="cpfCadastro"
+                                type="text"
+                                placeholder="CPF"
+                                maxlength="14"
+                                inputmode="numeric"
+                                required
+                            >
+
+                        </label>
+
+
+                        <!-- EMAIL -->
+
+                        <label>
+
+                            <i class="fa-solid fa-envelope icon"></i>
+
+                            <input
+                                id="emailCadastro"
+                                type="email"
+                                placeholder="Email"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </label>
+
+
+                        <!-- TELEFONE -->
+
+                        <label>
+
+                            <i class="fa-solid fa-phone icon"></i>
+
+                            <input
+                                id="telefoneCadastro"
+                                type="text"
+                                placeholder="Telefone"
+                                maxlength="15"
+                                inputmode="numeric"
+                                autocomplete="tel"
+                                required
+                            >
+
+                        </label>
+
+
+                        <!-- SENHA -->
+
+                        <label>
+
+                            <i class="fa-solid fa-lock icon"></i>
+
+                            <input
+                                id="senhaCadastro"
+                                type="password"
+                                placeholder="Senha"
+                                minlength="6"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                        </label>
+
+
+                        <!-- CONFIRMAR SENHA -->
+
+                        <label>
+
+                            <i class="fa-solid fa-lock icon"></i>
+
+                            <input
+                                id="confirmarSenhaCadastro"
+                                type="password"
+                                placeholder="Confirmar Senha"
+                                minlength="6"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                        </label>
+
+
+                        <!-- BOTÃO -->
+
+                        <button
+                            type="submit"
+                            class="btn-create"
+                        >
+                            Criar Conta
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 ÁREA DE LOGIN
+            ================================================== -->
+
+            <div class="second-content">
+
+                <div class="first-column">
+
+                    <h2 class="title">
+                        Bem-vindo ao FinTrack!
+                    </h2>
+
+                    <p class="description">
+                        Gerencie suas finanças de forma<br>
+                        simples, inteligente e segura.
+                    </p>
+
+                    <button
+                        id="signup"
+                        class="btn-primary"
+                        type="button"
+                    >
+                        Cadastrar
+                    </button>
+
+                </div>
+
+
+                <div class="second-column">
+
+                    <h2 class="title title-2">
+                        Entrar com sua Conta
+                    </h2>
+
+
+                    <!-- GOOGLE APENAS NO LOGIN -->
+
+                    <button
+                        type="button"
+                        class="item-social-media"
+                        id="googleLogin"
+                    >
+
+                        <i class="fa-brands fa-google"></i>
+
+                        Entre com o Google
+
+                    </button>
+
+
+                    <p class="description discription-l">
+                        Ou use sua conta de e-mail:
+                    </p>
+
+
+                    <!-- FORMULÁRIO DE LOGIN -->
+
+                    <form
+                        class="form"
+                        id="formLogin"
+                    >
+
+                        <!-- EMAIL -->
+
+                        <label>
+
+                            <i class="fa-solid fa-envelope icon"></i>
+
+                            <input
+                                id="emailLogin"
+                                type="email"
+                                placeholder="Email"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </label>
+
+
+                        <!-- SENHA -->
+
+                        <label>
+
+                            <i class="fa-solid fa-lock icon"></i>
+
+                            <input
+                                id="senhaLogin"
+                                type="password"
+                                placeholder="Senha"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                        </label>
+
+
+                        <!-- ESQUECEU A SENHA -->
+
+                        <a
+                            class="esqueceu-senha"
+                            href="#"
+                        >
+                            Esqueceu a Senha?
+                        </a>
+
+
+                        <!-- BOTÃO LOGIN -->
+
+                        <button
+                            type="submit"
+                            class="btn-create"
+                        >
+                            Entrar
+                        </button>
+
+                        
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         SUPABASE
+    ================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="./JS/supabase.js"></script>
+    <script src="./JS/notificacoes.js"></script>
+
+    <script src="./JS/cadastro.js"></script>
+
+
+    <!-- ==================================================
+         MODAL PERSONALIZADO
+    ================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="modalOverlay"
+    >
+
+        <div
+            class="custom-modal"
+            id="customModal"
+        >
+
+            <div
+                class="modal-icon"
+                id="modalIcon"
+            >
+
+                <i class="fa-solid fa-check"></i>
+
+            </div>
+
+
+            <h2 id="modalTitulo">
+                Sucesso!
+            </h2>
+
+
+            <p id="modalMensagem">
+                Operação realizada com sucesso.
+            </p>
+
+
+            <button
+                type="button"
+                class="modal-btn"
+                id="modalBtn"
+            >
+                OK
+            </button>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

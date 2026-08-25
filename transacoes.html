@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FinTrack - Transações</title>
+
+    <link rel="icon" type="image/png" href="./imagem/fintrack-favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="./css/transacoes.css"
+    >
+
+    <script src="./JS/preferencias.js"></script>
+    <link rel="stylesheet" href="./css/common.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- BOTÃO MENU -->
+
+    <button
+        type="button"
+        id="menuToggle"
+        class="menu-toggle"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+    >
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+
+    <div class="dashboard">
+
+
+        <!-- SIDEBAR -->
+
+        <aside
+            class="sidebar"
+            id="sidebar"
+        >
+
+
+            <div class="logo-area">
+
+                <img
+                    src="./imagem/logo.png"
+                    alt="FinTrack"
+                >
+
+            </div>
+
+
+            <nav class="menu">
+
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Visão geral</span>
+                </a>
+
+                <a href="transacoes.html" class="menu-item active">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    <span>Transações</span>
+                </a>
+
+                <a href="orcamento.html" class="menu-item">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Orçamento</span>
+                </a>
+
+                <a href="relatorios.html" class="menu-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Relatórios</span>
+                </a>
+
+                <a href="investimentos.html" class="menu-item">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Investimentos</span>
+                </a>
+
+                <a href="metas.html" class="menu-item">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Metas</span>
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+
+                <a href="configuracoes.html"
+                    class="menu-item"
+                >
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Configurações</span>
+                </a>
+
+
+                <button
+                    type="button"
+                    id="btnLogout"
+                    class="logout"
+                >
+
+                    <i
+                        class="fa-solid fa-right-from-bracket"
+                    ></i>
+
+                    <span>
+                        Sair
+                    </span>
+
+                </button>
+
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO -->
+
+        <main class="main-content">
+
+
+            <header class="topbar">
+
+
+                <div>
+
+                    <p class="welcome-small">
+                        Finanças
+                    </p>
+
+                    <h1>
+                        Transações
+                    </h1>
+
+                </div>
+
+
+                <div class="user-area">
+
+
+                    <div class="notification">
+
+                        <i
+                            class="fa-regular fa-bell"
+                        ></i>
+
+                    </div>
+
+
+                    <div class="user-info">
+
+                        <img
+                            id="fotoUsuario"
+                            src="./imagem/logo.png"
+                            alt="Usuário"
+                        >
+
+
+                        <div>
+
+                            <strong
+                                id="nomeTopo"
+                            >
+                                Usuário
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </header>
+
+
+            <!-- HISTÓRICO -->
+
+            <section
+                class="panel transactions-panel"
+            >
+
+
+                <div class="panel-header">
+
+
+                    <div>
+
+                        <span>
+                            Histórico financeiro
+                        </span>
+
+                        <h2>
+                            Todas as transações
+                        </h2>
+
+                    </div>
+
+
+                    <span
+                        id="totalTransacoes"
+                        class="transaction-count"
+                    >
+                        0 transações
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="listaTransacoes"
+                    class="transactions-list"
+                >
+
+                    <div class="loading">
+
+                        <i
+                            class="fa-solid fa-spinner fa-spin"
+                        ></i>
+
+                        Carregando transações...
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- MODAL -->
+
+    <div
+        id="mensagemModal"
+        class="message-overlay"
+    >
+
+        <div class="message-modal">
+
+
+            <div
+                id="mensagemIcon"
+                class="message-icon success"
+            >
+
+                <i class="fa-solid fa-check"></i>
+
+            </div>
+
+
+            <h3 id="mensagemTitulo">
+                Sucesso!
+            </h3>
+
+
+            <p id="mensagemTexto">
+                Transação removida com sucesso.
+            </p>
+
+
+            <div class="message-actions">
+
+                <button
+                    id="cancelarMensagem"
+                    class="message-cancel-button"
+                    type="button"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    id="fecharMensagem"
+                    class="message-button"
+                    type="button"
+                >
+                    Continuar
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="./JS/supabase.js"></script>
+    <script src="./JS/categorias.js"></script>
+    <script src="./JS/notificacoes.js"></script>
+
+    <script src="./JS/transacoes.js"></script>
+
+</body>
+
+</html>

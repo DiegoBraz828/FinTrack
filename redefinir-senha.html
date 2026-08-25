@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinTrack - Nova senha</title>
+<link rel="icon" type="image/png" href="./imagem/fintrack-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="./css/common.css">
+<style>
+body{display:flex;align-items:center;justify-content:center;padding:20px}
+.reset-card{width:min(430px,100%);padding:30px;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 25px 70px rgba(0,0,0,.3)}
+.logo{text-align:center;margin-bottom:25px}.logo img{width:145px}
+.icon{width:52px;height:52px;margin:0 auto 15px;border-radius:14px;background:rgba(0,210,106,.1);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:20px}
+h1{text-align:center;color:var(--white);font-size:19px}.sub{text-align:center;color:var(--text-muted);font-size:10px;line-height:1.6;margin:7px 0 22px}
+label{display:block;color:var(--text-secondary);font-size:10px;margin-bottom:7px}input{width:100%;height:43px;margin-bottom:14px;padding:0 12px;border:1px solid var(--border);border-radius:9px;background:var(--background-secondary);color:var(--white);outline:0;font:11px Poppins,sans-serif}input:focus{border-color:rgba(0,210,106,.5)}
+button{width:100%;height:42px;border:0;border-radius:9px;background:var(--green);color:#04120b;font:600 11px Poppins,sans-serif;cursor:pointer}
+#msg{min-height:18px;margin-top:10px;text-align:center;color:var(--green);font-size:10px}
+.back{display:block;text-align:center;margin-top:15px;color:var(--text-muted);font-size:10px}
+</style>
+</head>
+<body>
+<div class="reset-card">
+<div class="logo"><img src="./imagem/logo.png" alt="FinTrack"></div>
+<div class="icon"><i class="fa-solid fa-key"></i></div>
+<h1>Crie uma nova senha</h1>
+<p class="sub">Escolha uma senha forte para proteger sua conta.</p>
+<form id="formSenha">
+<label for="senha">Nova senha</label>
+<input id="senha" type="password" minlength="6" required placeholder="Mínimo de 6 caracteres">
+<label for="confirmar">Confirmar senha</label>
+<input id="confirmar" type="password" minlength="6" required placeholder="Digite novamente">
+<button type="submit">Salvar nova senha</button>
+</form>
+<p id="msg"></p>
+<a class="back" href="index.html">Voltar para o login</a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./JS/supabase.js"></script>
+    <script src="./JS/notificacoes.js"></script>
+<script>
+document.getElementById("formSenha").addEventListener("submit",async e=>{
+e.preventDefault();
+const msg=document.getElementById("msg"),a=document.getElementById("senha").value,b=document.getElementById("confirmar").value;
+if(a.length<6){msg.textContent="A senha precisa ter pelo menos 6 caracteres.";msg.style.color="var(--danger)";return}
+if(a!==b){msg.textContent="As senhas não coincidem.";msg.style.color="var(--danger)";return}
+const {error}=await db.auth.updateUser({password:a});
+if(error){msg.textContent=error.message||"Não foi possível alterar a senha.";msg.style.color="var(--danger)";return}
+msg.textContent="Senha alterada com sucesso!";
+msg.style.color="var(--green)";
+setTimeout(()=>location.href="configuracoes.html",1200);
+});
+</script>
+</body>
+</html>

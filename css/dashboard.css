@@ -1,0 +1,1032 @@
+/* FINTRACK — DASHBOARD (componentes) */
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.card {
+    min-width: 0;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 22px;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(0, 210, 106, 0.15);
+}
+
+.card-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    margin-bottom: 16px;
+}
+
+.card-top i {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 11px;
+
+    background: rgba(0, 210, 106, 0.10);
+
+    color: var(--green);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.card h2 {
+    font-size: 23px;
+
+    font-weight: 600;
+
+    color: var(--white);
+
+    margin-bottom: 8px;
+
+    overflow-wrap: anywhere;
+}
+
+.card p {
+    color: var(--text-muted);
+
+    font-size: 11px;
+}
+
+.card .positive {
+    color: var(--green) !important;
+}
+
+.card .fa-arrow-down {
+    color: var(--danger);
+}
+
+
+/* =========================================================
+   CONTENT GRID
+   ========================================================= */
+
+.content-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(280px, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   PAINÉIS
+   ========================================================= */
+
+.panel {
+    min-width: 0;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 22px;
+
+    transition:
+        border-color 0.2s ease;
+}
+
+.panel:hover {
+    border-color:
+        rgba(0, 210, 106, 0.10);
+}
+
+.panel-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.panel-header > div {
+    min-width: 0;
+}
+
+.panel-header span {
+    color: var(--text-secondary);
+
+    font-size: 11px;
+}
+
+.panel-header h2 {
+    font-size: 17px;
+
+    font-weight: 600;
+
+    color: var(--white);
+
+    margin-top: 3px;
+}
+
+.panel-header select {
+    height: 38px;
+
+    border: 1px solid var(--border);
+
+    background: var(--card-hover);
+
+    color: var(--white);
+
+    padding: 0 12px;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.panel-header select:focus {
+    border-color:
+        rgba(0, 210, 106, 0.45);
+}
+
+.panel-header select option {
+    background: #0d1827;
+
+    color: white;
+}
+
+
+/* =========================================================
+   GRÁFICO
+   ========================================================= */
+
+.chart-container {
+    position: relative;
+
+    width: 100%;
+
+    height: 310px;
+
+    margin-top: 5px;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+
+    height: 100% !important;
+}
+
+
+/* =========================================================
+   DISTRIBUIÇÃO
+   ========================================================= */
+
+.distribution {
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+    margin-top: 10px;
+}
+
+.distribution-item {
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.distribution-info {
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+.distribution-info span {
+    flex: 1;
+
+    min-width: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.distribution-info strong {
+    flex-shrink: 0;
+
+    color: var(--white);
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.distribution-bar {
+    width: 100%;
+
+    height: 7px;
+
+    background: #182333;
+
+    border-radius: 50px;
+
+    overflow: hidden;
+}
+
+.distribution-fill {
+    height: 100%;
+
+    background: var(--green);
+
+    border-radius: inherit;
+
+    transition: width 0.5s ease;
+}
+
+.distribution-empty {
+    width: 100%;
+
+    min-height: 180px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    text-align: center;
+
+    color: var(--text-muted);
+}
+
+.distribution-empty i {
+    font-size: 28px;
+
+    color: var(--green);
+}
+
+.distribution-empty strong {
+    color: var(--white);
+
+    font-size: 13px;
+}
+
+.distribution-empty span {
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   TRANSAÇÕES RECENTES
+   ========================================================= */
+
+.transactions-panel {
+    margin-bottom: 25px;
+}
+
+.new-transaction {
+    min-height: 40px;
+
+    padding: 0 15px;
+
+    border-radius: 10px;
+
+    background: var(--green);
+
+    color: #04150d;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.new-transaction:hover {
+    background: #08df76;
+
+    transform: translateY(-1px);
+}
+
+.transactions {
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.transaction {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 15px 0;
+
+    border-top:
+        1px solid var(--border);
+}
+
+.transaction:first-child {
+    border-top: none;
+}
+
+.transaction-icon {
+    width: 42px;
+    height: 42px;
+
+    min-width: 42px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.transaction-icon.expense {
+    background:
+        rgba(255, 77, 103, 0.10);
+
+    color: var(--danger);
+}
+
+.transaction-icon.income {
+    background:
+        rgba(0, 210, 106, 0.10);
+
+    color: var(--green);
+}
+
+.transaction-info {
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.transaction-info strong {
+    color: var(--white);
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.transaction-info span {
+    color: var(--text-muted);
+
+    font-size: 10px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.transaction-value {
+    flex-shrink: 0;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.transaction-value.expense {
+    color: var(--danger);
+}
+
+.transaction-value.income {
+    color: var(--green);
+}
+
+
+/* =========================================================
+   MODAL TRANSAÇÃO
+   ========================================================= */
+
+.modal-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0, 0, 0, 0.70);
+
+    backdrop-filter: blur(5px);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 2000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal {
+    width: 100%;
+
+    max-width: 520px;
+
+    background: #0d1827;
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45);
+
+    animation: modalIn 0.2s ease;
+}
+
+@keyframes modalIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(10px)
+            scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+.modal-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.modal-header span {
+    font-size: 11px;
+
+    color: var(--green);
+}
+
+.modal-header h2 {
+    font-size: 18px;
+
+    font-weight: 600;
+
+    color: var(--white);
+
+    margin-top: 2px;
+}
+
+.close-modal {
+    width: 34px;
+    height: 34px;
+
+    border-radius: 9px;
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.close-modal:hover {
+    background: var(--card-hover);
+
+    color: var(--white);
+}
+
+
+/* =========================================================
+   FORMULÁRIO
+   ========================================================= */
+
+.form-group {
+    flex: 1;
+
+    margin-bottom: 18px;
+}
+
+.form-row {
+    display: flex;
+
+    gap: 12px;
+}
+
+.form-group label {
+    display: block;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+
+    height: 45px;
+
+    padding: 0 13px;
+
+    background: #091320;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    color: var(--white);
+
+    outline: none;
+
+    font-size: 12px;
+
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color:
+        rgba(0, 210, 106, 0.55);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(0, 210, 106, 0.07);
+}
+
+.form-group select option {
+    background: #0d1827;
+
+    color: white;
+}
+
+.modal-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 8px;
+}
+
+.btn-cancel {
+    min-height: 43px;
+
+    padding: 0 18px;
+
+    border-radius: 10px;
+
+    background: var(--card-hover);
+
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+
+    font-size: 12px;
+
+    font-weight: 500;
+}
+
+.btn-cancel:hover {
+    color: var(--white);
+}
+
+.btn-save {
+    min-height: 43px;
+
+    padding: 0 18px;
+
+    border-radius: 10px;
+
+    background: var(--green);
+
+    color: #04150d;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+}
+
+.btn-save:hover {
+    background: #08df76;
+}
+
+
+/* =========================================================
+   MODAL DE MENSAGEM
+   ========================================================= */
+
+.message-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0, 0, 0, 0.70);
+
+    backdrop-filter: blur(5px);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 3000;
+}
+
+.message-overlay.active {
+    display: flex;
+}
+
+.message-modal {
+    width: 100%;
+
+    max-width: 390px;
+
+    background: #0d1827;
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    animation: modalIn 0.2s ease;
+}
+
+.message-icon {
+    width: 62px;
+    height: 62px;
+
+    border-radius: 50%;
+
+    margin: 0 auto 17px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+}
+
+.message-icon.success {
+    background:
+        rgba(0, 210, 106, 0.10);
+
+    color: var(--green);
+}
+
+.message-icon.error {
+    background:
+        rgba(255, 77, 103, 0.10);
+
+    color: var(--danger);
+}
+
+.message-modal h3 {
+    color: var(--white);
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    margin-bottom: 7px;
+}
+
+.message-modal p {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    margin-bottom: 22px;
+}
+
+.message-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+}
+
+.message-button {
+    min-height: 43px;
+
+    padding: 0 18px;
+
+    border-radius: 10px;
+
+    background: var(--green);
+
+    color: #04150d;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.message-button:hover {
+    background: #08df76;
+}
+
+.message-cancel-button {
+    min-height: 43px;
+
+    padding: 0 18px;
+
+    border-radius: 10px;
+
+    background: var(--card-hover);
+
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+
+    font-size: 12px;
+
+    font-weight: 500;
+}
+
+
+
+/* =========================================================
+   DASHBOARD — ESPAÇAMENTO PADRÃO
+   ========================================================= */
+.cards,
+.content-grid,
+.transactions-panel {
+    margin-left: 38px;
+    margin-right: 38px;
+}
+
+.cards { margin-top: 30px; }
+.content-grid { margin-top: 24px; }
+.transactions-panel { margin-top: 24px; }
+
+@media (max-width: 1100px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 850px) {
+    .cards,
+    .content-grid,
+    .transactions-panel {
+        margin-left: 25px;
+        margin-right: 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .cards { grid-template-columns: 1fr; }
+    .panel { padding: 19px; }
+    .panel-header { align-items: flex-start; }
+    .form-row { flex-direction: column; gap: 0; }
+}
+
+@media (max-width: 480px) {
+    .cards,
+    .content-grid,
+    .transactions-panel {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .card { padding: 19px; }
+    .card h2 { font-size: 21px; }
+    .chart-container { height: 230px; }
+
+    .new-transaction {
+        padding: 0 12px;
+        font-size: 11px;
+    }
+
+    .transaction { gap: 10px; }
+    .transaction-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+    .transaction-value { font-size: 11px; }
+
+    .modal {
+        padding: 22px;
+    }
+
+    .modal-actions,
+    .message-actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal-actions button,
+    .message-actions button {
+        width: 100%;
+    }
+}
+.delete-transaction {
+    width: 32px;
+    height: 32px;
+
+    min-width: 32px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #8b98a9;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+/* =========================================================
+   BOTÃO EXCLUIR TRANSAÇÃO
+   ========================================================= */
+
+.delete-full-transaction {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.03);
+    color: #7f8998;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.delete-full-transaction:hover {
+    background: rgba(255, 101, 112, 0.10);
+    border-color: rgba(255, 101, 112, 0.20);
+    color: #ff6570;
+
+    transform: translateY(-1px);
+}
+
+.delete-full-transaction:active {
+    transform: scale(0.94);
+}
+
+.delete-full-transaction i {
+    font-size: 13px;
+    line-height: 1;
+    pointer-events: none;
+}

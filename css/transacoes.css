@@ -1,0 +1,602 @@
+/* FINTRACK — TRANSAÇÕES (componentes) */
+/* =========================================================
+   PANEL
+   ========================================================= */
+
+.panel {
+    min-width: 0;
+
+    background: var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 22px;
+
+    transition:
+        border-color 0.2s ease;
+}
+
+.panel:hover {
+    border-color:
+        rgba(0, 210, 106, 0.10);
+}
+
+.transactions-panel {
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   PANEL HEADER
+   ========================================================= */
+
+.panel-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.panel-header > div {
+    min-width: 0;
+}
+
+.panel-header span:first-child {
+    color: var(--text-secondary);
+
+    font-size: 11px;
+}
+
+.panel-header h2 {
+    font-size: 18px;
+
+    font-weight: 600;
+
+    color: var(--white);
+
+    margin-top: 3px;
+}
+
+
+/* =========================================================
+   CONTADOR
+   ========================================================= */
+
+.transaction-count {
+    flex-shrink: 0;
+
+    padding: 7px 11px;
+
+    border-radius: 8px;
+
+    background:
+        rgba(0, 210, 106, 0.08);
+
+    color: var(--green);
+
+    font-size: 11px;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   LISTA
+   ========================================================= */
+
+.transactions-list {
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* =========================================================
+   TRANSAÇÃO
+   ========================================================= */
+
+.transaction-row {
+    width: 100%;
+
+    min-height: 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 14px 4px;
+
+    border-top:
+        1px solid var(--border);
+
+    transition:
+        background 0.2s ease;
+}
+
+.transaction-row:first-child {
+    border-top: none;
+}
+
+.transaction-row:hover {
+    background:
+        rgba(255, 255, 255, 0.015);
+}
+
+.transaction-icon {
+    width: 43px;
+    height: 43px;
+
+    min-width: 43px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 16px;
+}
+
+.transaction-icon.expense {
+    background:
+        rgba(255, 77, 103, 0.10);
+
+    color: var(--danger);
+}
+
+.transaction-icon.income {
+    background:
+        rgba(0, 210, 106, 0.10);
+
+    color: var(--green);
+}
+
+.transaction-main {
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.transaction-main strong {
+    color: var(--white);
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.transaction-main span {
+    color: var(--text-muted);
+
+    font-size: 10px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.transaction-value {
+    flex-shrink: 0;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.transaction-value.expense {
+    color: var(--danger);
+}
+
+.transaction-value.income {
+    color: var(--green);
+}
+
+
+/* =========================================================
+   BOTÃO EXCLUIR
+   ========================================================= */
+
+.delete-transaction {
+    width: 35px;
+    height: 35px;
+
+    border-radius: 9px;
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.delete-transaction:hover {
+    background:
+        rgba(255, 77, 103, 0.10);
+
+    color: var(--danger);
+}
+
+
+/* =========================================================
+   LOADING
+   ========================================================= */
+
+.loading {
+    min-height: 250px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+}
+
+.loading i {
+    color: var(--green);
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.empty-state {
+    width: 100%;
+
+    min-height: 330px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    gap: 8px;
+
+    padding: 40px 20px;
+
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    width: 62px;
+    height: 62px;
+
+    margin-bottom: 10px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(0, 210, 106, 0.10);
+
+    color: var(--green);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.empty-state h3 {
+    color: var(--white);
+
+    font-size: 18px;
+
+    font-weight: 600;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   MENSAGEM MODAL
+   ========================================================= */
+
+.message-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0, 0, 0, 0.70);
+
+    backdrop-filter: blur(5px);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 3000;
+}
+
+.message-overlay.active {
+    display: flex;
+}
+
+.message-modal {
+    width: 100%;
+
+    max-width: 390px;
+
+    background: #0d1827;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    animation: modalIn 0.2s ease;
+}
+
+@keyframes modalIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(10px)
+            scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+.message-icon {
+    width: 62px;
+    height: 62px;
+
+    border-radius: 50%;
+
+    margin: 0 auto 17px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 24px;
+}
+
+.message-icon.success {
+    background:
+        rgba(0, 210, 106, 0.10);
+
+    color: var(--green);
+}
+
+.message-icon.error {
+    background:
+        rgba(255, 77, 103, 0.10);
+
+    color: var(--danger);
+}
+
+.message-modal h3 {
+    color: var(--white);
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    margin-bottom: 7px;
+}
+
+.message-modal p {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    margin-bottom: 22px;
+}
+
+.message-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+}
+
+.message-button {
+    min-height: 43px;
+
+    padding: 0 18px;
+
+    border-radius: 10px;
+
+    background: var(--green);
+
+    color: #04150d;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.message-button:hover {
+    background: #08df76;
+}
+
+.message-cancel-button {
+    min-height: 43px;
+
+    padding: 0 18px;
+
+    border-radius: 10px;
+
+    background: var(--card-hover);
+
+    color: var(--text-secondary);
+
+    border:
+        1px solid var(--border);
+
+    font-size: 12px;
+
+    font-weight: 500;
+}
+
+
+
+/* =========================================================
+   TRANSAÇÕES — ESPAÇAMENTO PADRÃO
+   ========================================================= */
+.transactions-panel {
+    margin: 30px 38px 0;
+}
+
+@media (max-width: 850px) {
+    .transactions-panel {
+        margin: 25px 25px 0;
+    }
+}
+
+@media (max-width: 700px) {
+    .panel { padding: 19px; }
+    .transaction-row { gap: 10px; }
+    .transaction-value { font-size: 12px; }
+}
+
+@media (max-width: 480px) {
+    .transactions-panel {
+        margin: 20px 15px 0;
+    }
+
+    .panel { padding: 17px; }
+    .transaction-main strong { font-size: 12px; }
+    .transaction-main span { font-size: 9px; }
+    .transaction-value { font-size: 11px; }
+    .transaction-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .message-actions {
+        flex-direction: column-reverse;
+    }
+
+    .message-actions button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   BOTÃO EXCLUIR TRANSAÇÃO
+   ========================================================= */
+
+.delete-full-transaction {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.03);
+    color: #7f8998;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.delete-full-transaction:hover {
+    background: rgba(255, 101, 112, 0.10);
+    border-color: rgba(255, 101, 112, 0.20);
+    color: #ff6570;
+
+    transform: translateY(-1px);
+}
+
+.delete-full-transaction:active {
+    transform: scale(0.94);
+}
+
+.delete-full-transaction i {
+    font-size: 13px;
+    line-height: 1;
+    pointer-events: none;
+}

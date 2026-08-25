@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack</title>
+
+    <link rel="icon" type="image/png" href="./imagem/fintrack-favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="hero">
+
+        <nav>
+
+            <div class="logo">
+                <img src="./imagem/logo.png" alt="Logo FinTrack">
+            </div>
+
+            <ul>
+                <li>
+                    <a href="#recursos">Recursos</a>
+                </li>
+
+                <li>
+                    <a href="#planos">Planos</a>
+                </li>
+
+                <li>
+                    <a href="#saibaMais">Sobre</a>
+                </li>
+
+                <li>
+                    <a href="#blog">Blog</a>
+                </li>
+            </ul>
+
+        </nav>
+
+
+        <div class="hero-content">
+
+            <!-- LADO ESQUERDO -->
+
+            <div class="left hero-animate">
+
+                <h1>
+                    Seu dinheiro.<br>
+                    Seu controle.<br>
+                    Seu futuro.
+                </h1>
+
+                <p>
+                    Acompanhe suas finanças de forma simples,
+                    inteligente e segura.
+                </p>
+
+                <div class="buttons">
+
+                    <button
+                        class="start-btn"
+                        onclick="window.location.href='cadastro.html'"
+                    >
+                        Começar agora
+                    </button>
+
+                    <button
+                        class="more-btn"
+                        id="btnSaibaMais"
+                    >
+                        Saiba mais
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD -->
+
+            <div class="dashboard dashboard-animate">
+
+                <div class="dashboard-top">
+
+                    <div>
+
+                        <h3>
+                            Visão Geral
+                        </h3>
+
+                        <strong id="valorAnimado">
+                            R$ 0,00
+                        </strong>
+
+                        <div class="percent">
+                            + 12,1% este mês
+                        </div>
+
+                    </div>
+
+                    <button class="select">
+                        Mês ▼
+                    </button>
+
+                </div>
+
+
+                <!-- GRÁFICO -->
+
+                <div class="graph">
+
+                    <div class="line">
+
+                        <svg
+                            viewBox="0 0 1000 300"
+                            preserveAspectRatio="none"
+                        >
+
+                            <path
+                                id="graficoLinha"
+                                d="M0 250 C100 240, 120 180, 200 190 S320 120, 400 150 S520 80, 600 110 S720 70, 800 90 S920 20, 1000 40"
+                                fill="none"
+                                stroke="#00d26a"
+                                stroke-width="6"
+                                stroke-linecap="round"
+                            />
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CARDS -->
+
+                <div class="cards">
+
+                    <div class="card dashboard-card">
+
+                        <div class="card-title">
+                            <i class="fa-solid fa-money-bill-trend-up"></i>
+                            Receitas
+                        </div>
+
+                        <div class="card-value">
+                            R$ 16.650,00
+                        </div>
+
+                    </div>
+
+
+                    <div class="card dashboard-card">
+
+                        <div class="card-title">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                            Despesas
+                        </div>
+
+                        <div class="card-value">
+                            R$ 7.230,00
+                        </div>
+
+                    </div>
+
+
+                    <div class="card dashboard-card">
+
+                        <div class="card-title">
+                            <i class="fa-solid fa-chart-line"></i>
+                            Investimentos
+                        </div>
+
+                        <div class="card-value">
+                            R$ 9.870,00
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         RECURSOS
+    ====================================================== -->
+
+    <section
+        class="recursos-section"
+        id="recursos"
+    >
+
+        <div class="section-header reveal">
+
+            <span class="section-label">
+                RECURSOS
+            </span>
+
+            <h2>
+                Tudo o que você precisa para controlar seu dinheiro
+            </h2>
+
+            <p>
+                Ferramentas simples para organizar sua vida financeira
+                de forma prática e inteligente.
+            </p>
+
+        </div>
+
+
+        <div class="recursos-grid">
+
+            <div class="recurso-card reveal">
+
+                <div class="recurso-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <h3>
+                    Controle financeiro
+                </h3>
+
+                <p>
+                    Registre receitas e despesas e acompanhe
+                    seu saldo em tempo real.
+                </p>
+
+            </div>
+
+
+            <div class="recurso-card reveal">
+
+                <div class="recurso-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <h3>
+                    Dashboard inteligente
+                </h3>
+
+                <p>
+                    Visualize sua situação financeira através
+                    de gráficos e indicadores.
+                </p>
+
+            </div>
+
+
+            <div class="recurso-card reveal">
+
+                <div class="recurso-icon">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+
+                <h3>
+                    Relatórios
+                </h3>
+
+                <p>
+                    Entenda onde seu dinheiro está sendo gasto
+                    e identifique oportunidades para economizar.
+                </p>
+
+            </div>
+
+
+            <div class="recurso-card reveal">
+
+                <div class="recurso-icon">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+
+                <h3>
+                    Metas financeiras
+                </h3>
+
+                <p>
+                    Crie objetivos financeiros e acompanhe
+                    seu progresso até alcançá-los.
+                </p>
+
+            </div>
+
+
+            <div class="recurso-card reveal">
+
+                <div class="recurso-icon">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+
+                <h3>
+                    Investimentos
+                </h3>
+
+                <p>
+                    Organize seus investimentos e acompanhe
+                    a evolução do seu patrimônio.
+                </p>
+
+            </div>
+
+
+            <div class="recurso-card reveal">
+
+                <div class="recurso-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <h3>
+                    Segurança
+                </h3>
+
+                <p>
+                    Seus dados financeiros ficam vinculados
+                    à sua conta e protegidos por autenticação.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PLANOS
+    ====================================================== -->
+
+    <section class="planos-section" id="planos">
+
+        <div class="section-header reveal">
+            <span class="section-label">PLANOS</span>
+            <h2>Mais inteligência para suas finanças.</h2>
+            <p>Comece grátis e faça upgrade quando quiser. O plano Pro libera recursos premium sem alterar o que você já usa no FinTrack.</p>
+        </div>
+
+        <div class="planos-grid planos-grid-premium">
+
+            <article class="plano-card plano-card-premium reveal">
+                <div class="plano-name-premium">Free</div>
+                <div class="plano-preco-premium">R$ 0 <small>/ mês</small></div>
+                <p class="plano-description">Para organizar sua vida financeira manualmente.</p>
+                <ul class="plano-features-premium">
+                    <li><i class="fa-solid fa-check"></i> Dashboard</li>
+                    <li><i class="fa-solid fa-check"></i> Transações</li>
+                    <li><i class="fa-solid fa-check"></i> Orçamentos</li>
+                    <li><i class="fa-solid fa-check"></i> Metas</li>
+                    <li><i class="fa-solid fa-check"></i> Investimentos</li>
+                    <li><i class="fa-solid fa-check"></i> Relatórios básicos</li>
+                    <li class="locked"><i class="fa-solid fa-lock"></i> Assistente financeiro com IA</li>
+                    <li class="locked"><i class="fa-solid fa-lock"></i> Open Finance</li>
+                </ul>
+                <button class="plano-button plano-button-secondary" type="button" onclick="window.location.href='cadastro.html'">Começar grátis</button>
+            </article>
+
+            <article class="plano-card plano-card-premium pro reveal">
+                <span class="plano-pro-badge">MAIS COMPLETO</span>
+                <div class="plano-name-premium">Pro</div>
+                <div class="plano-preco-premium">R$ 19,90 <small>/ mês</small></div>
+                <p class="plano-description">Para quem quer automatizar e entender melhor suas finanças.</p>
+                <ul class="plano-features-premium">
+                    <li><i class="fa-solid fa-check"></i> Tudo do plano Free</li>
+                    <li><i class="fa-solid fa-check"></i> Assistente financeiro com IA</li>
+                    <li><i class="fa-solid fa-check"></i> Open Finance</li>
+                    <li><i class="fa-solid fa-check"></i> Análises avançadas</li>
+                    <li><i class="fa-solid fa-check"></i> Alertas inteligentes</li>
+                    <li><i class="fa-solid fa-check"></i> Análise avançada de investimentos</li>
+                </ul>
+                <button class="plano-button" type="button" onclick="window.location.href='planos.html'">Assinar Pro</button>
+            </article>
+
+        </div>
+
+        <div class="plan-note-index">
+            <i class="fa-solid fa-lock"></i>
+            <span>O pagamento é processado pela Stripe. O FinTrack não armazena os dados do seu cartão.</span>
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         BLOG
+    ====================================================== -->
+
+    <section
+        class="blog-section"
+        id="blog"
+    >
+
+        <div class="section-header reveal">
+
+            <span class="section-label">
+                BLOG
+            </span>
+
+            <h2>
+                Conteúdos para melhorar sua vida financeira
+            </h2>
+
+            <p>
+                Dicas simples para ajudar você a tomar decisões
+                melhores com seu dinheiro.
+            </p>
+
+        </div>
+
+
+        <div class="blog-grid">
+
+            <article class="blog-card reveal">
+
+                <div class="blog-icon">
+                    <i class="fa-solid fa-piggy-bank"></i>
+                </div>
+
+                <div class="blog-content">
+
+                    <span class="blog-category">
+                        ORGANIZAÇÃO
+                    </span>
+
+                    <h3>
+                        Como começar a organizar sua vida financeira
+                    </h3>
+
+                    <p>
+                        Aprenda os primeiros passos para controlar
+                        seus gastos e organizar seu orçamento.
+                    </p>
+
+                    <a href="#" class="blog-link">
+                        Ler artigo
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="blog-card reveal">
+
+                <div class="blog-icon">
+                    <i class="fa-solid fa-money-bill-trend-up"></i>
+                </div>
+
+                <div class="blog-content">
+
+                    <span class="blog-category">
+                        INVESTIMENTOS
+                    </span>
+
+                    <h3>
+                        Por onde começar a investir?
+                    </h3>
+
+                    <p>
+                        Entenda os principais tipos de investimentos
+                        e descubra qual combina com seus objetivos.
+                    </p>
+
+                    <a href="#" class="blog-link">
+                        Ler artigo
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="blog-card reveal">
+
+                <div class="blog-icon">
+                    <i class="fa-solid fa-chart-column"></i>
+                </div>
+
+                <div class="blog-content">
+
+                    <span class="blog-category">
+                        PLANEJAMENTO
+                    </span>
+
+                    <h3>
+                        Como montar um orçamento mensal
+                    </h3>
+
+                    <p>
+                        Descubra como dividir sua renda e criar
+                        um planejamento financeiro eficiente.
+                    </p>
+
+                    <a href="#" class="blog-link">
+                        Ler artigo
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="blog-card reveal">
+
+                <div class="blog-icon">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+
+                <div class="blog-content">
+
+                    <span class="blog-category">
+                        METAS
+                    </span>
+
+                    <h3>
+                        Como criar metas financeiras realistas
+                    </h3>
+
+                    <p>
+                        Transforme seus objetivos em metas possíveis
+                        e acompanhe seu progresso.
+                    </p>
+
+                    <a href="#" class="blog-link">
+                        Ler artigo
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <div class="blog-cta reveal">
+
+            <h2>
+                Aprenda. Organize. Evolua.
+            </h2>
+
+            <p>
+                O conhecimento é uma das melhores ferramentas
+                para construir um futuro financeiro melhor.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SAIBA MAIS / SOBRE
+    ====================================================== -->
+
+    <section
+        class="saiba-mais"
+        id="saibaMais"
+    >
+
+        <div class="saiba-header reveal">
+
+            <span class="section-label">
+                POR QUE USAR O FINTRACK?
+            </span>
+
+            <h2>
+                Tenha o controle das suas finanças
+            </h2>
+
+            <p>
+                Organize sua vida financeira de forma simples,
+                visual e inteligente.
+            </p>
+
+        </div>
+
+
+        <div class="features">
+
+            <div class="feature-card reveal">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <h3>
+                    Controle seu dinheiro
+                </h3>
+
+                <p>
+                    Registre suas receitas e despesas e saiba
+                    exatamente para onde seu dinheiro está indo.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card reveal">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+
+                <h3>
+                    Visualize suas finanças
+                </h3>
+
+                <p>
+                    Acompanhe sua situação financeira através
+                    de gráficos e informações fáceis de entender.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card reveal">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+
+                <h3>
+                    Crie suas metas
+                </h3>
+
+                <p>
+                    Defina objetivos financeiros e acompanhe
+                    seu progresso até alcançar cada uma das suas metas.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card reveal">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <h3>
+                    Acompanhe investimentos
+                </h3>
+
+                <p>
+                    Tenha uma visão organizada dos seus investimentos
+                    e acompanhe a evolução do seu patrimônio.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card reveal">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <h3>
+                    Segurança
+                </h3>
+
+                <p>
+                    Seus dados ficam associados à sua própria conta,
+                    garantindo uma experiência individual e organizada.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card reveal">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+
+                <h3>
+                    Acesse de onde estiver
+                </h3>
+
+                <p>
+                    Tenha suas informações financeiras sempre
+                    disponíveis para acompanhar sua evolução.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMO FUNCIONA -->
+
+        <div class="como-funciona reveal">
+
+            <div class="como-texto">
+
+                <span class="section-label">
+                    COMO FUNCIONA
+                </span>
+
+                <h2>
+                    Comece em poucos passos
+                </h2>
+
+                <p>
+                    O FinTrack foi pensado para deixar o controle
+                    financeiro simples para qualquer pessoa.
+                </p>
+
+            </div>
+
+
+            <div class="passos">
+
+                <div class="passo">
+
+                    <span>01</span>
+
+                    <div>
+
+                        <h3>
+                            Crie sua conta
+                        </h3>
+
+                        <p>
+                            Cadastre-se gratuitamente e crie seu
+                            perfil no FinTrack.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="passo">
+
+                    <span>02</span>
+
+                    <div>
+
+                        <h3>
+                            Organize suas finanças
+                        </h3>
+
+                        <p>
+                            Registre receitas, despesas,
+                            investimentos e seus objetivos.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="passo">
+
+                    <span>03</span>
+
+                    <div>
+
+                        <h3>
+                            Acompanhe sua evolução
+                        </h3>
+
+                        <p>
+                            Consulte seu dashboard e veja como
+                            sua vida financeira está evoluindo.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CTA -->
+
+        <div class="saiba-cta reveal">
+
+            <h2>
+                Pronto para assumir o controle?
+            </h2>
+
+            <p>
+                Comece agora a organizar sua vida financeira.
+            </p>
+
+            <button
+                class="start-btn"
+                onclick="window.location.href='cadastro.html'"
+            >
+                Criar minha conta
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SCRIPTS
+    ====================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="./JS/supabase.js"></script>
+    <script src="./JS/notificacoes.js"></script>
+
+    <script src="./JS/home.js"></script>
+
+</body>
+
+</html>

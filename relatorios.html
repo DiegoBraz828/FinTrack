@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack - Relatórios</title>
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="./imagem/fintrack-favicon.png"
+    >
+
+    <!-- GOOGLE FONT -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <!-- CSS COMPARTILHADO -->
+
+    <link
+        rel="stylesheet"
+        href="./css/common.css"
+    >
+
+    <!-- CSS DA PÁGINA -->
+
+    <link
+        rel="stylesheet"
+        href="./css/relatorios.css">
+    <link rel="stylesheet" href="./css/theme.css">
+
+<script>
+    (function(){
+        try {
+            const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}");
+            let theme = c.tema || "dark";
+            if (theme === "system") {
+                theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            }
+            document.documentElement.dataset.theme = theme;
+        } catch(e) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    })();
+</script>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         BOTÃO MENU
+    ====================================================== -->
+
+    <button
+        type="button"
+        id="menuToggle"
+        class="menu-toggle"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+    >
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+
+
+    <!-- =====================================================
+         ESTRUTURA
+    ====================================================== -->
+
+    <div class="dashboard">
+
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside
+            class="sidebar"
+            id="sidebar"
+        >
+
+
+            <!-- LOGO -->
+
+            <div class="logo-area">
+
+                <img
+                    src="./imagem/logo.png"
+                    alt="FinTrack"
+                >
+
+            </div>
+
+
+
+            <!-- MENU -->
+
+            <nav class="menu">
+
+
+                <a
+                    href="dashboard.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <span>
+                        Visão geral
+                    </span>
+
+                </a>
+
+
+
+                <a
+                    href="transacoes.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                    <span>
+                        Transações
+                    </span>
+
+                </a>
+
+
+
+                <a
+                    href="orcamento.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <span>
+                        Orçamento
+                    </span>
+
+                </a>
+
+
+
+                <a
+                    href="relatorios.html"
+                    class="menu-item active"
+                >
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <span>
+                        Relatórios
+                    </span>
+
+                </a>
+
+
+
+                <a
+                    href="investimentos.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    <span>
+                        Investimentos
+                    </span>
+
+                </a>
+
+
+
+                <a href="metas.html"
+                    class="menu-item"
+                >
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Metas</span>
+                </a>
+
+            </nav>
+
+
+
+            <!-- PARTE INFERIOR -->
+
+            <div class="sidebar-bottom">
+
+
+                <a href="configuracoes.html"
+                    class="menu-item"
+                >
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Configurações</span>
+                </a>
+
+
+
+                <button
+                    type="button"
+                    id="btnLogout"
+                    class="logout"
+                >
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>
+                        Sair
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- =================================================
+             CONTEÚDO PRINCIPAL
+        ================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 TOPBAR
+            ================================================== -->
+
+            <header class="topbar">
+
+
+                <div class="page-title">
+
+                    <span class="topbar-label">
+                        Finanças
+                    </span>
+
+                    <h1>
+                        Relatórios
+                    </h1>
+
+                </div>
+
+
+
+                <div class="user-area">
+
+
+                    <div class="notification">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                    </div>
+
+
+
+                    <div class="user-info">
+
+
+                        <img
+                            id="fotoUsuario"
+                            src="./imagem/logo.png"
+                            alt="Foto do usuário"
+                        >
+
+
+                        <div class="user-text">
+
+                            <strong id="nomeTopo">
+                                Usuário
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </header>
+
+
+
+            <!-- =================================================
+                 CONTEÚDO
+            ================================================== -->
+
+            <section class="page-content">
+
+
+                <!-- =================================================
+                     CABEÇALHO DOS RELATÓRIOS
+                ================================================== -->
+
+                <div class="reports-header">
+
+
+                    <div>
+
+                        <h2>
+                            Análise financeira
+                        </h2>
+
+                        <p>
+                            Acompanhe sua evolução financeira
+                            e entenda para onde seu dinheiro está indo.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- FILTRO -->
+
+                    <div class="period-selector">
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <select id="periodoRelatorio">
+
+                            <option value="1">
+                                Último mês
+                            </option>
+
+                            <option value="3">
+                                Últimos 3 meses
+                            </option>
+
+                            <option
+                                value="6"
+                                selected
+                            >
+                                Últimos 6 meses
+                            </option>
+
+                            <option value="12">
+                                Últimos 12 meses
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     CARDS
+                ================================================== -->
+
+                <div class="report-summary-grid">
+
+
+                    <!-- RECEITAS -->
+
+                    <div class="report-card">
+
+                        <div class="report-card-icon income">
+
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+
+                        </div>
+
+
+                        <div class="report-card-content">
+
+                            <span>
+                                Receitas
+                            </span>
+
+                            <strong id="relatorioReceitas">
+                                R$ 0,00
+                            </strong>
+
+                            <small id="variacaoReceitas">
+                                —
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- DESPESAS -->
+
+                    <div class="report-card">
+
+                        <div class="report-card-icon expense">
+
+                            <i class="fa-solid fa-arrow-trend-down"></i>
+
+                        </div>
+
+
+                        <div class="report-card-content">
+
+                            <span>
+                                Despesas
+                            </span>
+
+                            <strong id="relatorioDespesas">
+                                R$ 0,00
+                            </strong>
+
+                            <small id="variacaoDespesas">
+                                —
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SALDO -->
+
+                    <div class="report-card">
+
+                        <div class="report-card-icon balance">
+
+                            <i class="fa-solid fa-wallet"></i>
+
+                        </div>
+
+
+                        <div class="report-card-content">
+
+                            <span>
+                                Saldo
+                            </span>
+
+                            <strong id="relatorioSaldo">
+                                R$ 0,00
+                            </strong>
+
+                            <small>
+                                Receitas - despesas
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ECONOMIA -->
+
+                    <div class="report-card">
+
+                        <div class="report-card-icon saving">
+
+                            <i class="fa-solid fa-piggy-bank"></i>
+
+                        </div>
+
+
+                        <div class="report-card-content">
+
+                            <span>
+                                Taxa de economia
+                            </span>
+
+                            <strong id="taxaEconomia">
+                                0%
+                            </strong>
+
+                            <small>
+                                Do total recebido
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PRIMEIRA LINHA DE GRÁFICOS
+                ================================================== -->
+
+                <div class="reports-grid">
+
+
+                    <!-- EVOLUÇÃO -->
+
+                    <div class="report-panel evolution-panel">
+
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Evolução financeira
+                                </h3>
+
+                                <p>
+                                    Receitas, despesas e saldo
+                                    ao longo do período.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-container">
+
+                            <canvas
+                                id="graficoEvolucao"
+                            ></canvas>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- DISTRIBUIÇÃO -->
+
+                    <div class="report-panel category-panel">
+
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Despesas por categoria
+                                </h3>
+
+                                <p>
+                                    Veja onde seu dinheiro está sendo gasto.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="category-chart-container">
+
+                            <canvas
+                                id="graficoCategorias"
+                            ></canvas>
+
+                        </div>
+
+
+                        <div
+                            class="category-legend"
+                            id="legendaCategorias"
+                        >
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     SEGUNDA LINHA
+                ================================================== -->
+
+                <div class="reports-grid bottom-grid">
+
+
+                    <!-- RECEITAS X DESPESAS -->
+
+                    <div class="report-panel">
+
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Receitas x despesas
+                                </h3>
+
+                                <p>
+                                    Comparação mensal.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-container">
+
+                            <canvas
+                                id="graficoComparacao"
+                            ></canvas>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- MAIORES DESPESAS -->
+
+                    <div class="report-panel">
+
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Maiores despesas
+                                </h3>
+
+                                <p>
+                                    Categorias que mais consumiram seu orçamento.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="expense-ranking"
+                            id="rankingDespesas"
+                        >
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     RESUMO
+                ================================================== -->
+
+                <div class="report-panel monthly-panel">
+
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Resumo mensal
+                            </h3>
+
+                            <p>
+                                Detalhamento financeiro do período selecionado.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="monthly-table-wrapper">
+
+                        <table class="monthly-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Mês
+                                    </th>
+
+                                    <th>
+                                        Receitas
+                                    </th>
+
+                                    <th>
+                                        Despesas
+                                    </th>
+
+                                    <th>
+                                        Saldo
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="tabelaMensal">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ESTADO VAZIO
+                ================================================== -->
+
+                <div
+                    class="reports-empty"
+                    id="relatoriosVazio"
+                    style="display:none;"
+                >
+
+                    <div class="empty-icon">
+
+                        <i class="fa-solid fa-chart-pie"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Ainda não há dados suficientes
+                    </h3>
+
+
+                    <p>
+                        Adicione algumas transações para
+                        visualizar seus relatórios financeiros.
+                    </p>
+
+
+                    <a
+                        href="dashboard.html"
+                        class="primary-button"
+                    >
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Adicionar transação
+
+                    </a>
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MODAL DE MENSAGEM
+    ====================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="mensagemModal"
+    >
+
+        <div class="message-modal">
+
+
+            <div
+                class="message-icon"
+                id="mensagemIcon"
+            >
+
+                <i class="fa-solid fa-check"></i>
+
+            </div>
+
+
+            <h2 id="mensagemTitulo">
+                Sucesso
+            </h2>
+
+
+            <p id="mensagemTexto">
+                Operação realizada com sucesso.
+            </p>
+
+
+            <button
+                type="button"
+                class="primary-button"
+                id="fecharMensagem"
+            >
+
+                Continuar
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         SCRIPTS
+    ====================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="./JS/supabase.js"></script>
+    <script src="./JS/notificacoes.js"></script>
+    <script src="./JS/preferencias.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="./JS/relatorios.js"></script>
+
+
+</body>
+
+</html>

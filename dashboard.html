@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack - Dashboard</title>
+
+    <link rel="icon" type="image/png" href="./imagem/fintrack-favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="./JS/preferencias.js"></script>
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/bancos.css">
+    <link rel="stylesheet" href="./css/ai-assistente.css">
+    <link rel="stylesheet" href="./css/theme.css">
+<script>
+    (function(){
+        try {
+            const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}");
+            let theme = c.tema || "dark";
+            if (theme === "system") {
+                theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            }
+            document.documentElement.dataset.theme = theme;
+        } catch(e) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    })();
+</script>
+</head>
+
+<body>
+
+    <!-- BOTÃO DO MENU -->
+
+    <button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo-area">
+
+                <img src="./imagem/logo.png" alt="FinTrack">
+
+            </div>
+
+
+            <nav class="menu">
+
+                <a href="dashboard.html" class="menu-item active">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Visão geral</span>
+                </a>
+
+                <a href="transacoes.html" class="menu-item">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    <span>Transações</span>
+                </a>
+
+                <a href="orcamento.html" class="menu-item">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Orçamento</span>
+                </a>
+
+                <a href="relatorios.html" class="menu-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Relatórios</span>
+                </a>
+
+                <a href="investimentos.html" class="menu-item">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Investimentos</span>
+                </a>
+
+                <a href="metas.html" class="menu-item">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Metas</span>
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a href="configuracoes.html" class="menu-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Configurações</span>
+                </a>
+
+
+                <button id="btnLogout" class="logout" type="button">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO -->
+
+        <main class="main-content">
+
+            <!-- TOPO -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <p class="welcome-small">
+                        Visão geral
+                    </p>
+
+                    <h1>
+                        Olá,
+                        <span id="nomeUsuario">
+                            Usuário
+                        </span>
+                        👋
+                    </h1>
+
+                </div>
+
+
+                <div class="user-area">
+
+                    <div class="notification">
+                        <i class="fa-regular fa-bell"></i>
+                    </div>
+
+
+                    <div class="user-info">
+
+                        <img id="fotoUsuario" src="./imagem/logo.png" alt="Usuário">
+
+                        <div>
+
+                            <strong id="nomeTopo">
+                                Usuário
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CARDS -->
+
+            <section class="cards">
+
+                <div class="card">
+
+                    <div class="card-top">
+                        <span>Saldo atual</span>
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+
+                    <h2 id="saldoAtual">
+                        R$ 0,00
+                    </h2>
+
+                    <p class="positive">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        Este mês
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-top">
+                        <span>Receitas</span>
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </div>
+
+                    <h2 id="totalReceitas">
+                        R$ 0,00
+                    </h2>
+
+                    <p>
+                        Entradas deste mês
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-top">
+                        <span>Despesas</span>
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </div>
+
+                    <h2 id="totalDespesas">
+                        R$ 0,00
+                    </h2>
+
+                    <p>
+                        Saídas deste mês
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- CONECTAR BANCO -->
+            <section class="bank-connect-card panel">
+                <div class="bank-connect-icon"><i class="fa-solid fa-building-columns"></i></div>
+                <div class="bank-connect-copy">
+                    <span class="bank-connect-eyebrow">Open Finance</span>
+                    <h2>Conecte seu banco</h2>
+                    <p>Sincronize contas e movimentações automaticamente, sempre com sua autorização.</p>
+                </div>
+                <button type="button" class="btn-bank-connect" id="btnConectarBancoDashboard">
+                    <i class="fa-solid fa-link"></i> Conectar banco
+                </button>
+            </section>
+
+            <!-- ASSISTENTE FINANCEIRO IA -->
+            <section class="ai-assistant-card panel">
+                <div class="ai-assistant-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div class="ai-assistant-copy">
+                    <span class="ai-assistant-eyebrow">Assistente inteligente</span>
+                    <h2>Como estão suas finanças?</h2>
+                    <p>Converse com a IA do FinTrack para entender gastos, orçamento, metas e investimentos.</p>
+                </div>
+                <button type="button" class="ai-open-button" id="btnAbrirAssistente">
+                    <i class="fa-solid fa-message"></i> Abrir assistente
+                </button>
+            </section>
+
+            <!-- GRÁFICO + DISTRIBUIÇÃO -->
+
+            <section class="content-grid">
+
+                <div class="panel chart-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span>
+                                Visão financeira
+                            </span>
+
+                            <h2>
+                                Evolução do saldo
+                            </h2>
+
+                        </div>
+
+
+                        <select id="periodo">
+
+                            <option value="6">
+                                6 meses
+                            </option>
+
+                            <option value="12">
+                                12 meses
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas id="graficoSaldo"></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span>
+                                Resumo
+                            </span>
+
+                            <h2>
+                                Distribuição
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="distribution" id="distribuicao"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRANSAÇÕES -->
+
+            <section class="panel transactions-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span>
+                            Movimentações
+                        </span>
+
+                        <h2>
+                            Últimas transações
+                        </h2>
+
+                    </div>
+
+
+                    <button id="btnNovaTransacao" class="new-transaction" type="button">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Nova transação
+
+                    </button>
+
+                </div>
+
+
+                <div class="transactions"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- MODAL ASSISTENTE FINANCEIRO IA -->
+    <div id="modalAssistenteIA" class="ai-modal-overlay" aria-hidden="true">
+        <div class="ai-modal" role="dialog" aria-modal="true" aria-labelledby="tituloAssistenteIA">
+            <div class="ai-modal-head">
+                <div class="ai-modal-brand">
+                    <div class="ai-modal-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <div><strong id="tituloAssistenteIA">Assistente FinTrack</strong><span>Seu assistente financeiro</span></div>
+                </div>
+                <button type="button" class="ai-close" id="fecharAssistenteIA" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="ai-messages" id="aiMessages">
+                <div class="ai-message assistant">Olá! Posso analisar seus dados do FinTrack e ajudar você a entender seus gastos, orçamento, metas e investimentos. O que você quer saber?</div>
+            </div>
+            <div class="ai-suggestions">
+                <button type="button" class="ai-suggestion" data-ai-question="Como estão minhas finanças neste mês?">Como estão minhas finanças?</button>
+                <button type="button" class="ai-suggestion" data-ai-question="Onde estou gastando mais?">Onde gasto mais?</button>
+                <button type="button" class="ai-suggestion" data-ai-question="Como estão meus orçamentos neste mês?">Analisar orçamentos</button>
+                <button type="button" class="ai-suggestion" data-ai-question="Faça uma análise educativa dos meus investimentos com base nos dados cadastrados.">Analisar investimentos</button>
+            </div>
+            <div class="ai-status" id="aiStatus" role="status"></div>
+            <div class="ai-disclaimer">A IA usa os dados financeiros disponíveis no seu FinTrack. As respostas são informativas e não constituem recomendação financeira personalizada.</div>
+            <form class="ai-composer" id="aiForm">
+                <textarea id="aiInput" maxlength="2000" placeholder="Pergunte algo sobre suas finanças..." aria-label="Pergunta para o assistente"></textarea>
+                <button type="submit" class="ai-send" id="aiSend" aria-label="Enviar"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL CONECTAR BANCO -->
+    <div id="modalBanco" class="bank-modal-overlay" aria-hidden="true">
+        <div class="bank-modal bank-modal-dashboard" role="dialog" aria-modal="true" aria-labelledby="tituloModalBanco">
+            <div class="bank-modal-head">
+                <div class="bank-modal-title-wrap">
+                    <div class="bank-modal-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <div><span>Open Finance</span><h2 id="tituloModalBanco">Conectar banco</h2></div>
+                </div>
+                <button type="button" class="close-bank" id="fecharModalBanco" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="bank-modal-description">Escolha sua instituição. A autenticação acontece no ambiente seguro do banco/provedor. O FinTrack não recebe sua senha bancária.</p>
+            <div class="provider-list">
+                <button type="button" class="provider-btn" data-bank-provider="banco-a"><i class="fa-solid fa-building-columns"></i><span><strong>Banco A</strong><small>Conexão segura</small></span><i class="fa-solid fa-chevron-right provider-arrow"></i></button>
+                <button type="button" class="provider-btn" data-bank-provider="banco-b"><i class="fa-solid fa-building-columns"></i><span><strong>Banco B</strong><small>Conexão segura</small></span><i class="fa-solid fa-chevron-right provider-arrow"></i></button>
+                <button type="button" class="provider-btn" data-bank-provider="banco-c"><i class="fa-solid fa-building-columns"></i><span><strong>Banco C</strong><small>Conexão segura</small></span><i class="fa-solid fa-chevron-right provider-arrow"></i></button>
+            </div>
+            <div id="feedbackBanco" class="bank-feedback" role="status"></div>
+            <div class="bank-security-note"><i class="fa-solid fa-shield-halved"></i><span>Você controla o consentimento e pode desconectar o banco em Configurações.</span></div>
+        </div>
+    </div>
+
+    <!-- MODAL NOVA TRANSAÇÃO -->
+
+    <div id="modalTransacao" class="modal-overlay">
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span>
+                        FinTrack
+                    </span>
+
+                    <h2>
+                        Nova transação
+                    </h2>
+
+                </div>
+
+
+                <button id="fecharModal" class="close-modal" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <form id="formTransacao">
+
+                <div class="form-group">
+
+                    <label for="descricao">
+                        Descrição
+                    </label>
+
+                    <input type="text" id="descricao" placeholder="Ex: Salário, Mercado..." required>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="valor">
+                            Valor
+                        </label>
+
+                        <input type="number" id="valor" placeholder="0,00" step="0.01" min="0.01" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="tipo">
+                            Tipo
+                        </label>
+
+                        <select id="tipo" required>
+
+                            <option value="despesa">
+                                Despesa
+                            </option>
+
+                            <option value="receita">
+                                Receita
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="categoria">
+                            Categoria
+                        </label>
+
+                        <select id="categoria">
+                            <option value="">Selecione uma categoria</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="data">
+                            Data
+                        </label>
+
+                        <input type="date" id="data" required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button type="button" id="cancelarTransacao" class="btn-cancel">
+                        Cancelar
+                    </button>
+
+
+                    <button type="submit" class="btn-save">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Salvar transação
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- MODAL DE MENSAGEM -->
+
+    <div id="mensagemModal" class="message-overlay">
+
+        <div class="message-modal">
+
+            <div id="mensagemIcon" class="message-icon success">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h3 id="mensagemTitulo">
+                Sucesso!
+            </h3>
+
+            <p id="mensagemTexto">
+                Transação adicionada com sucesso.
+            </p>
+
+            <div class="message-actions">
+
+                <button id="cancelarMensagem" class="message-cancel-button" type="button">
+                    Cancelar
+                </button>
+
+                <button id="fecharMensagem" class="message-button" type="button">
+                    Continuar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="./JS/supabase.js"></script>
+    <script src="./JS/notificacoes.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="./JS/categorias.js"></script>
+    <script src="./JS/dashboard.js"></script>
+    <script src="./JS/bancos.js"></script>
+    <script src="./JS/assinatura.js"></script>
+    <script src="./JS/ai-assistente.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1107 @@
+/* =========================================================
+   ORÇAMENTO — PADRÃO FINTRACK
+   ========================================================= */
+
+
+/* =========================================================
+   ÁREA PRINCIPAL
+   ========================================================= */
+
+.page-content {
+    padding-bottom: 40px;
+}
+
+
+/* =========================================================
+   BARRA DO MÊS
+   ========================================================= */
+
+.budget-toolbar {
+    margin: 30px 38px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.month-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.month-button {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #1d2a3a;
+    border-radius: 10px;
+
+    background: #101b2a;
+    color: #8b98a9;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.month-button:hover {
+    background: #162334;
+    color: #ffffff;
+}
+
+.current-month {
+    height: 40px;
+
+    padding: 0 15px;
+
+    border: 1px solid #1d2a3a;
+    border-radius: 10px;
+
+    background: #101b2a;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.current-month i {
+    color: #00d878;
+}
+
+
+/* =========================================================
+   RESUMO
+   ========================================================= */
+
+.summary-grid {
+    margin: 22px 38px 0;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.summary-card {
+    min-height: 105px;
+
+    padding: 18px;
+
+    border: 1px solid #1d2a3a;
+    border-radius: 15px;
+
+    background: #101b2a;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+}
+
+.summary-icon {
+    width: 45px;
+    height: 45px;
+
+    min-width: 45px;
+
+    border-radius: 11px;
+
+    background: rgba(0, 216, 120, 0.10);
+    color: #00d878;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+}
+
+.summary-icon.expense {
+    background: rgba(255, 101, 112, 0.10);
+    color: #ff6570;
+}
+
+.summary-icon.available {
+    background: rgba(85, 149, 255, 0.10);
+    color: #5595ff;
+}
+
+.summary-icon.percent {
+    background: rgba(165, 108, 255, 0.10);
+    color: #a56cff;
+}
+
+.summary-content {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-content span {
+    color: #8b98a9;
+
+    font-size: 11px;
+
+    margin-bottom: 3px;
+}
+
+.summary-content strong {
+    color: #ffffff;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   TÍTULO
+   ========================================================= */
+
+.section-header {
+    margin: 30px 38px 16px;
+}
+
+.section-header h2 {
+    margin: 0 0 4px;
+
+    color: #ffffff;
+
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.section-header p {
+    margin: 0;
+
+    color: #8b98a9;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   LISTA DE ORÇAMENTOS
+   ========================================================= */
+
+.budget-list {
+    margin: 0 38px;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.budget-card {
+    padding: 19px;
+
+    border: 1px solid #1d2a3a;
+    border-radius: 15px;
+
+    background: #101b2a;
+
+    transition: 0.2s ease;
+}
+
+.budget-card:hover {
+    background: #162334;
+}
+
+.budget-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 16px;
+}
+
+.budget-card-info {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+}
+
+.budget-card-icon {
+    width: 41px;
+    height: 41px;
+
+    min-width: 41px;
+
+    border-radius: 10px;
+
+    background: rgba(0, 216, 120, 0.10);
+    color: #00d878;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+}
+
+.budget-card-title {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.budget-card-title strong {
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.budget-card-title span {
+    color: #8b98a9;
+
+    font-size: 10px;
+
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+   EXCLUIR
+   ========================================================= */
+
+.delete-budget {
+    width: 32px;
+    height: 32px;
+
+    min-width: 32px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: #8b98a9;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.delete-budget:hover {
+    background: rgba(255, 101, 112, 0.08);
+
+    color: #ff6570;
+}
+
+
+/* =========================================================
+   VALORES
+   ========================================================= */
+
+.budget-card-values {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 9px;
+}
+
+.budget-card-values span {
+    color: #8b98a9;
+
+    font-size: 10px;
+}
+
+.budget-card-values strong {
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   PROGRESSO
+   ========================================================= */
+
+.budget-progress {
+    width: 100%;
+    height: 6px;
+
+    margin-top: 13px;
+
+    border-radius: 20px;
+
+    background: #1b293a;
+
+    overflow: hidden;
+}
+
+.budget-progress-fill {
+    width: 0;
+    height: 100%;
+
+    border-radius: 20px;
+
+    background: #00d878;
+
+    transition: width 0.3s ease;
+}
+
+.budget-progress-fill.warning {
+    background: #ffb020;
+}
+
+.budget-progress-fill.danger {
+    background: #ff6570;
+}
+
+
+/* =========================================================
+   ESTADO VAZIO
+   ========================================================= */
+
+.empty-state {
+    margin: 0 38px;
+
+    min-height: 230px;
+
+    padding: 30px 20px;
+
+    border: 1px solid #1d2a3a;
+    border-radius: 15px;
+
+    background: #101b2a;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.empty-icon {
+    width: 52px;
+    height: 52px;
+
+    margin-bottom: 13px;
+
+    border-radius: 12px;
+
+    background: rgba(0, 216, 120, 0.10);
+    color: #00d878;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+}
+
+.empty-state h3 {
+    margin: 0 0 5px;
+
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.empty-state p {
+    max-width: 400px;
+
+    margin: 0 0 16px;
+
+    color: #8b98a9;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.modal-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 2000;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal {
+    position: relative;
+
+    width: 100%;
+    max-width: 470px;
+
+    padding: 27px;
+
+    border: 1px solid #1d2a3a;
+    border-radius: 17px;
+
+    background: #101b2a;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.modal-close {
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: #8b98a9;
+
+    cursor: pointer;
+
+    font-size: 16px;
+}
+
+.modal-close:hover {
+    background: #162334;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   CABEÇALHO DO MODAL
+   ========================================================= */
+
+.modal-header {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 23px;
+
+    padding-right: 35px;
+}
+
+.modal-icon {
+    width: 45px;
+    height: 45px;
+
+    min-width: 45px;
+
+    border-radius: 11px;
+
+    background: rgba(0, 216, 120, 0.10);
+    color: #00d878;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+}
+
+.modal-header h2 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.modal-header p {
+    margin: 2px 0 0;
+
+    color: #8b98a9;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   FORMULÁRIO
+   ========================================================= */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.form-group select,
+.form-group input {
+    width: 100%;
+    height: 44px;
+
+    padding: 0 13px;
+
+    border: 1px solid #1d2a3a;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #0c1726;
+    color: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 12px;
+
+    transition: 0.2s ease;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+    border-color: #00d878;
+}
+
+.form-group select option {
+    background: #101b2a;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   VALOR
+   ========================================================= */
+
+.input-money {
+    position: relative;
+}
+
+.input-money > span {
+    position: absolute;
+
+    left: 13px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #8b98a9;
+
+    font-size: 12px;
+
+    pointer-events: none;
+}
+
+.input-money input {
+    padding-left: 38px;
+}
+
+
+/* =========================================================
+   AÇÕES
+   ========================================================= */
+
+.form-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 9px;
+
+    margin-top: 24px;
+}
+
+
+/* =========================================================
+   MODAL DE MENSAGEM
+   ========================================================= */
+
+.message-modal {
+    width: 100%;
+    max-width: 410px;
+
+    padding: 30px 25px;
+
+    border: 1px solid #1d2a3a;
+    border-radius: 17px;
+
+    background: #101b2a;
+
+    text-align: center;
+}
+
+.message-icon {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background: rgba(0, 216, 120, 0.10);
+    color: #00d878;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+}
+
+.message-icon.warning {
+    background: rgba(255, 176, 32, 0.10);
+
+    color: #ffb020;
+}
+
+.message-modal h2 {
+    margin: 0 0 6px;
+
+    color: #ffffff;
+
+    font-size: 18px;
+}
+
+.message-modal p {
+    margin: 0 0 20px;
+
+    color: #8b98a9;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   CONFIRMAÇÃO
+   ========================================================= */
+
+.confirmation-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 9px;
+}
+
+
+/* =========================================================
+   DESKTOP MENOR / TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .budget-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .budget-toolbar {
+        margin: 25px 25px 0;
+    }
+
+    .summary-grid {
+        margin: 20px 25px 0;
+    }
+
+    .section-header {
+        margin: 25px 25px 15px;
+    }
+
+    .budget-list {
+        margin: 0 25px;
+    }
+
+    .empty-state {
+        margin: 0 25px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .budget-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .month-selector {
+        justify-content: center;
+    }
+
+    .budget-toolbar .primary-button {
+        width: 100%;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .confirmation-actions {
+        flex-direction: column-reverse;
+    }
+
+    .confirmation-actions button {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   CELULAR
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .budget-toolbar {
+        margin: 20px 15px 0;
+    }
+
+    .summary-grid {
+        margin: 18px 15px 0;
+    }
+
+    .section-header {
+        margin: 20px 15px 15px;
+    }
+
+    .budget-list {
+        margin: 0 15px;
+    }
+
+    .empty-state {
+        margin: 0 15px;
+    }
+
+    .summary-card {
+        padding: 16px;
+    }
+
+    .summary-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+    .summary-content strong {
+        font-size: 16px;
+    }
+
+    .modal {
+        padding: 22px 18px;
+    }
+
+}
+/* =========================================================
+   BOTÕES — ORÇAMENTO
+   ========================================================= */
+
+/* BOTÃO PRINCIPAL */
+
+.primary-button {
+    height: 40px;
+
+    padding: 0 17px;
+
+    border: 1px solid #00d878;
+    border-radius: 9px;
+
+    background: #00d878;
+    color: #06120d;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+.primary-button:hover {
+    background: #00c66d;
+    border-color: #00c66d;
+
+    box-shadow: 0 5px 18px rgba(0, 216, 120, 0.18);
+}
+
+.primary-button:active {
+    transform: scale(0.97);
+}
+
+.primary-button i {
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   BOTÃO SECUNDÁRIO
+   ========================================================= */
+
+.secondary-button {
+    height: 40px;
+
+    padding: 0 17px;
+
+    border: 1px solid #1d2a3a;
+    border-radius: 9px;
+
+    background: #162334;
+    color: #aeb8c5;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.secondary-button:hover {
+    background: #1b2b3f;
+
+    border-color: #2a3b50;
+
+    color: #ffffff;
+}
+
+.secondary-button:active {
+    transform: scale(0.97);
+}
+
+
+/* =========================================================
+   BOTÃO PERIGOSO / EXCLUIR
+   ========================================================= */
+
+.danger-button {
+    height: 40px;
+
+    padding: 0 17px;
+
+    border: 1px solid rgba(255, 101, 112, 0.35);
+    border-radius: 9px;
+
+    background: rgba(255, 101, 112, 0.10);
+    color: #ff6570;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.danger-button:hover {
+    background: rgba(255, 101, 112, 0.17);
+
+    border-color: rgba(255, 101, 112, 0.55);
+
+    color: #ff7b85;
+}
+
+.danger-button:active {
+    transform: scale(0.97);
+}
+
+
+/* =========================================================
+   BOTÃO NOVO ORÇAMENTO
+   ========================================================= */
+
+#btnNovoOrcamento,
+#btnNovoOrcamentoEmpty {
+    height: 40px;
+
+    padding: 0 17px;
+
+    border-radius: 9px;
+}
+
+
+/* =========================================================
+   BOTÕES DO FORMULÁRIO
+   ========================================================= */
+
+.form-actions .primary-button,
+.form-actions .secondary-button {
+    min-width: 130px;
+}
+
+
+/* =========================================================
+   BOTÃO CONTINUAR
+   ========================================================= */
+
+#fecharMensagem {
+    min-width: 120px;
+}
+
+
+/* =========================================================
+   BOTÕES DA CONFIRMAÇÃO
+   ========================================================= */
+
+#cancelarConfirmacao,
+#confirmarAcao {
+    min-width: 110px;
+}
+
+
+/* =========================================================
+   BOTÕES DESABILITADOS
+   ========================================================= */
+
+.primary-button:disabled,
+.secondary-button:disabled,
+.danger-button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+
+    transform: none;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    #btnNovoOrcamento,
+    #btnNovoOrcamentoEmpty {
+        width: 100%;
+    }
+
+    .form-actions .primary-button,
+    .form-actions .secondary-button,
+    .confirmation-actions .primary-button,
+    .confirmation-actions .secondary-button,
+    .confirmation-actions .danger-button {
+        width: 100%;
+        min-width: 0;
+    }
+
+}

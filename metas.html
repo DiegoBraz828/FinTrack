@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack - Metas</title>
+
+    <link rel="icon" type="image/png" href="./imagem/fintrack-favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <script src="./JS/preferencias.js"></script>
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/metas.css">
+    <link rel="stylesheet" href="./css/theme.css">
+<script>
+    (function(){
+        try {
+            const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}");
+            let theme = c.tema || "dark";
+            if (theme === "system") {
+                theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            }
+            document.documentElement.dataset.theme = theme;
+        } catch(e) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    })();
+</script>
+</head>
+
+<body>
+
+    <!-- BOTÃO MENU -->
+    <button
+        type="button"
+        id="menuToggle"
+        class="menu-toggle"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+    >
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo-area">
+                <img src="./imagem/logo.png" alt="FinTrack">
+            </div>
+
+            <nav class="menu">
+
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Visão geral</span>
+                </a>
+
+                <a href="transacoes.html" class="menu-item">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    <span>Transações</span>
+                </a>
+
+                <a href="orcamento.html" class="menu-item">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Orçamento</span>
+                </a>
+
+                <a href="relatorios.html" class="menu-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Relatórios</span>
+                </a>
+
+                <a href="investimentos.html" class="menu-item">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Investimentos</span>
+                </a>
+
+                <a href="metas.html" class="menu-item active">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Metas</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="configuracoes.html" class="menu-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Configurações</span>
+                </a>
+
+                <button
+                    type="button"
+                    id="btnLogout"
+                    class="logout"
+                >
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div>
+                    <p class="welcome-small">Finanças</p>
+                    <h1>Metas</h1>
+                </div>
+
+                <div class="user-area">
+
+                    <button
+                        class="notification-button"
+                        type="button"
+                        aria-label="Notificações"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+
+                    <div class="user-info">
+
+                        <img
+                            id="fotoUsuario"
+                            src="./imagem/user-default.svg"
+                            alt="Usuário"
+                        >
+
+                        <div class="user-text">
+
+                            <strong id="nomeTopo">
+                                Usuário
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- METAS -->
+            <section class="goals-page">
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h2>
+                            Minhas metas
+                        </h2>
+
+                        <p>
+                            Defina objetivos e acompanhe seu progresso financeiro.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="btn-primary"
+                        id="novaMeta"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        Nova meta
+                    </button>
+
+                </div>
+
+
+                <!-- LISTA -->
+                <div
+                    class="goals-grid"
+                    id="listaMetas"
+                ></div>
+
+
+                <!-- VAZIO -->
+                <div
+                    class="empty-goals"
+                    id="metasVazio"
+                >
+
+                    <div class="empty-goals-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+
+                    <h3>
+                        Nenhuma meta criada
+                    </h3>
+
+                    <p>
+                        Crie sua primeira meta financeira para começar
+                        a acompanhar seu progresso.
+                    </p>
+
+                    <button
+                        class="btn-primary"
+                        id="novaMetaVazia"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        Criar meta
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================================
+         MODAL DE CRIAR / EDITAR META
+    ====================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="metaModal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="goal-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tituloModalMeta"
+        >
+
+            <button
+                class="modal-close"
+                id="fecharMeta"
+                type="button"
+                aria-label="Fechar"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+
+
+            <div class="modal-title">
+
+                <h2 id="tituloModalMeta">
+                    Criar nova meta
+                </h2>
+
+                <p id="descricaoModalMeta">
+                    Escolha um objetivo e defina quanto você quer alcançar.
+                </p>
+
+            </div>
+
+
+            <form id="formMeta">
+
+                <!-- OBJETIVOS -->
+                <div class="form-group">
+
+                    <label>
+                        Qual é o seu objetivo?
+                    </label>
+
+                    <div
+                        class="goal-suggestions"
+                        id="goalSuggestions"
+                    >
+
+                        <button
+                            type="button"
+                            class="goal-suggestion"
+                            data-objective="Reserva de emergência"
+                        >
+                            <i class="fa-solid fa-shield-heart"></i>
+                            <span>Reserva de emergência</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="goal-suggestion"
+                            data-objective="Comprar um carro"
+                        >
+                            <i class="fa-solid fa-car"></i>
+                            <span>Comprar um carro</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="goal-suggestion"
+                            data-objective="Comprar uma casa"
+                        >
+                            <i class="fa-solid fa-house"></i>
+                            <span>Comprar uma casa</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="goal-suggestion"
+                            data-objective="Fazer uma viagem"
+                        >
+                            <i class="fa-solid fa-plane"></i>
+                            <span>Fazer uma viagem</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="goal-suggestion"
+                            data-objective="Investimentos"
+                        >
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>Investimentos</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="goal-suggestion"
+                            data-objective="Estudos"
+                        >
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>Estudos</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NOME -->
+                <div class="form-group">
+
+                    <label for="metaNome">
+                        Nome da meta
+                    </label>
+
+                    <input
+                        id="metaNome"
+                        type="text"
+                        maxlength="60"
+                        placeholder="Ex.: Minha reserva de emergência"
+                        required
+                    >
+
+                    <small class="input-help">
+                        Você também pode escrever seu próprio objetivo.
+                    </small>
+
+                </div>
+
+
+                <!-- VALOR OBJETIVO -->
+                <div class="form-group">
+
+                    <label for="metaValor">
+                        Quanto você quer alcançar?
+                    </label>
+
+                    <div class="money-input">
+
+                        <span>R$</span>
+
+                        <input
+                            id="metaValor"
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="10.000,00"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- VALOR ATUAL -->
+                <div class="form-group">
+
+                    <label for="metaAtual">
+                        Quanto você já possui?
+                    </label>
+
+                    <div class="money-input">
+
+                        <span>R$</span>
+
+                        <input
+                            id="metaAtual"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                            placeholder="0,00"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="goal-form-error"
+                    id="metaErro"
+                ></div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="btn-cancel"
+                        id="cancelarMeta"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn-primary"
+                        id="salvarMeta"
+                    >
+                        <i class="fa-solid fa-check"></i>
+                        Salvar meta
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MODAL DE EXCLUSÃO
+    ====================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="excluirModal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="delete-modal"
+            role="dialog"
+            aria-modal="true"
+        >
+
+            <div class="delete-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <h2>
+                Excluir meta?
+            </h2>
+
+            <p>
+                Tem certeza que deseja excluir a meta
+                <strong id="nomeMetaExcluir"></strong>?
+            </p>
+
+            <span class="delete-warning">
+                Essa ação não poderá ser desfeita.
+            </span>
+
+
+            <div class="delete-actions">
+
+                <button
+                    type="button"
+                    class="btn-cancel"
+                    id="cancelarExclusao"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-danger"
+                    id="confirmarExclusao"
+                >
+                    <i class="fa-solid fa-trash"></i>
+                    Excluir
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="./JS/supabase.js"></script>
+    <script src="./JS/notificacoes.js"></script>
+
+    <script src="./JS/metas.js"></script>
+
+</body>
+
+</html>

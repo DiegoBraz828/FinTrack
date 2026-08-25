@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack - Orçamento</title>
+
+    <link rel="icon" type="image/png" href="./imagem/fintrack-favicon.png">
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS GLOBAL -->
+    <script src="./JS/preferencias.js"></script>
+    <link rel="stylesheet" href="./css/common.css">
+
+    <!-- CSS DO ORÇAMENTO -->
+    <link rel="stylesheet" href="./css/orcamento.css">
+    <link rel="stylesheet" href="./css/theme.css">
+
+<script>
+    (function(){
+        try {
+            const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}");
+            let theme = c.tema || "dark";
+            if (theme === "system") {
+                theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            }
+            document.documentElement.dataset.theme = theme;
+        } catch(e) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    })();
+</script>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         BOTÃO MENU
+    ====================================================== -->
+
+    <button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+
+
+    <!-- =====================================================
+         DASHBOARD
+    ====================================================== -->
+
+    <div class="dashboard">
+
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+
+            <!-- LOGO -->
+
+            <div class="logo-area">
+
+                <img src="./imagem/logo.png" alt="FinTrack">
+
+            </div>
+
+
+
+            <!-- MENU PRINCIPAL -->
+
+            <nav class="menu">
+
+
+                <!-- VISÃO GERAL -->
+
+                <a href="dashboard.html" class="menu-item">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <span>
+                        Visão geral
+                    </span>
+
+                </a>
+
+
+
+                <!-- TRANSAÇÕES -->
+
+                <a href="transacoes.html" class="menu-item">
+
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                    <span>
+                        Transações
+                    </span>
+
+                </a>
+
+
+
+                <!-- ORÇAMENTO -->
+
+                <a href="orcamento.html" class="menu-item active">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <span>
+                        Orçamento
+                    </span>
+
+                </a>
+
+
+
+                <!-- RELATÓRIOS -->
+
+                <a href="relatorios.html" class="menu-item">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <span>
+                        Relatórios
+                    </span>
+
+                </a>
+
+
+
+                <!-- INVESTIMENTOS -->
+
+                <a href="investimentos.html" class="menu-item">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    <span>
+                        Investimentos
+                    </span>
+
+                </a>
+
+
+
+                <!-- METAS -->
+
+                <a href="metas.html" class="menu-item">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Metas</span>
+                </a>
+
+
+            </nav>
+
+
+
+            <!-- =================================================
+                 PARTE INFERIOR DA SIDEBAR
+            ================================================== -->
+
+            <div class="sidebar-bottom">
+
+
+                <!-- CONFIGURAÇÕES -->
+
+                <a href="configuracoes.html" class="menu-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Configurações</span>
+                </a>
+
+
+
+                <!-- SAIR -->
+
+                <button type="button" id="btnLogout" class="logout">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>
+                        Sair
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- =================================================
+             CONTEÚDO PRINCIPAL
+        ================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 TOPBAR
+            ================================================== -->
+
+            <header class="topbar">
+
+
+                <!-- TÍTULO -->
+
+                <div class="page-title">
+
+                    <span class="topbar-label">
+                        Finanças
+                    </span>
+
+                    <h1>
+                        Orçamento
+                    </h1>
+
+                </div>
+
+
+
+                <!-- USUÁRIO -->
+
+                <div class="user-area">
+
+
+                    <!-- NOTIFICAÇÃO -->
+
+                    <div class="notification">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                    </div>
+
+
+
+                    <!-- INFORMAÇÕES DO USUÁRIO -->
+
+                    <div class="user-info">
+
+
+                        <img id="fotoUsuario" src="./imagem/logo.png" alt="Foto do usuário">
+
+
+                        <div class="user-text">
+
+                            <strong id="nomeTopo">
+                                Usuário
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </header>
+
+
+
+            <!-- =================================================
+                 CONTEÚDO DA PÁGINA
+            ================================================== -->
+
+            <section class="page-content">
+
+
+                <!-- =================================================
+                     TOOLBAR
+                ================================================== -->
+
+                <div class="budget-toolbar">
+
+
+                    <!-- SELETOR DE MÊS -->
+
+                    <div class="month-selector">
+
+
+                        <button type="button" class="month-button" id="mesAnterior" aria-label="Mês anterior">
+
+                            <i class="fa-solid fa-chevron-left"></i>
+
+                        </button>
+
+
+
+                        <div class="current-month">
+
+                            <i class="fa-regular fa-calendar"></i>
+
+                            <span id="mesAtual">
+                                Agosto de 2026
+                            </span>
+
+                        </div>
+
+
+
+                        <button type="button" class="month-button" id="mesProximo" aria-label="Próximo mês">
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <!-- NOVO ORÇAMENTO -->
+
+                    <button type="button" class="primary-button" id="btnNovoOrcamento">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Novo orçamento
+
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     CARDS DE RESUMO
+                ================================================== -->
+
+                <div class="summary-grid">
+
+
+                    <!-- ORÇAMENTO TOTAL -->
+
+                    <div class="summary-card">
+
+
+                        <div class="summary-icon">
+
+                            <i class="fa-solid fa-wallet"></i>
+
+                        </div>
+
+
+                        <div class="summary-content">
+
+                            <span>
+                                Orçamento total
+                            </span>
+
+                            <strong id="orcamentoTotal">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- TOTAL GASTO -->
+
+                    <div class="summary-card">
+
+
+                        <div class="summary-icon expense">
+
+                            <i class="fa-solid fa-arrow-trend-down"></i>
+
+                        </div>
+
+
+                        <div class="summary-content">
+
+                            <span>
+                                Total gasto
+                            </span>
+
+                            <strong id="gastoTotal">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- DISPONÍVEL -->
+
+                    <div class="summary-card">
+
+
+                        <div class="summary-icon available">
+
+                            <i class="fa-solid fa-coins"></i>
+
+                        </div>
+
+
+                        <div class="summary-content">
+
+                            <span>
+                                Disponível
+                            </span>
+
+                            <strong id="disponivelTotal">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- UTILIZADO -->
+
+                    <div class="summary-card">
+
+
+                        <div class="summary-icon percent">
+
+                            <i class="fa-solid fa-chart-pie"></i>
+
+                        </div>
+
+
+                        <div class="summary-content">
+
+                            <span>
+                                Utilizado
+                            </span>
+
+                            <strong id="percentualTotal">
+                                0%
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     TÍTULO DA LISTA
+                ================================================== -->
+
+                <div class="section-header">
+
+
+                    <div>
+
+                        <h2>
+                            Meus orçamentos
+                        </h2>
+
+                        <p>
+                            Acompanhe quanto você planejou gastar em cada categoria.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     LISTA DE ORÇAMENTOS
+                ================================================== -->
+
+                <div class="budget-list" id="listaOrcamentos">
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ESTADO VAZIO
+                ================================================== -->
+
+                <div class="empty-state" id="emptyState">
+
+
+                    <div class="empty-icon">
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Nenhum orçamento criado
+                    </h3>
+
+
+                    <p>
+                        Crie seu primeiro orçamento para começar
+                        a controlar seus gastos.
+                    </p>
+
+
+                    <button type="button" class="primary-button" id="btnNovoOrcamentoEmpty">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Criar orçamento
+
+                    </button>
+
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MODAL — NOVO ORÇAMENTO
+    ====================================================== -->
+
+    <div class="modal-overlay" id="modalOrcamento">
+
+
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModalOrcamento">
+
+
+            <!-- FECHAR -->
+
+            <button type="button" class="modal-close" id="fecharModalOrcamento" aria-label="Fechar">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+
+            <!-- CABEÇALHO -->
+
+            <div class="modal-header">
+
+
+                <div class="modal-icon">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h2 id="tituloModalOrcamento">
+                        Novo orçamento
+                    </h2>
+
+                    <p>
+                        Defina um limite para uma categoria.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- FORMULÁRIO -->
+
+            <form id="formOrcamento">
+
+
+                <!-- CATEGORIA -->
+
+                <div class="form-group">
+
+                    <label for="categoria">
+                        Categoria
+                    </label>
+
+
+                    <select id="categoria" required>
+                            <option value="">Selecione uma categoria</option>
+                        </select>
+
+                </div>
+
+
+
+                <!-- LIMITE -->
+
+                <div class="form-group">
+
+                    <label for="limite">
+                        Limite mensal
+                    </label>
+
+
+                    <div class="input-money">
+
+                        <span>
+                            R$
+                        </span>
+
+
+                        <input type="number" id="limite" min="0.01" step="0.01" placeholder="0,00" required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- AÇÕES -->
+
+                <div class="form-actions">
+
+
+                    <button type="button" class="secondary-button" id="cancelarModalOrcamento">
+
+                        Cancelar
+
+                    </button>
+
+
+
+                    <button type="submit" class="primary-button" id="salvarOrcamento">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Salvar orçamento
+
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MODAL — MENSAGEM
+    ====================================================== -->
+
+    <div class="modal-overlay" id="mensagemModal">
+
+
+        <div class="message-modal">
+
+
+            <div class="message-icon" id="mensagemIcon">
+
+                <i class="fa-solid fa-check"></i>
+
+            </div>
+
+
+            <h2 id="mensagemTitulo">
+                Sucesso
+            </h2>
+
+
+            <p id="mensagemTexto">
+                Operação realizada com sucesso.
+            </p>
+
+
+            <button type="button" class="primary-button" id="fecharMensagem">
+
+                Continuar
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MODAL — CONFIRMAÇÃO
+    ====================================================== -->
+
+    <div class="modal-overlay" id="confirmacaoModal">
+
+
+        <div class="message-modal">
+
+
+            <div class="message-icon warning">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+            </div>
+
+
+            <h2 id="confirmacaoTitulo">
+                Confirmar ação
+            </h2>
+
+
+            <p id="confirmacaoTexto">
+                Tem certeza que deseja continuar?
+            </p>
+
+
+            <div class="confirmation-actions">
+
+
+                <button type="button" class="secondary-button" id="cancelarConfirmacao">
+
+                    Cancelar
+
+                </button>
+
+
+                <button type="button" class="danger-button" id="confirmarAcao">
+
+                    Excluir
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         SCRIPTS
+    ====================================================== -->
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- CONFIGURAÇÃO SUPABASE -->
+
+    <script src="./JS/supabase.js"></script>
+    <script src="./JS/notificacoes.js"></script>
+
+
+    <!-- JAVASCRIPT DO ORÇAMENTO -->
+
+    <script src="./JS/categorias.js"></script>
+    <script src="./JS/orcamento.js"></script>
+
+
+</body>
+
+</html>

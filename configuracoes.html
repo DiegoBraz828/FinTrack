@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack - Configurações</title>
+    <link rel="icon" type="image/png" href="./imagem/fintrack-favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+    (function(){
+        try {
+            const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}");
+            let theme = c.tema || "dark";
+            if (theme === "system") {
+                theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            }
+            document.documentElement.dataset.theme = theme;
+        } catch(e) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    })();
+</script>
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/configuracoes.css">
+    <link rel="stylesheet" href="./css/bancos.css">
+    <link rel="stylesheet" href="./css/planos.css">
+    <link rel="stylesheet" href="./css/theme.css">
+</head>
+<body>
+<button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+    <i class="fa-solid fa-bars"></i>
+</button>
+
+<div class="dashboard">
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-area"><img src="./imagem/logo.png" alt="FinTrack"></div>
+        <nav class="menu">
+            <a href="dashboard.html" class="menu-item"><i class="fa-solid fa-chart-line"></i><span>Visão geral</span></a>
+            <a href="transacoes.html" class="menu-item"><i class="fa-solid fa-arrow-right-arrow-left"></i><span>Transações</span></a>
+            <a href="orcamento.html" class="menu-item"><i class="fa-solid fa-wallet"></i><span>Orçamento</span></a>
+            <a href="relatorios.html" class="menu-item"><i class="fa-solid fa-chart-pie"></i><span>Relatórios</span></a>
+            <a href="investimentos.html" class="menu-item"><i class="fa-solid fa-chart-column"></i><span>Investimentos</span></a>
+            <a href="metas.html" class="menu-item"><i class="fa-solid fa-bullseye"></i><span>Metas</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="configuracoes.html" class="menu-item active"><i class="fa-solid fa-gear"></i><span>Configurações</span></a>
+            <button type="button" id="btnLogout" class="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Sair</span></button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="welcome-small">Finanças</p>
+                <h1>Configurações</h1>
+            </div>
+            <div class="user-area">
+                <button class="notification-button" type="button" aria-label="Notificações"><i class="fa-regular fa-bell"></i></button>
+                <div class="user-info">
+                    <img id="fotoUsuario" src="./imagem/user-default.svg" alt="Usuário">
+                    <div class="user-text">
+                        <strong id="nomeTopo">Usuário</strong>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="settings-page">
+            <div class="page-heading">
+                <div>
+                    <h2>Configurações</h2>
+                    <p>Personalize o FinTrack do seu jeito.</p>
+                </div>
+                <span class="saved-indicator" id="statusConfig"></span>
+            </div>
+
+            <div class="settings-layout">
+                <aside class="settings-nav" id="settingsNav">
+                    <button class="settings-tab active" data-target="conta"><i class="fa-solid fa-user"></i><span>Conta e perfil</span></button>
+                    <button class="settings-tab" data-target="aparencia"><i class="fa-solid fa-palette"></i><span>Aparência</span></button>
+                    <button class="settings-tab" data-target="financeiro"><i class="fa-solid fa-coins"></i><span>Preferências financeiras</span></button>
+                    <button class="settings-tab" data-target="notificacoes"><i class="fa-regular fa-bell"></i><span>Notificações</span></button>
+                    <button class="settings-tab" data-target="bancos"><i class="fa-solid fa-building-columns"></i><span>Bancos e conexões</span></button>
+                    <button class="settings-tab" data-target="plano"><i class="fa-solid fa-crown"></i><span>Plano e assinatura</span></button>
+                    <button class="settings-tab" data-target="seguranca"><i class="fa-solid fa-shield-halved"></i><span>Segurança</span></button>
+                    <button class="settings-tab" data-target="dados"><i class="fa-solid fa-database"></i><span>Dados</span></button>
+                    <button class="settings-tab danger-tab" data-target="perigo"><i class="fa-solid fa-triangle-exclamation"></i><span>Zona de perigo</span></button>
+                </aside>
+
+                <div class="settings-content">
+                    <!-- CONTA -->
+                    <section class="settings-section active" id="conta">
+                        <div class="section-title">
+                            <div class="section-icon"><i class="fa-solid fa-user"></i></div>
+                            <div><h3>Conta e perfil</h3><p>Atualize suas informações pessoais.</p></div>
+                        </div>
+
+                        <div class="profile-preview">
+                            <img id="perfilFoto" src="./imagem/user-default.svg" alt="Foto do perfil">
+                            <div><strong id="perfilNome">Carregando...</strong><span id="perfilEmail">Carregando...</span></div>
+                        </div>
+
+                        <div class="form-grid">
+                            <label class="field"><span>Nome</span><input id="nomePerfil" type="text" maxlength="80" placeholder="Seu nome"></label>
+                            <label class="field"><span>E-mail</span><input id="emailPerfil" type="email" disabled></label>
+                        </div>
+
+                        <div class="section-actions">
+                            <button class="btn-primary" id="salvarPerfil"><i class="fa-solid fa-check"></i> Salvar perfil</button>
+                            <button class="btn-secondary" id="alterarSenha"><i class="fa-solid fa-key"></i> Enviar link para alterar senha</button>
+                        </div>
+                        <p class="action-feedback" id="perfilFeedback"></p>
+                    </section>
+
+                    <!-- APARÊNCIA -->
+                    <section class="settings-section" id="aparencia">
+                        <div class="section-title">
+                            <div class="section-icon"><i class="fa-solid fa-palette"></i></div>
+                            <div><h3>Aparência</h3><p>Escolha como o FinTrack deve aparecer.</p></div>
+                        </div>
+
+                        <div class="setting-block">
+                            <div><strong>Tema</strong><span>Escolha o tema do sistema.</span></div>
+                            <div class="theme-options">
+                                <button class="theme-option" data-theme-value="dark"><i class="fa-solid fa-moon"></i><span>Escuro</span></button>
+                                <button class="theme-option" data-theme-value="light"><i class="fa-solid fa-sun"></i><span>Claro</span></button>
+                                <button class="theme-option" data-theme-value="system"><i class="fa-solid fa-desktop"></i><span>Sistema</span></button>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div><strong>Menu lateral recolhido</strong><span>Use apenas os ícones na sidebar.</span></div>
+                            <label class="switch"><input type="checkbox" id="menuRecolhido"><span></span></label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div><strong>Modo privacidade</strong><span>Esconde valores financeiros com um clique.</span></div>
+                            <label class="switch"><input type="checkbox" id="modoPrivacidade"><span></span></label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div><strong>Animações</strong><span>Ativa transições e movimentos da interface.</span></div>
+                            <label class="switch"><input type="checkbox" id="animacoes" checked><span></span></label>
+                        </div>
+                    </section>
+
+                    <!-- FINANCEIRO -->
+                    <section class="settings-section" id="financeiro">
+                        <div class="section-title">
+                            <div class="section-icon"><i class="fa-solid fa-coins"></i></div>
+                            <div><h3>Preferências financeiras</h3><p>Defina como os valores serão apresentados.</p></div>
+                        </div>
+
+                        <div class="form-grid">
+                            <label class="field"><span>Moeda</span><select id="moeda"><option value="BRL">Real brasileiro (R$)</option><option value="USD">Dólar (US$)</option><option value="EUR">Euro (€)</option></select></label>
+                            <label class="field"><span>Primeiro dia do mês financeiro</span><select id="inicioMes"><option value="1">Dia 1</option><option value="5">Dia 5</option><option value="10">Dia 10</option><option value="15">Dia 15</option></select></label>
+                            <label class="field"><span>Formato de data</span><select id="formatoData"><option value="DD/MM/YYYY">DD/MM/AAAA</option><option value="MM/DD/YYYY">MM/DD/AAAA</option></select></label>
+                            <label class="field"><span>Alerta de orçamento</span><select id="alertaOrcamento"><option value="50">Ao atingir 50%</option><option value="70">Ao atingir 70%</option><option value="80">Ao atingir 80%</option><option value="90">Ao atingir 90%</option></select></label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div><strong>Mostrar valores em reais</strong><span>Exibe os valores monetários normalmente.</span></div>
+                            <label class="switch"><input type="checkbox" id="mostrarValores" checked><span></span></label>
+                        </div>
+
+                        <button class="btn-primary save-section" id="salvarFinanceiro"><i class="fa-solid fa-check"></i> Salvar preferências financeiras</button>
+                        <p class="action-feedback" id="financeiroFeedback"></p>
+                    </section>
+
+                    <!-- NOTIFICAÇÕES -->
+                    <section class="settings-section" id="notificacoes">
+                        <div class="section-title">
+                            <div class="section-icon"><i class="fa-regular fa-bell"></i></div>
+                            <div><h3>Notificações</h3><p>Escolha os alertas que deseja receber.</p></div>
+                        </div>
+
+                        <div class="setting-row"><div><strong>Notificações do FinTrack</strong><span>Ativa ou desativa os alertas internos.</span></div><label class="switch"><input type="checkbox" id="notificacoesAtivas" checked><span></span></label></div>
+                        <div class="setting-row"><div><strong>Contas próximas do vencimento</strong><span>Avise quando uma conta estiver perto do vencimento.</span></div><label class="switch"><input type="checkbox" id="alertaContas" checked><span></span></label></div>
+                        <div class="setting-row"><div><strong>Orçamento próximo do limite</strong><span>Avise antes de ultrapassar um orçamento.</span></div><label class="switch"><input type="checkbox" id="alertaBudget" checked><span></span></label></div>
+                        <div class="setting-row"><div><strong>Meta atingida</strong><span>Avise quando uma meta chegar a 100%.</span></div><label class="switch"><input type="checkbox" id="alertaMetas" checked><span></span></label></div>
+                        <div class="setting-row"><div><strong>Dividendos recebidos</strong><span>Notifique novos rendimentos registrados.</span></div><label class="switch"><input type="checkbox" id="alertaDividendos" checked><span></span></label></div>
+
+                        <div class="setting-block quiet-hours">
+                            <div><strong>Horário silencioso</strong><span>Não exibir alertas nesse período.</span></div>
+                            <div class="time-fields"><input id="silencioInicio" type="time" value="22:00"><span>até</span><input id="silencioFim" type="time" value="07:00"></div>
+                        </div>
+                        <button class="btn-primary save-section" id="salvarNotificacoes"><i class="fa-solid fa-check"></i> Salvar notificações</button>
+                        <p class="action-feedback" id="notificacoesFeedback"></p>
+                    </section>
+
+                    <!-- BANCOS -->
+                    <section class="settings-section" id="bancos">
+                        <div class="section-title">
+                            <div class="section-icon"><i class="fa-solid fa-building-columns"></i></div>
+                            <div><h3>Bancos e conexões</h3><p>Gerencie as instituições autorizadas a sincronizar seus dados.</p></div>
+                        </div>
+                        <div class="bank-settings-list" id="listaBancosConfiguracoes">
+                            <div class="bank-settings-loading"><i class="fa-solid fa-spinner fa-spin"></i> Carregando conexões...</div>
+                        </div>
+                        <div class="settings-bank-actions">
+                            <button class="btn-primary" type="button" id="btnConectarBancoConfiguracoes"><i class="fa-solid fa-link"></i> Conectar outro banco</button>
+                        </div>
+                        <p class="action-feedback" id="bancosFeedback"></p>
+                        <div class="security-note"><i class="fa-solid fa-shield-halved"></i><span>Desconectar interrompe novas sincronizações. As transações que já foram importadas permanecem no seu histórico, salvo se você optar por excluí-las separadamente.</span></div>
+                    </section>
+
+                    <!-- PLANO -->
+                    <section class="settings-section" id="plano">
+                        <div class="section-title">
+                            <div class="section-icon"><i class="fa-solid fa-crown"></i></div>
+                            <div><h3>Plano e assinatura</h3><p>Veja seu plano atual e gerencie sua assinatura.</p></div>
+                        </div>
+                        <div class="plan-settings-card">
+                            <div>
+                                <span class="plan-settings-label">Seu plano</span>
+                                <strong id="configPlanoNome">Carregando...</strong>
+                                <p id="configPlanoDescricao">Verificando sua assinatura.</p>
+                            </div>
+                            <div class="plan-settings-actions">
+                                <a class="btn-primary" href="planos.html"><i class="fa-solid fa-crown"></i> Ver planos</a>
+                                <button class="btn-secondary" type="button" id="configGerenciarPlano" style="display:none"><i class="fa-solid fa-credit-card"></i> Gerenciar assinatura</button>
+                            </div>
+                        </div>
+                        <p class="action-feedback" id="planoFeedback"></p>
+                    </section>
+
+                    <!-- SEGURANÇA -->
+                    <section class="settings-section" id="seguranca">
+                        <div class="section-title">
+                            <div class="section-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div><h3>Segurança</h3><p>Proteja sua conta e suas informações.</p></div>
+                        </div>
+
+                        <div class="security-card">
+                            <div class="security-icon"><i class="fa-solid fa-key"></i></div>
+                            <div><strong>Alterar senha</strong><span>Enviaremos um link seguro para o seu e-mail.</span></div>
+                            <button class="btn-secondary" id="senhaSeguranca">Alterar senha</button>
+                        </div>
+                        <div class="security-card">
+                            <div class="security-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+                            <div><strong>Encerrar outras sessões</strong><span>Desconecta outros dispositivos onde sua conta está aberta.</span></div>
+                            <button class="btn-secondary" id="encerrarSessoes">Encerrar</button>
+                        </div>
+                        <div class="security-note"><i class="fa-solid fa-circle-info"></i><span>Autenticação em dois fatores poderá ser adicionada quando o módulo de segurança do backend estiver habilitado.</span></div>
+                        <p class="action-feedback" id="segurancaFeedback"></p>
+                    </section>
+
+                    <!-- DADOS -->
+                    <section class="settings-section" id="dados">
+                        <div class="section-title">
+                            <div class="section-icon"><i class="fa-solid fa-database"></i></div>
+                            <div><h3>Dados</h3><p>Tenha controle sobre suas preferências locais.</p></div>
+                        </div>
+
+                        <div class="data-action"><div><strong>Exportar configurações</strong><span>Baixa um arquivo JSON com suas preferências do FinTrack.</span></div><button class="btn-secondary" id="exportarDados"><i class="fa-solid fa-download"></i> Exportar</button></div>
+                        <div class="data-action"><div><strong>Importar configurações</strong><span>Restaure um arquivo de preferências exportado anteriormente.</span></div><label class="btn-secondary file-button"><i class="fa-solid fa-upload"></i> Importar<input id="importarDados" type="file" accept=".json" hidden></label></div>
+                        <div class="data-action"><div><strong>Restaurar preferências</strong><span>Volta as configurações deste dispositivo para o padrão.</span></div><button class="btn-secondary" id="restaurarConfig">Restaurar</button></div>
+                        <p class="action-feedback" id="dadosFeedback"></p>
+                    </section>
+
+                    <!-- PERIGO -->
+                    <section class="settings-section" id="perigo">
+                        <div class="section-title danger-title">
+                            <div class="section-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div><h3>Zona de perigo</h3><p>Ações que podem remover dados ou encerrar sua sessão.</p></div>
+                        </div>
+                        <div class="danger-box">
+                            <div><div><strong>Limpar preferências deste dispositivo</strong><span>Remove somente as configurações locais do FinTrack.</span></div><button class="btn-danger" id="limparPreferencias">Limpar</button></div>
+                            <div><div><strong>Sair da conta</strong><span>Encerra sua sessão atual.</span></div><button class="btn-danger" id="sairPerigo">Sair</button></div>
+                        </div>
+                        <div class="security-note warning-note"><i class="fa-solid fa-triangle-exclamation"></i><span>A exclusão definitiva da conta deve ser feita por uma função segura no backend; não colocamos uma chave administrativa no navegador.</span></div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="modal-overlay" id="confirmModal" aria-hidden="true">
+    <div class="confirm-modal">
+        <div class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h2 id="confirmTitle">Confirmar ação</h2>
+        <p id="confirmText">Tem certeza?</p>
+        <div class="confirm-actions">
+            <button class="btn-secondary" id="confirmCancel">Cancelar</button>
+            <button class="btn-danger" id="confirmOk">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./JS/supabase.js"></script>
+    <script src="./JS/notificacoes.js"></script>
+<script src="./JS/preferencias.js"></script>
+<script src="./JS/configuracoes.js"></script>
+<script src="./JS/bancos.js"></script>
+<script src="./JS/assinatura.js"></script>
+<script src="./JS/planos-config.js"></script>
+</body>
+</html>

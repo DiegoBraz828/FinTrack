@@ -1,0 +1,507 @@
+/* =========================================================
+   FINTRACK — TEMA GLOBAL
+   Este arquivo deve ser carregado POR ÚLTIMO em todas as
+   páginas internas do sistema.
+========================================================= */
+
+html[data-theme="light"] {
+    color-scheme: light;
+
+    --background: #f4f7fb;
+    --background-secondary: #ffffff;
+    --card: #ffffff;
+    --card-hover: #eef3f8;
+
+    --white: #172033;
+    --text: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+
+    --border: rgba(15, 23, 42, .10);
+    --danger: #e54861;
+    --warning: #c78a17;
+    --blue: #1687bd;
+}
+
+html[data-theme="light"] body {
+    background: var(--background) !important;
+    color: var(--text) !important;
+}
+
+/* ---------- estrutura comum ---------- */
+html[data-theme="light"] .main-content,
+html[data-theme="light"] .dashboard,
+html[data-theme="light"] .page-content,
+html[data-theme="light"] .main-content-wrapper {
+    background: var(--background) !important;
+    color: var(--text) !important;
+}
+
+html[data-theme="light"] .sidebar {
+    background: #fff !important;
+    border-right-color: var(--border) !important;
+    box-shadow: 3px 0 20px rgba(20,35,55,.04) !important;
+}
+
+html[data-theme="light"] .logo-area {
+    border-bottom-color: var(--border) !important;
+}
+
+html[data-theme="light"] .menu-item {
+    color: #64748b !important;
+}
+
+html[data-theme="light"] .menu-item:hover,
+html[data-theme="light"] .menu-item.active {
+    color: var(--green) !important;
+    background: rgba(0,210,106,.08) !important;
+}
+
+html[data-theme="light"] .topbar {
+    background: rgba(244,247,251,.96) !important;
+    border-bottom-color: var(--border) !important;
+    color: var(--text) !important;
+}
+
+html[data-theme="light"] .topbar h1,
+html[data-theme="light"] .topbar h2,
+html[data-theme="light"] .topbar h3,
+html[data-theme="light"] .page-heading h1,
+html[data-theme="light"] .page-heading h2,
+html[data-theme="light"] .section-header h2 {
+    color: var(--white) !important;
+}
+
+html[data-theme="light"] .page-kicker,
+html[data-theme="light"] .section-header p {
+    color: var(--text-secondary) !important;
+}
+
+html[data-theme="light"] .notification-button,
+html[data-theme="light"] .refresh-button,
+html[data-theme="light"] .menu-toggle {
+    background: #fff !important;
+    color: #64748b !important;
+    border-color: var(--border) !important;
+}
+
+html[data-theme="light"] .user-info {
+    background: transparent !important;
+    color: var(--white) !important;
+}
+
+html[data-theme="light"] .user-info strong,
+html[data-theme="light"] .user-info span {
+    color: var(--white) !important;
+}
+
+html[data-theme="light"] .user-info span {
+    color: var(--text-muted) !important;
+}
+
+/* ---------- textos ---------- */
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4,
+html[data-theme="light"] h5,
+html[data-theme="light"] h6 {
+    color: var(--white) !important;
+}
+
+html[data-theme="light"] p {
+    color: var(--text-secondary);
+}
+
+/* ---------- formulários ---------- */
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea,
+html[data-theme="light"] .form-group input,
+html[data-theme="light"] .form-group select,
+html[data-theme="light"] .field input,
+html[data-theme="light"] .field select,
+html[data-theme="light"] .time-fields input {
+    background: #fff !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="light"] option {
+    background: #fff !important;
+    color: var(--text) !important;
+}
+
+/* ---------- cards/painéis genéricos ---------- */
+html[data-theme="light"] .card,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .content-grid > .card,
+html[data-theme="light"] .summary-card,
+html[data-theme="light"] .investments-card,
+html[data-theme="light"] .settings-section,
+html[data-theme="light"] .goal-card,
+html[data-theme="light"] .goals-grid > .goal-card {
+    background: #fff !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+    box-shadow: 0 8px 30px rgba(20,35,55,.06) !important;
+}
+
+/* =========================================================
+   ORÇAMENTO — corrige as cores fixas que ignoravam o tema
+========================================================= */
+html[data-theme="light"] .month-button,
+html[data-theme="light"] .current-month,
+html[data-theme="light"] .summary-card,
+html[data-theme="light"] .budget-card,
+html[data-theme="light"] .empty-state,
+html[data-theme="light"] .modal,
+html[data-theme="light"] .message-modal,
+html[data-theme="light"] .secondary-button {
+    background: #fff !important;
+    border-color: var(--border) !important;
+}
+
+html[data-theme="light"] .month-button {
+    color: #64748b !important;
+}
+
+html[data-theme="light"] .month-button:hover,
+html[data-theme="light"] .modal-close:hover,
+html[data-theme="light"] .budget-card:hover {
+    background: #f0f4f8 !important;
+}
+
+html[data-theme="light"] .current-month,
+html[data-theme="light"] .current-month i {
+    color: var(--white) !important;
+}
+
+html[data-theme="light"] .summary-content span,
+html[data-theme="light"] .budget-card-title span,
+html[data-theme="light"] .budget-card-values span,
+html[data-theme="light"] .empty-state p,
+html[data-theme="light"] .modal-header p,
+html[data-theme="light"] .message-modal p {
+    color: var(--text-secondary) !important;
+}
+
+html[data-theme="light"] .summary-content strong,
+html[data-theme="light"] .budget-card-title strong,
+html[data-theme="light"] .budget-card-values strong,
+html[data-theme="light"] .empty-state h3,
+html[data-theme="light"] .modal-header h2,
+html[data-theme="light"] .form-group label,
+html[data-theme="light"] .message-modal h2 {
+    color: var(--white) !important;
+}
+
+html[data-theme="light"] .delete-budget,
+html[data-theme="light"] .modal-close {
+    color: #64748b !important;
+}
+
+html[data-theme="light"] .budget-progress {
+    background: #e2e8f0 !important;
+}
+
+html[data-theme="light"] .form-group select,
+html[data-theme="light"] .form-group input {
+    background: #fff !important;
+    color: var(--text) !important;
+}
+
+html[data-theme="light"] .form-group select option {
+    background: #fff !important;
+    color: var(--text) !important;
+}
+
+html[data-theme="light"] .modal-overlay {
+    background: rgba(15,23,42,.35) !important;
+}
+
+html[data-theme="light"] .secondary-button {
+    color: #64748b !important;
+}
+
+html[data-theme="light"] .secondary-button:hover {
+    background: #eef2f7 !important;
+    color: var(--white) !important;
+}
+
+/* =========================================================
+   DASHBOARD — alguns componentes possuem cores fixas
+========================================================= */
+html[data-theme="light"] .chart-container,
+html[data-theme="light"] .transactions-panel,
+html[data-theme="light"] .distribution,
+html[data-theme="light"] .new-transaction,
+html[data-theme="light"] .modal,
+html[data-theme="light"] .message-modal {
+    color: var(--text) !important;
+}
+
+html[data-theme="light"] .chart-container,
+html[data-theme="light"] .transactions-panel,
+html[data-theme="light"] .distribution,
+html[data-theme="light"] .new-transaction {
+    background: #fff !important;
+    border-color: var(--border) !important;
+}
+
+html[data-theme="light"] .transaction-info strong,
+html[data-theme="light"] .transaction-value,
+html[data-theme="light"] .panel-header h2,
+html[data-theme="light"] .card-top h3 {
+    color: var(--white) !important;
+}
+
+html[data-theme="light"] .transaction-info span,
+html[data-theme="light"] .transaction-date,
+html[data-theme="light"] .distribution-info span {
+    color: var(--text-secondary) !important;
+}
+
+html[data-theme="light"] .distribution-bar {
+    background: #e6ebf0 !important;
+}
+
+html[data-theme="light"] .modal-overlay,
+html[data-theme="light"] .message-overlay {
+    background: rgba(15,23,42,.35) !important;
+}
+
+/* =========================================================
+   TRANSAÇÕES
+========================================================= */
+html[data-theme="light"] .transaction-row,
+html[data-theme="light"] .transactions-list,
+html[data-theme="light"] .transactions-panel,
+html[data-theme="light"] .empty-state,
+html[data-theme="light"] .loading {
+    background: #fff !important;
+    color: var(--text) !important;
+}
+
+html[data-theme="light"] .transaction-row {
+    border-color: var(--border) !important;
+}
+
+html[data-theme="light"] .transaction-row:hover {
+    background: #f8fafc !important;
+}
+
+html[data-theme="light"] .transaction-main strong,
+html[data-theme="light"] .transaction-value {
+    color: var(--white) !important;
+}
+
+html[data-theme="light"] .transaction-main span,
+html[data-theme="light"] .transaction-count {
+    color: var(--text-secondary) !important;
+}
+
+/* =========================================================
+   INVESTIMENTOS — como a maior parte usa variáveis, aqui
+   corrigimos principalmente áreas que ainda têm cores fixas.
+========================================================= */
+html[data-theme="light"] .ticker-suggestions,
+html[data-theme="light"] .asset-results,
+html[data-theme="light"] .quote-preview,
+html[data-theme="light"] .investments-notice,
+html[data-theme="light"] .info-box,
+html[data-theme="light"] .table-wrapper {
+    background: #fff !important;
+    border-color: var(--border) !important;
+    color: var(--text) !important;
+}
+
+html[data-theme="light"] .ticker-suggestion:hover {
+    background: #f0f4f8 !important;
+}
+
+html[data-theme="light"] .ticker-suggestion-symbol,
+html[data-theme="light"] .quote-name,
+html[data-theme="light"] .quote-total,
+html[data-theme="light"] .quote-price,
+html[data-theme="light"] .asset-name,
+html[data-theme="light"] .asset-info strong,
+html[data-theme="light"] .summary-value,
+html[data-theme="light"] .summary-content strong {
+    color: var(--white) !important;
+}
+
+html[data-theme="light"] .ticker-suggestion-name,
+html[data-theme="light"] .ticker-suggestion-type,
+html[data-theme="light"] .quote-loading,
+html[data-theme="light"] .quote-data,
+html[data-theme="light"] .asset-info span,
+html[data-theme="light"] .summary-label {
+    color: var(--text-secondary) !important;
+}
+
+html[data-theme="light"] .investment-modal,
+html[data-theme="light"] .delete-modal {
+    background: #fff !important;
+    border-color: var(--border) !important;
+}
+
+/* =========================================================
+   METAS
+========================================================= */
+html[data-theme="light"] .goal-modal,
+html[data-theme="light"] .delete-modal,
+html[data-theme="light"] .goal-suggestions,
+html[data-theme="light"] .goal-suggestion {
+    background: #fff !important;
+    border-color: var(--border) !important;
+    color: var(--text) !important;
+}
+
+html[data-theme="light"] .goal-suggestion:hover {
+    background: #f0f4f8 !important;
+}
+
+html[data-theme="light"] .goal-name,
+html[data-theme="light"] .goal-title-area h3,
+html[data-theme="light"] .goal-target,
+html[data-theme="light"] .goal-current,
+html[data-theme="light"] .goal-values {
+    color: var(--white) !important;
+}
+
+html[data-theme="light"] .goal-percent,
+html[data-theme="light"] .goal-status,
+html[data-theme="light"] .input-help,
+html[data-theme="light"] .goal-form-error {
+    color: var(--text-secondary) !important;
+}
+
+/* =========================================================
+   CONFIGURAÇÕES
+========================================================= */
+html[data-theme="light"] .settings-section,
+html[data-theme="light"] .confirm-modal {
+    background: #fff !important;
+    border-color: var(--border) !important;
+    box-shadow: 0 20px 60px rgba(15,23,42,.08) !important;
+}
+
+html[data-theme="light"] .theme-option,
+html[data-theme="light"] .btn-secondary {
+    background: #f8fafc !important;
+    border-color: var(--border) !important;
+    color: #64748b !important;
+}
+
+html[data-theme="light"] .theme-option:hover,
+html[data-theme="light"] .btn-secondary:hover {
+    background: #eef2f7 !important;
+    color: var(--white) !important;
+}
+
+html[data-theme="light"] .theme-option.active {
+    background: rgba(0,210,106,.08) !important;
+    border-color: var(--green) !important;
+    color: #008f4a !important;
+}
+
+html[data-theme="light"] .setting-row,
+html[data-theme="light"] .setting-block,
+html[data-theme="light"] .data-action,
+html[data-theme="light"] .security-card {
+    border-bottom-color: var(--border) !important;
+}
+
+html[data-theme="light"] .danger-box {
+    background: #fffafa !important;
+}
+
+/* =========================================================
+   PRIVACIDADE / ANIMAÇÕES
+========================================================= */
+html[data-privacy="true"] .privacy-value,
+html[data-privacy="true"] .money-value {
+    filter: blur(7px);
+    user-select: none;
+}
+
+html[data-animations="false"] *,
+html[data-animations="false"] *::before,
+html[data-animations="false"] *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+}
+
+/* =========================================================
+   RELATÓRIOS - TEMA CLARO
+   ========================================================= */
+html[data-theme="light"] .reports-header h2,
+html[data-theme="light"] .report-card-content strong,
+html[data-theme="light"] .panel-header h3,
+html[data-theme="light"] .category-legend-value,
+html[data-theme="light"] .expense-ranking-value,
+html[data-theme="light"] .monthly-table td:first-child,
+html[data-theme="light"] .reports-empty h3 {
+    color: var(--white) !important;
+}
+
+html[data-theme="light"] .reports-header p,
+html[data-theme="light"] .report-card-content span,
+html[data-theme="light"] .report-card-content small,
+html[data-theme="light"] .panel-header p,
+html[data-theme="light"] .category-legend-name,
+html[data-theme="light"] .expense-ranking-name,
+html[data-theme="light"] .expense-ranking-number,
+html[data-theme="light"] .monthly-table th,
+html[data-theme="light"] .monthly-table td,
+html[data-theme="light"] .reports-empty p,
+html[data-theme="light"] .report-loading {
+    color: var(--text-secondary) !important;
+}
+
+html[data-theme="light"] .period-selector,
+html[data-theme="light"] .report-card,
+html[data-theme="light"] .report-panel,
+html[data-theme="light"] .reports-empty {
+    background: #ffffff !important;
+    border-color: var(--border) !important;
+    box-shadow: 0 8px 25px rgba(20,30,40,.06) !important;
+}
+
+html[data-theme="light"] .period-selector select {
+    color: var(--white) !important;
+    background: transparent !important;
+}
+
+html[data-theme="light"] .period-selector select option {
+    background: #ffffff !important;
+    color: var(--white) !important;
+}
+
+html[data-theme="light"] .expense-ranking-number {
+    background: #f0f3f6 !important;
+}
+
+html[data-theme="light"] .expense-ranking-bar {
+    background: #e7ebef !important;
+}
+
+html[data-theme="light"] .monthly-table th {
+    border-bottom-color: var(--border) !important;
+}
+
+html[data-theme="light"] .monthly-table td {
+    border-bottom-color: var(--border-light) !important;
+}
+
+html[data-theme="light"] .monthly-table tbody tr:hover {
+    background: #f8fafb !important;
+}

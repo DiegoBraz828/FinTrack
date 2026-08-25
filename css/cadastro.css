@@ -1,0 +1,580 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: url("/imagem/background-site.png") no-repeat center center fixed;
+    background-size: cover;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.content {
+    background-color: #f5f5f5;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    max-width: 960px;
+    height: 680px;
+    /* Aumentamos um pouco para caber todos os inputs com folga */
+    position: relative;
+    overflow: hidden;
+}
+
+/* O fundo verde que divide o card ao meio */
+.content::before {
+    content: "";
+    position: absolute;
+    background-color: #00d26a;
+    width: 40%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+    transition: all 0.5s ease-in-out;
+    z-index: 2;
+}
+
+/* Telas de conteúdo (Cadastro e Login) */
+.first-content,
+.second-content {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    transition: all 0.5s ease-in-out;
+}
+
+/* Divisão exata das duas metades para não esmagar os textos */
+.first-column {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 10;
+    height: 100%;
+    padding: 10px;
+}
+
+.second-column {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    height: 100%;
+    padding: 10px;
+}
+
+.title {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.title-2 {
+    color: #00d26a;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+.description-2,
+.discription-l {
+    color: #333;
+    font-size: 14px;
+    font-weight: 300;
+    margin-bottom: 15px;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    background-color: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #fff;
+    color: #00b35a;
+}
+
+.btn-create {
+    background: #00d26a;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 15px;
+    width: 100%;
+    max-width: 300px;
+    align-self: center;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.btn-create:hover {
+    background: #00b35a;
+}
+
+.item-social-media {
+    background-color: #00d26a;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    width: 300px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.item-social-media:hover {
+    background-color: #00b35a;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Caixas de Input com Ícones */
+form label {
+    display: flex;
+    align-items: center;
+    background-color: #f5f4f4;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 300px;
+    margin-bottom: 8px;
+    /* Margem reduzida para caber tudo no meio */
+    padding-left: 12px;
+}
+
+form label input {
+    border: none;
+    outline: none;
+    padding: 12px;
+    width: 100%;
+    background: transparent;
+}
+
+.icon {
+    color: #00d26a;
+    font-size: 16px;
+}
+
+.esqueceu-senha {
+    color: #00b35a;
+    font-size: 13px;
+    text-decoration: none;
+    margin: 10px 0;
+}
+
+/* ==================== ESTADOS DE TRANSIÇÃO (JS) ==================== */
+
+/* Estado Inicial: Cadastro visível, Login oculto */
+.first-content {
+    opacity: 1;
+    z-index: 5;
+}
+
+.second-content {
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Inverte a ordem das colunas no Login */
+.second-content .first-column {
+    order: 2;
+}
+
+.second-content .second-column {
+    order: 1;
+}
+
+/* Quando a classe .sign-in-js for ativada no body pelo JavaScript */
+.sign-in-js .first-content {
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.sign-in-js .second-content {
+    opacity: 1;
+    z-index: 5;
+    pointer-events: all;
+}
+
+/* Move o painel verde para a direita */
+.sign-in-js .content::before {
+    left: 60%;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+
+/* ==================== RESPONSIVIDADE (CELULARES) ==================== */
+@media (max-width: 768px) {
+    .content {
+        width: 95%; /* O card ocupa quase a tela toda nas laterais */
+        height: auto; /* Deixa a altura livre para se adaptar ao conteúdo */
+        min-height: 100vh; /* Em telas muito pequenas, pode virar a tela cheia */
+        padding: 15px;
+    }
+
+    /* Esconde o fundo verde original, pois vamos tratar as colunas individualmente */
+    .content::before {
+        display: none; 
+    }
+
+    /* Transforma o container em bloco para empilhar as colunas */
+    .first-content, .second-content {
+        position: relative; /* Remove o absoluto para o conteúdo fluir naturalmente */
+        flex-direction: column; /* Empilha: uma embaixo da outra */
+        justify-content: flex-start;
+        padding: 10px;
+        height: auto;
+    }
+
+    /* Configuração da coluna verde no mobile */
+    .first-column {
+        width: 100%;
+        height: auto;
+        background-color: #00d26a; /* Aplica o verde direto na coluna */
+        padding: 30px 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    /* Configuração da coluna branca (Formulário) no mobile */
+    .second-column {
+        width: 100%;
+        height: auto;
+        padding: 10px 0;
+    }
+
+    /* Ajusta as caixas de input e botões para não estourarem a tela do celular */
+    form label, 
+    .item-social-media, 
+    .btn-create {
+        width: 100% !important; /* Força a ocupar a largura disponível do celular */
+        max-width: 100%;
+    }
+
+    /* Ajustes específicos para a inversão de tela no modo Login */
+    .second-content .first-column {
+        order: 1; /* Mantém a parte verde no topo também no login */
+    }
+    
+    .second-content .second-column {
+        order: 2; /* Formulário embaixo */
+    }
+
+    /* Remove efeitos de transição de opacidade bruscos que quebram o mobile */
+    .second-content {
+        position: absolute;
+    }
+    
+    .sign-in-js .first-content {
+        display: none; /* Esconde completamente em vez de apenas zerar opacidade */
+    }
+
+    .sign-in-js .second-content {
+        position: relative;
+        opacity: 1;
+        pointer-events: all;
+    }
+}
+/* =========================================================
+   MODAL PERSONALIZADO FINTRACK
+========================================================= */
+
+.modal-overlay {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.70);
+
+    backdrop-filter: blur(6px);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    z-index: 99999;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+
+/* MODAL ABERTO */
+
+.modal-overlay.active {
+
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+/* =========================================================
+   CAIXA
+========================================================= */
+
+.custom-modal {
+
+    width: 90%;
+
+    max-width: 420px;
+
+    padding: 35px 30px;
+
+    text-align: center;
+
+    border-radius: 22px;
+
+    background: #0b1320;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5);
+
+    transform: scale(0.85);
+
+    transition:
+        transform 0.25s ease;
+}
+
+
+/* ANIMAÇÃO */
+
+.modal-overlay.active .custom-modal {
+
+    transform: scale(1);
+}
+
+
+/* =========================================================
+   ÍCONE
+========================================================= */
+
+.modal-icon {
+
+    width: 65px;
+
+    height: 65px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: rgba(0, 210, 106, 0.12);
+
+    color: #00d26a;
+
+    font-size: 27px;
+}
+
+
+/* =========================================================
+   TÍTULO
+========================================================= */
+
+.custom-modal h2 {
+
+    color: white;
+
+    font-size: 24px;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   MENSAGEM
+========================================================= */
+
+.custom-modal p {
+
+    color: #b6bcc8;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   BOTÃO
+========================================================= */
+
+.modal-btn {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #00d26a;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.modal-btn:hover {
+
+    background: #00b35a;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   MODAL DE ERRO
+========================================================= */
+
+.custom-modal.error .modal-icon {
+
+    background: rgba(255, 80, 80, 0.12);
+
+    color: #ff5c5c;
+}
+
+.custom-modal.error .modal-btn {
+
+    background: #ff5c5c;
+}
+
+.custom-modal.error .modal-btn:hover {
+
+    background: #e84a4a;
+}
+
+
+/* =========================================================
+   MODAL DE AVISO
+========================================================= */
+
+.custom-modal.warning .modal-icon {
+
+    background: rgba(255, 193, 7, 0.12);
+
+    color: #ffc107;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 500px) {
+
+    .custom-modal {
+
+        max-width: 350px;
+
+        padding: 30px 22px;
+    }
+
+    .custom-modal h2 {
+
+        font-size: 21px;
+    }
+
+    .custom-modal p {
+
+        font-size: 14px;
+    }
+
+}
+
+.logo img {
+    width: 230px;
+
+    height: auto;
+
+    display: block;
+
+    transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.03);
+}
