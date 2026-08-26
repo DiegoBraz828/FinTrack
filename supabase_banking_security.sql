@@ -56,6 +56,16 @@ alter table if exists public.transacoes
 alter table if exists public.transacoes
     add column if not exists origem text not null default 'manual';
 
+
+
+-- Identificador do Item criado pela Pluggy. Nunca armazena tokens.
+alter table public.conexoes_bancarias
+    add column if not exists item_id text;
+
+create unique index if not exists conexoes_bancarias_user_item_idx
+    on public.conexoes_bancarias(user_id, item_id)
+    where item_id is not null;
+
 create index if not exists conexoes_bancarias_user_idx
     on public.conexoes_bancarias(user_id, created_at desc);
 

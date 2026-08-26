@@ -22,20 +22,20 @@
     <link rel="stylesheet" href="./css/bancos.css">
     <link rel="stylesheet" href="./css/ai-assistente.css">
     <link rel="stylesheet" href="./css/theme.css">
-<script>
-    (function(){
-        try {
-            const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}");
-            let theme = c.tema || "dark";
-            if (theme === "system") {
-                theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    <script>
+        (function () {
+            try {
+                const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}");
+                let theme = c.tema || "dark";
+                if (theme === "system") {
+                    theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+                }
+                document.documentElement.dataset.theme = theme;
+            } catch (e) {
+                document.documentElement.dataset.theme = "dark";
             }
-            document.documentElement.dataset.theme = theme;
-        } catch(e) {
-            document.documentElement.dataset.theme = "dark";
-        }
-    })();
-</script>
+        })();
+    </script>
 </head>
 
 <body>
@@ -140,6 +140,11 @@
 
                 <div class="user-area">
 
+                    <button id="btnConectarBanco" type="button" onclick="conectarBanco()">
+                        <i class="fa-solid fa-building-columns"></i>
+                        Conectar banco
+                    </button>
+
                     <div class="notification">
                         <i class="fa-regular fa-bell"></i>
                     </div>
@@ -222,32 +227,6 @@
 
                 </div>
 
-            </section>
-
-            <!-- CONECTAR BANCO -->
-            <section class="bank-connect-card panel">
-                <div class="bank-connect-icon"><i class="fa-solid fa-building-columns"></i></div>
-                <div class="bank-connect-copy">
-                    <span class="bank-connect-eyebrow">Open Finance</span>
-                    <h2>Conecte seu banco</h2>
-                    <p>Sincronize contas e movimentações automaticamente, sempre com sua autorização.</p>
-                </div>
-                <button type="button" class="btn-bank-connect" id="btnConectarBancoDashboard">
-                    <i class="fa-solid fa-link"></i> Conectar banco
-                </button>
-            </section>
-
-            <!-- ASSISTENTE FINANCEIRO IA -->
-            <section class="ai-assistant-card panel">
-                <div class="ai-assistant-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                <div class="ai-assistant-copy">
-                    <span class="ai-assistant-eyebrow">Assistente inteligente</span>
-                    <h2>Como estão suas finanças?</h2>
-                    <p>Converse com a IA do FinTrack para entender gastos, orçamento, metas e investimentos.</p>
-                </div>
-                <button type="button" class="ai-open-button" id="btnAbrirAssistente">
-                    <i class="fa-solid fa-message"></i> Abrir assistente
-                </button>
             </section>
 
             <!-- GRÁFICO + DISTRIBUIÇÃO -->
@@ -366,24 +345,35 @@
             <div class="ai-modal-head">
                 <div class="ai-modal-brand">
                     <div class="ai-modal-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                    <div><strong id="tituloAssistenteIA">Assistente FinTrack</strong><span>Seu assistente financeiro</span></div>
+                    <div><strong id="tituloAssistenteIA">Assistente FinTrack</strong><span>Seu assistente
+                            financeiro</span></div>
                 </div>
-                <button type="button" class="ai-close" id="fecharAssistenteIA" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="ai-close" id="fecharAssistenteIA" aria-label="Fechar"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="ai-messages" id="aiMessages">
-                <div class="ai-message assistant">Olá! Posso analisar seus dados do FinTrack e ajudar você a entender seus gastos, orçamento, metas e investimentos. O que você quer saber?</div>
+                <div class="ai-message assistant">Olá! Posso analisar seus dados do FinTrack e ajudar você a entender
+                    seus gastos, orçamento, metas e investimentos. O que você quer saber?</div>
             </div>
             <div class="ai-suggestions">
-                <button type="button" class="ai-suggestion" data-ai-question="Como estão minhas finanças neste mês?">Como estão minhas finanças?</button>
-                <button type="button" class="ai-suggestion" data-ai-question="Onde estou gastando mais?">Onde gasto mais?</button>
-                <button type="button" class="ai-suggestion" data-ai-question="Como estão meus orçamentos neste mês?">Analisar orçamentos</button>
-                <button type="button" class="ai-suggestion" data-ai-question="Faça uma análise educativa dos meus investimentos com base nos dados cadastrados.">Analisar investimentos</button>
+                <button type="button" class="ai-suggestion"
+                    data-ai-question="Como estão minhas finanças neste mês?">Como estão minhas finanças?</button>
+                <button type="button" class="ai-suggestion" data-ai-question="Onde estou gastando mais?">Onde gasto
+                    mais?</button>
+                <button type="button" class="ai-suggestion"
+                    data-ai-question="Como estão meus orçamentos neste mês?">Analisar orçamentos</button>
+                <button type="button" class="ai-suggestion"
+                    data-ai-question="Faça uma análise educativa dos meus investimentos com base nos dados cadastrados.">Analisar
+                    investimentos</button>
             </div>
             <div class="ai-status" id="aiStatus" role="status"></div>
-            <div class="ai-disclaimer">A IA usa os dados financeiros disponíveis no seu FinTrack. As respostas são informativas e não constituem recomendação financeira personalizada.</div>
+            <div class="ai-disclaimer">A IA usa os dados financeiros disponíveis no seu FinTrack. As respostas são
+                informativas e não constituem recomendação financeira personalizada.</div>
             <form class="ai-composer" id="aiForm">
-                <textarea id="aiInput" maxlength="2000" placeholder="Pergunte algo sobre suas finanças..." aria-label="Pergunta para o assistente"></textarea>
-                <button type="submit" class="ai-send" id="aiSend" aria-label="Enviar"><i class="fa-solid fa-paper-plane"></i></button>
+                <textarea id="aiInput" maxlength="2000" placeholder="Pergunte algo sobre suas finanças..."
+                    aria-label="Pergunta para o assistente"></textarea>
+                <button type="submit" class="ai-send" id="aiSend" aria-label="Enviar"><i
+                        class="fa-solid fa-paper-plane"></i></button>
             </form>
         </div>
     </div>
@@ -394,18 +384,28 @@
             <div class="bank-modal-head">
                 <div class="bank-modal-title-wrap">
                     <div class="bank-modal-icon"><i class="fa-solid fa-building-columns"></i></div>
-                    <div><span>Open Finance</span><h2 id="tituloModalBanco">Conectar banco</h2></div>
+                    <div><span>Open Finance</span>
+                        <h2 id="tituloModalBanco">Conectar banco</h2>
+                    </div>
                 </div>
-                <button type="button" class="close-bank" id="fecharModalBanco" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="close-bank" id="fecharModalBanco" aria-label="Fechar"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
-            <p class="bank-modal-description">Escolha sua instituição. A autenticação acontece no ambiente seguro do banco/provedor. O FinTrack não recebe sua senha bancária.</p>
+            <p class="bank-modal-description">Escolha sua instituição. A autenticação acontece no ambiente seguro do
+                banco/provedor. O FinTrack não recebe sua senha bancária.</p>
             <div class="provider-list">
-                <button type="button" class="provider-btn" data-bank-provider="banco-a"><i class="fa-solid fa-building-columns"></i><span><strong>Banco A</strong><small>Conexão segura</small></span><i class="fa-solid fa-chevron-right provider-arrow"></i></button>
-                <button type="button" class="provider-btn" data-bank-provider="banco-b"><i class="fa-solid fa-building-columns"></i><span><strong>Banco B</strong><small>Conexão segura</small></span><i class="fa-solid fa-chevron-right provider-arrow"></i></button>
-                <button type="button" class="provider-btn" data-bank-provider="banco-c"><i class="fa-solid fa-building-columns"></i><span><strong>Banco C</strong><small>Conexão segura</small></span><i class="fa-solid fa-chevron-right provider-arrow"></i></button>
+                <button type="button" class="provider-btn" id="btnIniciarPluggy">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span>
+                        <strong>Escolher meu banco</strong>
+                        <small>Conexão segura via Open Finance</small>
+                    </span>
+                    <i class="fa-solid fa-chevron-right provider-arrow"></i>
+                </button>
             </div>
             <div id="feedbackBanco" class="bank-feedback" role="status"></div>
-            <div class="bank-security-note"><i class="fa-solid fa-shield-halved"></i><span>Você controla o consentimento e pode desconectar o banco em Configurações.</span></div>
+            <div class="bank-security-note"><i class="fa-solid fa-shield-halved"></i><span>Você controla o consentimento
+                    e pode desconectar o banco em Configurações.</span></div>
         </div>
     </div>
 
@@ -578,15 +578,18 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script src="./JS/supabase.js"></script>
+    <script src="https://cdn.pluggy.ai/pluggy-connect/v2.8.2/pluggy-connect.js"></script>
     <script src="./JS/notificacoes.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script src="./JS/categorias.js"></script>
     <script src="./JS/dashboard.js"></script>
+    <script src="https://cdn.pluggy.ai/pluggy-connect/v2.8.2/pluggy-connect.js"></script>
     <script src="./JS/bancos.js"></script>
     <script src="./JS/assinatura.js"></script>
     <script src="./JS/ai-assistente.js"></script>
+
 
 </body>
 

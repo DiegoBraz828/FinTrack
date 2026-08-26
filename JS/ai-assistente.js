@@ -1,162 +1,204 @@
 "use strict";
 
 (() => {
-  const modal = document.getElementById("modalAssistenteIA");
-  const open = document.getElementById("btnAbrirAssistente");
-  const close = document.getElementById("fecharAssistenteIA");
-  const form = document.getElementById("aiForm");
-  const input = document.getElementById("aiInput");
-  const send = document.getElementById("aiSend");
-  const messages = document.getElementById("aiMessages");
-  const status = document.getElementById("aiStatus");
-  if (!modal || !open || !form) return;
-
-  function setStatus(text = "", error = false) {
-    status.textContent = text;
-    status.classList.toggle("error", error);
-  }
-
-  function addMessage(text, role) {
-    const el = document.createElement("div");
-    el.className = `ai-message ${role}`;
-    el.textContent = text;
-    messages.appendChild(el);
-    messages.scrollTop = messages.scrollHeight;
-    return el;
-  }
-
-  function openModal() {
-    modal.classList.add("active");
-    modal.setAttribute("aria-hidden", "false");
-    setTimeout(() => input?.focus(), 50);
-  }
-  async function userIsPro() {
-    try {
-      if (!window.FinTrackSubscription) return false;
-      const plan = await window.FinTrackSubscription.getPlan();
-      return Boolean(plan?.is_pro);
-    } catch (e) {
-      console.error("FinTrack plano IA:", e);
-      return false;
+  function ensureAssistantUI() {
+    let bubble = document.getElementById("fintrackAiBubble");
+    if (!bubble) {
+      bubble = document.createElement("button");
+      bubble.id = "fintrackAiBubble";
+      bubble.className = "fintrack-ai-bubble";
+      bubble.type = "button";
+      bubble.setAttribute("aria-label", "Abrir assistente FinTrack");
+      bubble.innerHTML = '<i class="fa-solid fa-message"></i><span>Assistente FinTrack</span>';
+      document.body.appendChild(bubble);
     }
+
+    let modal = document.getElementById("modalAssistenteIA");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "modalAssistenteIA";
+      modal.className = "ai-modal-overlay";
+      modal.setAttribute("aria-hidden", "true");
+      modal.innerHTML = `
+        <div class="ai-modal" role="dialog" aria-modal="true" aria-labelledby="tituloAssistenteIA">
+          <div class="ai-modal-head">
+            <div class="ai-modal-brand">
+              <div class="ai-modal-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <div><strong id="tituloAssistenteIA">Assistente FinTrack</strong><span>Seu assistente financeiro</span></div>
+            </div>
+            <button type="button" class="ai-close" id="fecharAssistenteIA" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="ai-messages" id="aiMessages">
+            <div class="ai-message assistant">Olá! Sou o assistente financeiro do FinTrack. Como posso ajudar?</div>
+          </div>
+          <div class="ai-suggestions">
+            <button class="ai-suggestion" type="button" data-ai-question="Como estão minhas finanças?">Como estão minhas finanças?</button>
+            <button class="ai-suggestion" type="button" data-ai-question="Onde posso economizar?">Onde posso economizar?</button>
+            <button class="ai-suggestion" type="button" data-ai-question="Analise meus gastos deste mês.">Analisar meus gastos</button>
+          </div>
+          <div class="ai-status" id="aiStatus"></div>
+          <form class="ai-composer" id="aiForm">
+            <textarea id="aiInput" maxlength="2000" placeholder="Pergunte algo sobre suas finanças..." aria-label="Pergunta para o assistente"></textarea>
+            <button class="ai-send" id="aiSend" type="submit" aria-label="Enviar"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+          <div class="ai-disclaimer">A IA é um recurso do FinTrack Pro. Não compartilhe senhas ou dados bancários sensíveis.</div>
+        </div>`;
+      document.body.appendChild(modal);
+    }
+    return { bubble, modal };
   }
 
-  async function openAssistantOrPlans() {
-    const pro = await userIsPro();
-    if (!pro) {
-      window.location.href = "planos.html";
+  function init() {
+    if (typeof db === "undefined" || typeof SUPABASE_URL === "undefined") {
+      setTimeout(init, 150);
       return;
     }
-    openModal();
-  }
 
-  function closeModal() {
-    modal.classList.remove("active");
-    modal.setAttribute("aria-hidden", "true");
-  }
+    const { bubble, modal } = ensureAssistantUI();
+    const close = document.getElementById("fecharAssistenteIA");
+    const form = document.getElementById("aiForm");
+    const input = document.getElementById("aiInput");
+    const send = document.getElementById("aiSend");
+    const messages = document.getElementById("aiMessages");
+    const status = document.getElementById("aiStatus");
+    if (!modal || !form || !input || !messages || !status) return;
 
-  async function ask(question) {
-    question = String(question || "").trim();
-    if (!question || send.disabled) return;
+    function setStatus(text = "", error = false) {
+      status.textContent = text;
+      status.classList.toggle("error", error);
+    }
 
-    addMessage(question, "user");
-    input.value = "";
-    send.disabled = true;
-    setStatus("Analisando seus dados…");
+    function addMessage(text, role) {
+      const el = document.createElement("div");
+      el.className = `ai-message ${role}`;
+      el.textContent = text;
+      messages.appendChild(el);
+      messages.scrollTop = messages.scrollHeight;
+      return el;
+    }
 
-    let localGoals = [];
-    try {
-      const raw = localStorage.getItem("fintrackMetas");
-      const parsed = JSON.parse(raw || "[]");
-      if (Array.isArray(parsed)) localGoals = parsed.slice(0, 20);
-    } catch (_) {}
+    function openModal() {
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+      setTimeout(() => input.focus(), 50);
+    }
 
-    try {
-      const { data: sessionData, error: sessionError } = await db.auth.getSession();
-      if (sessionError) throw new Error(`Erro ao obter sessão: ${sessionError.message}`);
-
-      const session = sessionData?.session;
-      if (!session) throw new Error("Sua sessão expirou. Entre novamente.");
-
-      const endpoint = `${SUPABASE_URL}/functions/v1/assistente-financeiro`;
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${session.access_token}`,
-          apikey: SUPABASE_KEY,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ question, localGoals })
-      });
-
-      const rawText = await response.text();
-      let body = {};
+    async function userIsPro() {
       try {
-        body = rawText ? JSON.parse(rawText) : {};
-      } catch (_) {
-        body = {};
+        if (!window.FinTrackSubscription) return false;
+        const plan = await window.FinTrackSubscription.getPlan();
+        return Boolean(plan?.is_pro);
+      } catch (e) {
+        console.error("FinTrack plano IA:", e);
+        return false;
       }
+    }
 
-      if (!response.ok) {
-        const details = body?.error || body?.message || rawText || "Sem detalhes retornados pelo servidor.";
-        const providerStatus = body?.provider_status ? ` | OpenAI HTTP ${body.provider_status}` : "";
-        const providerCode = body?.provider_code ? ` | código ${body.provider_code}` : "";
-        const model = body?.model ? ` | modelo ${body.model}` : "";
+    async function openAssistantOrPlans() {
+      const pro = await userIsPro();
+      if (!pro) {
+        window.location.href = "planos.html";
+        return;
+      }
+      openModal();
+    }
 
-        const diagnostic = `Erro HTTP ${response.status}${providerStatus}${providerCode}${model}: ${details}`;
-        console.error("FinTrack IA - erro completo", {
-          httpStatus: response.status,
-          providerStatus: body?.provider_status,
-          providerCode: body?.provider_code,
-          model: body?.model,
-          requestId: body?.request_id,
-          raw: rawText
+    function closeModal() {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    async function ask(question) {
+      question = String(question || "").trim();
+      if (!question || send.disabled) return;
+      addMessage(question, "user");
+      input.value = "";
+      send.disabled = true;
+      setStatus("Analisando seus dados…");
+
+      let localGoals = [];
+      try {
+        const raw = localStorage.getItem("fintrackMetas");
+        const parsed = JSON.parse(raw || "[]");
+        if (Array.isArray(parsed)) localGoals = parsed.slice(0, 20);
+      } catch (_) {}
+
+      try {
+        const { data: sessionData, error: sessionError } = await db.auth.getSession();
+        if (sessionError) throw new Error(`Erro ao obter sessão: ${sessionError.message}`);
+        const session = sessionData?.session;
+        if (!session) throw new Error("Sua sessão expirou. Entre novamente.");
+
+        const endpoint = `${SUPABASE_URL}/functions/v1/assistente-financeiro`;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${session.access_token}`,
+            apikey: SUPABASE_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ question, localGoals })
         });
-        throw new Error(diagnostic);
-      }
 
-      if (!body?.answer) {
-        throw new Error(`A Edge Function respondeu sem uma resposta da IA. HTTP ${response.status}.`);
-      }
+        const rawText = await response.text();
+        let body = {};
+        try { body = rawText ? JSON.parse(rawText) : {}; } catch (_) {}
 
-      addMessage(body.answer, "assistant");
-      setStatus("");
-    } catch (error) {
-      console.error("FinTrack IA:", error);
-      const message = error?.message || "Erro desconhecido ao consultar a IA.";
-      addMessage(message, "assistant");
-      setStatus(message, true);
-    } finally {
-      send.disabled = false;
-      input?.focus();
+        if (!response.ok) {
+          const details = body?.error || body?.message || rawText || "Sem detalhes retornados pelo servidor.";
+          const providerStatus = body?.provider_status ? ` | OpenAI HTTP ${body.provider_status}` : "";
+          const providerCode = body?.provider_code ? ` | código ${body.provider_code}` : "";
+          const model = body?.model ? ` | modelo ${body.model}` : "";
+          throw new Error(`Erro HTTP ${response.status}${providerStatus}${providerCode}${model}: ${details}`);
+        }
+        if (!body?.answer) throw new Error(`A Edge Function respondeu sem uma resposta da IA. HTTP ${response.status}.`);
+        addMessage(body.answer, "assistant");
+        setStatus("");
+      } catch (error) {
+        console.error("FinTrack IA:", error);
+        const message = error?.message || "Erro desconhecido ao consultar a IA.";
+        addMessage(message, "assistant");
+        setStatus(message, true);
+      } finally {
+        send.disabled = false;
+        input.focus();
+      }
+    }
+
+    // Remove the old dashboard card button if it still exists, avoiding duplicate triggers.
+    const oldOpen = document.getElementById("btnAbrirAssistente");
+    if (oldOpen && oldOpen !== bubble) oldOpen.style.display = "none";
+
+    bubble.addEventListener("click", openAssistantOrPlans);
+    close?.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && modal.classList.contains("active")) closeModal(); });
+
+    userIsPro().then((pro) => {
+      if (!pro) {
+        bubble.innerHTML = '<i class="fa-solid fa-crown"></i><span>FinTrack IA</span>';
+        bubble.title = "Assistente financeiro — disponível no plano Pro";
+      }
+    });
+
+    document.querySelectorAll("[data-ai-question]").forEach((button) => {
+      if (button.dataset.aiBound === "1") return;
+      button.dataset.aiBound = "1";
+      button.addEventListener("click", () => ask(button.dataset.aiQuestion));
+    });
+
+    if (form.dataset.aiBound !== "1") {
+      form.dataset.aiBound = "1";
+      form.addEventListener("submit", (event) => { event.preventDefault(); ask(input.value); });
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          form.requestSubmit();
+        }
+      });
     }
   }
 
-  open.addEventListener("click", openAssistantOrPlans);
-  close?.addEventListener("click", closeModal);
-  modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && modal.classList.contains("active")) closeModal(); });
-
-  userIsPro().then((pro) => {
-    if (!pro) {
-      open.innerHTML = '<i class="fa-solid fa-crown"></i> Ver plano Pro';
-      open.title = "A IA é um recurso do plano Pro";
-    }
-  });
-
-  document.querySelectorAll("[data-ai-question]").forEach((button) => {
-    button.addEventListener("click", () => ask(button.dataset.aiQuestion));
-  });
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    ask(input.value);
-  });
-
-  input.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault();
-      form.requestSubmit();
-    }
-  });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();

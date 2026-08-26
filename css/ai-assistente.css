@@ -22,3 +22,117 @@
 .ai-send{width:48px;min-width:48px;border:0;border-radius:13px;background:var(--blue);color:#06131a;cursor:pointer;font-size:16px}.ai-send:disabled{opacity:.5;cursor:not-allowed}.ai-status{min-height:18px;padding:0 20px 8px;color:var(--text-secondary);font-size:11px}.ai-status.error{color:var(--danger)}
 .ai-disclaimer{padding:0 20px 12px;color:var(--text-muted);font-size:10px;line-height:1.45}
 @media(max-width:700px){.ai-assistant-card{align-items:flex-start;flex-wrap:wrap}.ai-open-button{width:100%}.ai-modal{height:calc(100vh - 20px);border-radius:18px}.ai-message{max-width:92%}}
+
+
+/* =========================================================
+   DASHBOARD — ASSISTENTE MAIS DISCRETO E RESPONSIVO
+========================================================= */
+.ai-assistant-card{
+    margin:16px 38px;
+    padding:14px 18px;
+    gap:14px;
+    border-radius:14px;
+    background:rgba(14,25,40,.72);
+    box-shadow:none;
+}
+.ai-assistant-card:before{opacity:.5}
+.ai-assistant-icon{
+    width:42px;height:42px;flex-basis:42px;border-radius:12px;
+    font-size:17px;background:rgba(73,194,255,.08);
+}
+.ai-assistant-eyebrow{font-size:9px;letter-spacing:.07em}
+.ai-assistant-copy h2{font-size:15px;margin:2px 0 3px}
+.ai-assistant-copy p{font-size:11.5px;line-height:1.45}
+.ai-open-button{
+    padding:9px 13px;
+    border:1px solid rgba(73,194,255,.24);
+    background:rgba(73,194,255,.08);
+    color:var(--blue);
+    font-size:11px;
+    font-weight:600;
+}
+.ai-open-button:hover{
+    background:rgba(73,194,255,.14);
+    border-color:rgba(73,194,255,.42);
+    transform:translateY(-1px);
+}
+@media (max-width:850px){
+    .ai-assistant-card{margin:14px 25px}
+}
+@media (max-width:700px){
+    .ai-assistant-card{padding:13px 15px;gap:12px}
+    .ai-assistant-copy h2{font-size:14px}
+    .ai-assistant-copy p{font-size:11px}
+    .ai-open-button{width:auto;padding:8px 11px}
+}
+@media (max-width:480px){
+    .ai-assistant-card{
+        display:grid;
+        grid-template-columns:42px minmax(0,1fr);
+        align-items:center;
+    }
+    .ai-assistant-copy{grid-column:2}
+    .ai-open-button{grid-column:1 / -1;width:100%}
+}
+
+/* =========================================================
+   FINTRACK — BOTÃO FLUTUANTE GLOBAL
+   Discreto, presente nas páginas internas e adaptável ao mobile.
+========================================================= */
+.fintrack-ai-bubble{
+    position:fixed;
+    right:22px;
+    bottom:20px;
+    z-index:5100;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    min-height:42px;
+    padding:9px 13px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:var(--card);
+    color:var(--text-secondary);
+    box-shadow:0 8px 28px rgba(0,0,0,.16);
+    backdrop-filter:blur(12px);
+    cursor:pointer;
+    font:600 11px/1 inherit;
+    transition:transform .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.fintrack-ai-bubble i{font-size:13px;color:var(--blue)}
+.fintrack-ai-bubble:hover{transform:translateY(-2px);color:var(--text);border-color:rgba(73,194,255,.35);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+
+/* Botão compacto de banco no topbar */
+.topbar-bank-button{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    height:36px;
+    padding:0 11px;
+    margin-right:2px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:transparent;
+    color:var(--text-secondary);
+    cursor:pointer;
+    font:600 11px/1 inherit;
+    transition:.18s ease;
+}
+.topbar-bank-button i{font-size:13px;color:var(--text-muted)}
+.topbar-bank-button:hover{background:var(--background-secondary);color:var(--text);border-color:rgba(73,194,255,.3)}
+
+/* O cartão antigo não precisa mais ocupar espaço no Dashboard. */
+.bank-connect-card{display:none!important}
+
+@media(max-width:700px){
+    .fintrack-ai-bubble{
+        right:14px;
+        bottom:14px;
+        min-height:40px;
+        padding:9px 11px;
+    }
+    .fintrack-ai-bubble span{display:none}
+    .fintrack-ai-bubble{width:40px;justify-content:center}
+    .topbar-bank-button span{display:none}
+    .topbar-bank-button{width:36px;justify-content:center;padding:0;margin-right:0}
+}

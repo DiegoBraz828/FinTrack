@@ -15,6 +15,16 @@ const menuToggle =
 const sidebar =
     document.getElementById("sidebar");
 
+// Backdrop e fechamento rápido no celular
+let sidebarBackdrop = document.getElementById("sidebarBackdrop");
+if (!sidebarBackdrop && sidebar) {
+    sidebarBackdrop = document.createElement("div");
+    sidebarBackdrop.id = "sidebarBackdrop";
+    sidebarBackdrop.className = "sidebar-backdrop";
+    document.body.appendChild(sidebarBackdrop);
+}
+
+
 
 function atualizarIconeMenu(aberto) {
 
@@ -33,6 +43,17 @@ function atualizarIconeMenu(aberto) {
             ? "Fechar menu"
             : "Abrir menu"
     );
+
+    if (sidebarBackdrop) {
+        sidebarBackdrop.classList.toggle(
+            "active",
+            aberto && window.innerWidth <= 850
+        );
+        document.body.classList.toggle(
+            "sidebar-is-open",
+            aberto && window.innerWidth <= 850
+        );
+    }
 
 
     const icon =
@@ -64,7 +85,7 @@ function aplicarEstadoMenu() {
 
 
     const mobile =
-        window.innerWidth <= 700;
+        window.innerWidth <= 850;
 
 
     // ========================================================
@@ -145,7 +166,7 @@ function alternarMenu() {
 
 
     const mobile =
-        window.innerWidth <= 700;
+        window.innerWidth <= 850;
 
 
     // ========================================================
@@ -221,6 +242,25 @@ if (
     );
 }
 
+
+
+if (sidebarBackdrop) {
+    sidebarBackdrop.addEventListener("click", () => {
+        if (window.innerWidth <= 850) {
+            sidebar.classList.remove("open");
+            localStorage.setItem("fintrackMenu", "fechado");
+            atualizarIconeMenu(false);
+        }
+    });
+}
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && window.innerWidth <= 850 && sidebar.classList.contains("open")) {
+        sidebar.classList.remove("open");
+        localStorage.setItem("fintrackMenu", "fechado");
+        atualizarIconeMenu(false);
+    }
+});
 
 // ============================================================
 // UTILITÁRIOS
@@ -1041,6 +1081,9 @@ function mostrarMensagem(
             "none";
     }
 
+    // Modal de resultado (ex.: "Transação removida!")
+    // deve ser encerrado com "Entendi", nunca "Remover".
+    fechar.textContent = "Entendi";
 
     modal.classList.add(
         "active"
@@ -1948,3 +1991,130 @@ document.addEventListener("DOMContentLoaded", () => {
         categoriasParaSelect(document.getElementById("categoria"));
     }
 });
+async function conectarBanco() {
+  try {
+    const { data: { user }, error: userError } =
+      await db.auth.getUser();
+
+    if (userError || !user) {
+      alert("Você precisa estar logado para conectar um banco.");
+      return;
+    }
+
+    const button = document.getElementById("btnConectarBanco");
+
+    if (button) {
+      button.disabled = true;
+      button.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Conectando...';
+    }
+
+    const functionUrl =
+      `${SUPABASE_URL}/functions/v1/pluggy-connect-token`;
+
+    const response = await fetch(functionUrl, {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${SUPABASE_KEY}`
+      },
+
+      body: JSON.stringify({
+        clientUserId: user.id
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error("Erro Pluggy:", data);
+
+      throw new Error(
+        data?.details?.message ||
+        data?.error ||
+        "Não foi possível iniciar a conexão."
+      );
+    }
+
+    if (!data.accessToken) {
+      throw new Error(
+        "A Pluggy não retornou o Connect Token."
+      );
+    }
+
+    const pluggyConnect = new PluggyConnect({
+      connectToken: data.accessToken,
+
+      // IMPORTANTE:
+      // true = mostra o Pluggy Bank Sandbox
+      includeSandbox: true,
+
+      // Melhor para celular
+      allowFullscreen: true,
+
+      onSuccess: async (itemData) => {
+        console.log(
+          "Banco conectado com sucesso:",
+          itemData
+        );
+
+        const itemId =
+          itemData?.item?.id ||
+          itemData?.id;
+
+        console.log("Pluggy Item ID:", itemId);
+
+        alert(
+          "Banco conectado com sucesso!"
+        );
+
+        // Aqui vamos salvar o item no Supabase
+        // na próxima etapa.
+      },
+
+      onError: (error) => {
+        console.error(
+          "Erro ao conectar banco:",
+          error
+        );
+
+        alert(
+          error?.message ||
+          "Não foi possível conectar o banco."
+        );
+      },
+
+      onClose: () => {
+        console.log(
+          "Widget Pluggy fechado."
+        );
+      }
+    });
+
+    pluggyConnect.init();
+
+  } catch (error) {
+    console.error(
+      "Erro ao iniciar conexão:",
+      error
+    );
+
+    alert(
+      error?.message ||
+      "Erro ao conectar banco."
+    );
+
+  } finally {
+    const button =
+      document.getElementById("btnConectarBanco");
+
+    if (button) {
+      button.disabled = false;
+
+      button.innerHTML =
+        '<i class="fa-solid fa-building-columns"></i> Conectar banco';
+    }
+  }
+}

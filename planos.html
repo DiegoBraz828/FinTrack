@@ -15,6 +15,7 @@
         (function () { try { const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}"); let t = c.tema || "dark"; if (t === "system") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; document.documentElement.dataset.theme = t; } catch (e) { document.documentElement.dataset.theme = "dark"; } })();
     </script>
     <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/ai-assistente.css">
     <link rel="stylesheet" href="./css/planos.css">
     <link rel="stylesheet" href="./css/theme.css">
 </head>
@@ -110,6 +111,8 @@
     <script src="./JS/preferencias.js"></script>
     <script src="./JS/assinatura.js"></script>
     <script src="./JS/planos.js"></script>
+    <script src="./JS/sidebar.js"></script>
+<script src="./JS/ai-assistente.js"></script>
 </body>
 
 </html>

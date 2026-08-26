@@ -2461,6 +2461,16 @@ const sidebar =
         "sidebar"
     );
 
+// Backdrop e fechamento rápido no celular
+let sidebarBackdrop = document.getElementById("sidebarBackdrop");
+if (!sidebarBackdrop && sidebar) {
+    sidebarBackdrop = document.createElement("div");
+    sidebarBackdrop.id = "sidebarBackdrop";
+    sidebarBackdrop.className = "sidebar-backdrop";
+    document.body.appendChild(sidebarBackdrop);
+}
+
+
 
 function atualizarIconeMenu(aberto) {
 
@@ -2483,6 +2493,17 @@ function atualizarIconeMenu(aberto) {
             ? "Fechar menu"
             : "Abrir menu"
     );
+
+    if (sidebarBackdrop) {
+        sidebarBackdrop.classList.toggle(
+            "active",
+            aberto && window.innerWidth <= 850
+        );
+        document.body.classList.toggle(
+            "sidebar-is-open",
+            aberto && window.innerWidth <= 850
+        );
+    }
 
 
     const icon =
@@ -2526,7 +2547,7 @@ function aplicarEstadoMenu() {
 
 
     const mobile =
-        window.innerWidth <= 700;
+        window.innerWidth <= 850;
 
 
     if (!mobile) {
@@ -2618,7 +2639,7 @@ function alternarMenu() {
 
 
     const mobile =
-        window.innerWidth <= 700;
+        window.innerWidth <= 850;
 
 
     if (!mobile) {
@@ -2708,7 +2729,7 @@ if (sidebar) {
 
             if (
                 !link ||
-                window.innerWidth > 700
+                window.innerWidth > 850
             ) {
 
                 return;
@@ -3453,3 +3474,22 @@ document.addEventListener(
     }
 );
 
+
+
+if (sidebarBackdrop) {
+    sidebarBackdrop.addEventListener("click", () => {
+        if (window.innerWidth <= 850) {
+            sidebar.classList.remove("open");
+            localStorage.setItem("fintrackMenu", "fechado");
+            atualizarIconeMenu(false);
+        }
+    });
+}
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && window.innerWidth <= 850 && sidebar.classList.contains("open")) {
+        sidebar.classList.remove("open");
+        localStorage.setItem("fintrackMenu", "fechado");
+        atualizarIconeMenu(false);
+    }
+});

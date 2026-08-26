@@ -62,3 +62,53 @@ Open Finance no Brasil possui requisitos próprios de consentimento, segurança 
 A base também cria `bank_oauth_states`. O estado é salvo somente como hash e expira em 10 minutos. O callback usa a `service_role` **somente dentro da Edge Function**, nunca no navegador.
 
 O `bank-callback` ainda não troca o `code` por tokens porque isso depende do contrato do provedor. Essa etapa deve ser implementada usando exclusivamente a documentação oficial do provedor escolhido.
+
+
+## Pluggy Sandbox — etapa de conexão
+
+Esta versão usa o Pluggy Connect Widget em Sandbox no Dashboard.
+
+### Secrets
+
+No Supabase, mantenha:
+
+- `PLUGGY_CLIENT_ID`
+- `PLUGGY_CLIENT_SECRET`
+
+Esses valores permanecem somente na Edge Function.
+
+### Edge Function
+
+Foi adicionada:
+
+- `supabase/functions/criar-connect-token/index.ts`
+
+Ela valida a sessão do usuário, autentica no endpoint `/auth` da Pluggy e cria um Connect Token para o widget. O frontend recebe somente o `accessToken` limitado.
+
+### Dashboard
+
+`dashboard.html` carrega o Connect Widget da Pluggy e `JS/bancos.js` abre o widget quando o usuário clica em **Escolher meu banco**.
+
+O modo atual usa:
+
+```js
+includeSandbox: true
+```
+
+Isso é para testes. Antes de produção, troque para `false` e habilite/configure os conectores de produção no ambiente da Pluggy.
+
+### Persistência da conexão
+
+O callback `onSuccess` salva o `item_id`, instituição e status em `conexoes_bancarias`.
+
+Execute a versão atualizada de `supabase_banking_security.sql` para adicionar:
+
+```text
+conexoes_bancarias.item_id
+```
+
+Não são armazenados API Keys, Connect Tokens, senhas bancárias ou outros secrets.
+
+### Importante
+
+Esta etapa conecta o banco e registra o Item. Ela ainda não importa automaticamente contas e transações para `contas_bancarias`/`transacoes`. Essa será a próxima etapa, feita no backend com a API Key server-side da Pluggy.

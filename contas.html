@@ -10,10 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/ai-assistente.css">
 <link rel="stylesheet" href="./css/theme.css">
 <link rel="stylesheet" href="./css/contas.css">
 </head>
 <body>
+<button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+    <i class="fa-solid fa-bars"></i>
+</button>
 <div class="dashboard">
 <aside class="sidebar" id="sidebar">
 <div class="logo-area"><img src="./imagem/logo.png" alt="FinTrack"></div>
@@ -48,4 +52,7 @@
 <script>
 document.getElementById('btnLogout')?.addEventListener('click', async()=>{await db.auth.signOut();location.href='index.html';});
 </script>
+    <script src="./JS/sidebar.js"></script>
+<script src="./JS/assinatura.js"></script>
+<script src="./JS/ai-assistente.js"></script>
 </body></html>

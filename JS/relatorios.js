@@ -36,6 +36,16 @@ const menuToggle =
 const sidebar =
     document.getElementById("sidebar");
 
+// Backdrop e fechamento rápido no celular
+let sidebarBackdrop = document.getElementById("sidebarBackdrop");
+if (!sidebarBackdrop && sidebar) {
+    sidebarBackdrop = document.createElement("div");
+    sidebarBackdrop.id = "sidebarBackdrop";
+    sidebarBackdrop.className = "sidebar-backdrop";
+    document.body.appendChild(sidebarBackdrop);
+}
+
+
 
 function atualizarIconeMenu(aberto) {
 
@@ -54,6 +64,17 @@ function atualizarIconeMenu(aberto) {
             ? "Fechar menu"
             : "Abrir menu"
     );
+
+    if (sidebarBackdrop) {
+        sidebarBackdrop.classList.toggle(
+            "active",
+            aberto && window.innerWidth <= 850
+        );
+        document.body.classList.toggle(
+            "sidebar-is-open",
+            aberto && window.innerWidth <= 850
+        );
+    }
 
     const icon =
         menuToggle.querySelector("i");
@@ -81,7 +102,7 @@ function aplicarEstadoMenu() {
         );
 
     const mobile =
-        window.innerWidth <= 700;
+        window.innerWidth <= 850;
 
 
     // ========================================================
@@ -152,7 +173,7 @@ function alternarMenu() {
     }
 
     const mobile =
-        window.innerWidth <= 700;
+        window.innerWidth <= 850;
 
 
     // ========================================================
@@ -218,6 +239,25 @@ if (menuToggle && sidebar) {
     );
 }
 
+
+
+if (sidebarBackdrop) {
+    sidebarBackdrop.addEventListener("click", () => {
+        if (window.innerWidth <= 850) {
+            sidebar.classList.remove("open");
+            localStorage.setItem("fintrackMenu", "fechado");
+            atualizarIconeMenu(false);
+        }
+    });
+}
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && window.innerWidth <= 850 && sidebar.classList.contains("open")) {
+        sidebar.classList.remove("open");
+        localStorage.setItem("fintrackMenu", "fechado");
+        atualizarIconeMenu(false);
+    }
+});
 
 // ============================================================
 // UTILITÁRIOS

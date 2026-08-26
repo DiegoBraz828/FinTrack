@@ -12,3 +12,61 @@
 .provider-list{display:grid;gap:10px}.provider-btn{display:flex;align-items:center;gap:13px;width:100%;padding:15px;border:1px solid var(--border);background:var(--background-secondary);color:var(--text);border-radius:13px;text-align:left;cursor:pointer;transition:.18s}.provider-btn:hover{border-color:rgba(0,210,106,.55);transform:translateY(-1px)}.provider-btn>i:first-child{color:var(--green);font-size:18px}.provider-btn span{display:flex;flex-direction:column;gap:2px;flex:1}.provider-btn small{color:var(--text-secondary);font-size:11px}.provider-arrow{color:var(--text-secondary);font-size:12px!important}.bank-security-note{display:flex;gap:10px;margin-top:18px;padding:12px;border-radius:12px;background:rgba(0,210,106,.07);color:var(--text-secondary);font-size:11px;line-height:1.5}.bank-security-note i{color:var(--green);margin-top:2px}.bank-feedback{min-height:20px;margin-top:13px;font-size:12px;color:var(--text-secondary)}.bank-feedback.error{color:var(--danger)}.bank-feedback.success{color:var(--green)}
 .bank-settings-list{display:grid;gap:12px}.bank-settings-card{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--border);border-radius:15px;background:var(--background-secondary)}.bank-settings-icon{width:44px;height:44px;border-radius:12px;background:rgba(0,210,106,.1);display:grid;place-items:center;color:var(--green)}.bank-settings-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.bank-settings-main span{color:var(--text-secondary);font-size:12px}.btn-danger-outline{border:1px solid rgba(255,90,90,.3);background:transparent;color:var(--danger);padding:9px 12px;border-radius:10px;cursor:pointer}.settings-bank-actions{margin-top:14px}.bank-settings-empty,.bank-settings-loading{padding:24px;text-align:center;border:1px dashed var(--border);border-radius:14px;color:var(--text-secondary);display:flex;flex-direction:column;gap:7px;align-items:center}.bank-settings-empty i{font-size:24px;color:var(--green)}
 @media(max-width:700px){.bank-connect-card{align-items:flex-start;flex-wrap:wrap}.btn-bank-connect{width:100%}.bank-settings-card{align-items:flex-start;flex-wrap:wrap}.bank-settings-main{min-width:calc(100% - 58px)}.btn-danger-outline{width:100%}.bank-modal{padding:20px}}
+
+
+/* =========================================================
+   DASHBOARD — CONEXÃO BANCÁRIA MAIS DISCRETA E RESPONSIVA
+========================================================= */
+.bank-connect-card{
+    margin:16px 38px;
+    padding:14px 18px;
+    gap:14px;
+    border-radius:14px;
+    background:rgba(14,25,40,.72);
+    box-shadow:none;
+}
+.bank-connect-card:before{opacity:.55}
+.bank-connect-icon{
+    width:42px;height:42px;flex-basis:42px;border-radius:12px;
+    font-size:17px;background:rgba(0,210,106,.08);
+}
+.bank-connect-copy h2{font-size:15px;margin:2px 0 3px}
+.bank-connect-copy p{font-size:11.5px;line-height:1.45}
+.bank-connect-eyebrow{font-size:9px;letter-spacing:.07em}
+.btn-bank-connect{
+    padding:9px 13px;
+    border:1px solid rgba(0,210,106,.25);
+    background:rgba(0,210,106,.08);
+    color:var(--green);
+    font-size:11px;
+    font-weight:600;
+    transition:.18s ease;
+}
+.btn-bank-connect:hover{
+    background:rgba(0,210,106,.14);
+    border-color:rgba(0,210,106,.42);
+    transform:translateY(-1px);
+}
+@media (max-width:850px){
+    .bank-connect-card{margin:14px 25px}
+}
+@media (max-width:700px){
+    .bank-connect-card{padding:13px 15px;gap:12px}
+    .bank-connect-copy h2{font-size:14px}
+    .bank-connect-copy p{font-size:11px}
+    .btn-bank-connect{width:auto;padding:8px 11px}
+}
+@media (max-width:480px){
+    .bank-connect-card{
+        display:grid;
+        grid-template-columns:42px minmax(0,1fr);
+        align-items:center;
+    }
+    .bank-connect-copy{grid-column:2}
+    .btn-bank-connect{grid-column:1 / -1;width:100%;justify-content:center}
+}
+
+.provider-btn:disabled{opacity:.65;cursor:wait;transform:none!important}
+.provider-btn.is-loading{position:relative}
+.provider-btn.is-loading .provider-arrow{display:none}
+.provider-btn.is-loading span:after{content:"Preparando…";display:block;color:var(--green);font-size:11px;margin-top:2px}

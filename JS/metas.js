@@ -966,63 +966,7 @@ document.addEventListener(
         );
 
 
-        /* -----------------------------------------
-           MENU SIDEBAR
-        ----------------------------------------- */
-
-        const toggle =
-            $("menuToggle");
-
-        const sidebar =
-            $("sidebar");
-
-
-        if (toggle && sidebar) {
-
-            const fechado =
-                localStorage.getItem(
-                    "fintrackMenu"
-                ) === "fechado";
-
-
-            sidebar.classList.toggle(
-                "collapsed",
-                fechado
-            );
-
-
-            atualizarIconeMenu(
-                !fechado
-            );
-
-
-            toggle.addEventListener(
-                "click",
-                () => {
-
-                    const colapsado =
-                        sidebar.classList.toggle(
-                            "collapsed"
-                        );
-
-
-                    localStorage.setItem(
-                        "fintrackMenu",
-                        colapsado
-                            ? "fechado"
-                            : "aberto"
-                    );
-
-
-                    atualizarIconeMenu(
-                        !colapsado
-                    );
-
-                }
-            );
-
-        }
-
+        // Sidebar control is centralized in JS/sidebar.js.
 
         /* -----------------------------------------
            LOGOUT

@@ -492,15 +492,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     applySidebar(config.menuRecolhido);
 
+    // A interação do menu é controlada pelo JS global da sidebar.
+    // Aqui apenas aplicamos a preferência salva inicialmente.
     if (toggle && sidebar) {
-        toggle.addEventListener("click", () => {
-            const collapsed = sidebar.classList.toggle("collapsed");
-            localStorage.setItem("fintrackMenu", collapsed ? "fechado" : "aberto");
-            toggle.setAttribute("aria-expanded", String(!collapsed));
-            const icon = toggle.querySelector("i");
-            if (icon) icon.className = collapsed ? "fa-solid fa-bars" : "fa-solid fa-xmark";
-            if (el("menuRecolhido")) el("menuRecolhido").checked = collapsed;
-            saveConfig({ menuRecolhido: collapsed });
-        });
+        toggle.setAttribute("aria-expanded", String(!sidebar.classList.contains("collapsed")));
     }
 });

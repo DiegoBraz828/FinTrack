@@ -159,7 +159,7 @@ function abrirSidebar() {
 
     if (!sidebar) return;
 
-    if (window.innerWidth <= 700) {
+    if (window.innerWidth <= 850) {
 
         sidebar.classList.add("open");
 
@@ -182,7 +182,7 @@ function fecharSidebar() {
 
     if (!sidebar) return;
 
-    if (window.innerWidth <= 700) {
+    if (window.innerWidth <= 850) {
 
         sidebar.classList.remove("open");
 
@@ -205,7 +205,7 @@ function alternarSidebar() {
 
     if (!sidebar) return;
 
-    if (window.innerWidth <= 700) {
+    if (window.innerWidth <= 850) {
 
         sidebar.classList.toggle("open");
 
@@ -240,7 +240,7 @@ function atualizarIconeMenu() {
         !sidebar.classList.contains("collapsed");
 
 
-    if (window.innerWidth <= 700) {
+    if (window.innerWidth <= 850) {
 
         if (sidebarAbertaMobile) {
 
@@ -317,7 +317,7 @@ function ajustarSidebarTela() {
 
     if (!sidebar) return;
 
-    if (window.innerWidth <= 700) {
+    if (window.innerWidth <= 850) {
 
         sidebar.classList.remove("collapsed");
 
@@ -1640,7 +1640,7 @@ function teclaEscape(event) {
 
 
     if (
-        window.innerWidth <= 700 &&
+        window.innerWidth <= 850 &&
         sidebar &&
         sidebar.classList.contains("open")
     ) {

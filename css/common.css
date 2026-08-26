@@ -665,3 +665,67 @@ html[data-animations="false"] *::after {
     transition-duration: 0s !important;
     scroll-behavior: auto !important;
 }
+
+
+/* =========================================================
+   SIDEBAR — RESPONSIVIDADE GLOBAL
+========================================================= */
+.sidebar-backdrop{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(2,8,15,.56);
+    backdrop-filter:blur(2px);
+    z-index:950;
+}
+.sidebar-backdrop.active{display:block}
+
+@media (max-width:850px){
+    body.sidebar-is-open{overflow:hidden}
+
+    /* Reserva espaço para o botão do menu para ele não ficar sobre o conteúdo. */
+    .topbar{
+        padding-left:72px;
+    }
+
+    .sidebar{
+        width:min(290px,86vw);
+        box-shadow:18px 0 50px rgba(0,0,0,.32);
+    }
+    .sidebar.collapsed{
+        width:min(290px,86vw);
+    }
+    .sidebar.open .logo-area img{
+        width:155px;
+    }
+    .sidebar.open .menu-item span,
+    .sidebar.open .logout span{
+        display:inline;
+    }
+    .sidebar.open .menu-item,
+    .sidebar.open .logout{
+        justify-content:flex-start;
+        padding-left:16px;
+        padding-right:16px;
+    }
+    .menu-toggle{
+        width:44px;
+        height:44px;
+        top:14px;
+        left:14px;
+        box-shadow:0 8px 24px rgba(0,0,0,.18);
+    }
+}
+@media (max-width:480px){
+    .topbar{
+        padding-left:64px;
+    }
+    .sidebar{width:min(300px,88vw)}
+    .menu-toggle{width:42px;height:42px;top:12px;left:12px}
+}
+
+
+html[data-theme="light"] .bank-connect-card,
+html[data-theme="light"] .ai-assistant-card{
+    background:rgba(255,255,255,.88);
+}
