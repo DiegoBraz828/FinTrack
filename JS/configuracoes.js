@@ -498,3 +498,108 @@ document.addEventListener("DOMContentLoaded", () => {
         toggle.setAttribute("aria-expanded", String(!sidebar.classList.contains("collapsed")));
     }
 });
+
+const btnConectarBanco = document.getElementById("btnConectarBanco");
+
+if (btnConectarBanco) {
+    btnConectarBanco.addEventListener("click", async () => {
+
+        try {
+
+            btnConectarBanco.disabled = true;
+            btnConectarBanco.innerHTML = `
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Carregando...
+            `;
+
+            const {
+                data: { user },
+                error: userError
+            } = await db.auth.getUser();
+
+            if (userError || !user) {
+                throw new Error("Sua sessão expirou. Faça login novamente.");
+            }
+
+            // Chama a Edge Function
+            const { data, error } = await db.functions.invoke(
+                "criar-connect-token",
+                {
+                    body: {
+                        clientUserId: user.id
+                    }
+                }
+            );
+
+            if (error) {
+                console.error("Erro Edge Function:", error);
+                throw new Error(error.message);
+            }
+
+            if (!data || !data.accessToken) {
+                console.error("Resposta:", data);
+                throw new Error(
+                    "A Pluggy não retornou um Connect Token."
+                );
+            }
+
+            console.log("Connect Token recebido.");
+
+            // Abre o Pluggy Connect
+            const pluggyConnect = new PluggyConnect({
+                connectToken: data.accessToken,
+
+                // IMPORTANTE:
+                // true enquanto você estiver usando Sandbox
+                includeSandbox: true,
+
+                onSuccess: async (itemData) => {
+
+                    console.log(
+                        "Banco conectado com sucesso:",
+                        itemData
+                    );
+
+                    alert("Banco conectado com sucesso!");
+
+                    // Aqui posteriormente vamos salvar o itemId
+                    // no Supabase.
+
+                    location.reload();
+                },
+
+                onError: (error) => {
+
+                    console.error(
+                        "Erro Pluggy Connect:",
+                        error
+                    );
+
+                    alert(
+                        "Não foi possível conectar o banco."
+                    );
+                }
+            });
+
+            pluggyConnect.init();
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert(
+                error.message ||
+                "Não foi possível iniciar a conexão."
+            );
+
+        } finally {
+
+            btnConectarBanco.disabled = false;
+
+            btnConectarBanco.innerHTML = `
+                <i class="fa-solid fa-link"></i>
+                Conectar outro banco
+            `;
+        }
+    });
+}
