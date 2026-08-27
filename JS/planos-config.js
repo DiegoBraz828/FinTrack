@@ -42,7 +42,7 @@
     button.disabled = false;
 
     if (pro) {
-      button.href = "#";
+      button.href = "#plano";
       button.innerHTML = '<i class="fa-solid fa-credit-card"></i> Gerenciar assinatura';
       button.onclick = () => openPortal(button, feedback);
       button.setAttribute("aria-label", "Gerenciar assinatura");

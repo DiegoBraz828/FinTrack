@@ -17,7 +17,10 @@ window.FinTrackSubscription = (() => {
     });
     const text = await response.text();
     let body = {}; try { body = text ? JSON.parse(text) : {}; } catch { body = { error: text }; }
-    if (!response.ok) throw new Error(body.error || `Erro HTTP ${response.status}`);
+    if (!response.ok) {
+      const details = body?.provider_status ? ` (Stripe HTTP ${body.provider_status})` : "";
+      throw new Error((body?.error || `Erro HTTP ${response.status}`) + details);
+    }
     return body;
   }
 
