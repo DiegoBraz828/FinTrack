@@ -211,6 +211,11 @@
                     connectToken,
                     includeSandbox: true,
 
+                    // No celular, evita o modo fullscreen do widget,
+                    // que pode causar problemas de toque em alguns navegadores.
+                    allowFullscreen: false,
+                    allowConnectInBackground: false,
+
                     onSuccess: async (itemData) => {
                         console.log(
                             "FinTrack: banco conectado",

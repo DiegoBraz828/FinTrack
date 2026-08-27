@@ -553,6 +553,11 @@ if (btnConectarBanco) {
                 // true enquanto você estiver usando Sandbox
                 includeSandbox: true,
 
+                // No celular, mantém o Pluggy em modal para evitar
+                // problemas de toque/renderização em modo fullscreen.
+                allowFullscreen: false,
+                allowConnectInBackground: false,
+
                 onSuccess: async (itemData) => {
 
                     console.log(

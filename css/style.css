@@ -1769,3 +1769,199 @@ svg {
 .fa-chart-line:before, .fa-line-chart:before{
     color: rgb(66, 183, 255);
 }
+/* =========================================================
+   FINTRACK — INDEX MOBILE
+   Ajustes adicionais sem alterar o layout desktop.
+========================================================= */
+@media (max-width: 850px) {
+    .hero {
+        min-height: auto;
+        padding: 16px 18px 60px;
+    }
+
+    .hero nav {
+        width: 100%;
+        flex-direction: column;
+        gap: 18px;
+        align-items: center;
+    }
+
+    .logo img {
+        width: min(190px, 68vw);
+    }
+
+    nav ul {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 14px;
+        justify-items: center;
+    }
+
+    nav ul li {
+        min-width: 0;
+    }
+
+    nav ul li a {
+        display: block;
+        font-size: 13px;
+        padding: 7px 4px;
+        white-space: nowrap;
+    }
+
+    .hero-content {
+        width: 100%;
+        margin-top: 38px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 32px;
+    }
+
+    .left {
+        width: 100%;
+        text-align: center;
+    }
+
+    .left h1 {
+        font-size: clamp(32px, 9vw, 44px);
+        line-height: 1.08;
+        margin-bottom: 16px;
+    }
+
+    .left p {
+        max-width: 100%;
+        margin: 0 auto 22px;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .buttons {
+        justify-content: center;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .start-btn,
+    .more-btn {
+        min-height: 46px;
+        padding: 12px 20px;
+    }
+
+    .dashboard {
+        width: 100%;
+        max-width: none;
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .dashboard-top {
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .dashboard-top > div {
+        min-width: 0;
+    }
+
+    #valorAnimado {
+        font-size: clamp(26px, 8vw, 34px);
+        word-break: break-word;
+    }
+
+    .select {
+        flex-shrink: 0;
+        padding: 8px 11px;
+    }
+
+    .graph {
+        height: clamp(150px, 42vw, 190px);
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .card {
+        min-width: 0;
+    }
+
+    .card-value {
+        font-size: 18px;
+    }
+
+    .section-header h2 {
+        font-size: clamp(28px, 8vw, 38px);
+    }
+
+    .recursos-section,
+    .planos-section {
+        padding: 70px 18px;
+    }
+
+    .recursos-grid,
+    .planos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recurso-card,
+    .plano-card {
+        padding: 24px;
+        min-width: 0;
+    }
+
+    .como-funciona {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    nav ul {
+        gap: 5px 8px;
+    }
+
+    nav ul li a {
+        font-size: 12px;
+    }
+
+    .hero-content {
+        margin-top: 30px;
+    }
+
+    .left h1 {
+        font-size: 31px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .start-btn,
+    .more-btn {
+        width: 100%;
+    }
+
+    .dashboard {
+        padding: 14px;
+    }
+
+    .dashboard-top {
+        flex-direction: column;
+    }
+
+    .select {
+        align-self: flex-start;
+    }
+
+    .graph {
+        height: 145px;
+    }
+}

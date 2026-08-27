@@ -522,8 +522,9 @@ async function criarOuAtualizarPerfil(user) {
             "",
 
         cpf:
-            metadata.cpf ||
-            null,
+            metadata.cpf
+                ? String(metadata.cpf).replace(/\D/g, "")
+                : null,
 
         telefone:
             metadata.telefone ||
@@ -665,6 +666,7 @@ async function cadastrarUsuario(event) {
 
     const nome = nomeInput.value.trim();
     const cpf = cpfInput.value.trim();
+    const cpfLimpo = cpf.replace(/\D/g, "");
     const telefone = telefoneInput.value.trim();
     const email = emailInput.value.trim().toLowerCase();
     const senha = senhaInput.value;
@@ -678,6 +680,45 @@ async function cadastrarUsuario(event) {
     if (!validarCPF(cpf)) {
         mostrarModal("CPF inválido", "Digite um CPF válido.", "erro");
         cpfInput.focus();
+        return;
+    }
+
+    // Verificação adicional no banco para impedir que o mesmo CPF
+    // seja usado em outra conta. A proteção definitiva fica no SQL
+    // com índice UNIQUE.
+    try {
+        const { data: cpfDisponivel, error: cpfCheckError } = await db.rpc(
+            "cpf_disponivel",
+            { p_cpf: cpfLimpo }
+        );
+
+        if (cpfCheckError) {
+            console.error("Erro ao verificar CPF:", cpfCheckError);
+            mostrarModal(
+                "Não foi possível validar o CPF",
+                "Não conseguimos verificar se este CPF já está cadastrado. Execute o SQL de CPF único incluído no projeto e tente novamente.",
+                "erro"
+            );
+            cpfInput.focus();
+            return;
+        }
+
+        if (cpfDisponivel === false) {
+            mostrarModal(
+                "CPF já cadastrado",
+                "Este CPF já está vinculado a uma conta no FinTrack. Entre com a conta existente ou utilize outro CPF.",
+                "erro"
+            );
+            cpfInput.focus();
+            return;
+        }
+    } catch (cpfError) {
+        console.error("Falha na verificação de CPF:", cpfError);
+        mostrarModal(
+            "Não foi possível validar o CPF",
+            "Tente novamente em alguns instantes.",
+            "erro"
+        );
         return;
     }
 
@@ -714,7 +755,7 @@ async function cadastrarUsuario(event) {
             options: {
                 data: {
                     full_name: nome,
-                    cpf: cpf.replace(/\D/g, ""),
+                    cpf: cpfLimpo,
                     telefone: telefone.replace(/\D/g, "")
                 }
             }
