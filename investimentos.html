@@ -264,6 +264,23 @@
             <form id="formInvestimento" autocomplete="off">
 
                 <div class="form-group">
+                    <label for="categoriaInvestimento">Categoria do investimento</label>
+                    <select id="categoriaInvestimento">
+                        <option value="Ações">Ações</option>
+                        <option value="FIIs">FIIs</option>
+                        <option value="ETFs">ETFs</option>
+                        <option value="Tesouro Direto">Tesouro Direto</option>
+                        <option value="CDB">CDB</option>
+                        <option value="LCI/LCA">LCI/LCA</option>
+                        <option value="Renda Fixa">Renda Fixa</option>
+                        <option value="Criptomoedas">Criptomoedas</option>
+                        <option value="Fundos">Fundos</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                    <small id="categoriaAjuda">Escolha a categoria para mostrar os campos adequados ao investimento.</small>
+                </div>
+
+                <div class="form-group market-only-field" id="tickerGroup">
                     <label for="ticker">Código ou nome do ativo</label>
 
                     <div class="input-with-icon">
@@ -288,8 +305,8 @@
                     </small>
                 </div>
 
-                <div class="form-group">
-                    <label for="tipoAtivo">Tipo de investimento</label>
+                <div class="form-group market-only-field" id="tipoGroup">
+                    <label for="tipoAtivo">Tipo de ativo</label>
 
                     <select id="tipoAtivo">
                         <option value="auto">Automático</option>
@@ -309,7 +326,73 @@
                     </small>
                 </div>
 
-                <div class="form-row">
+                <div id="rendaFixaFields" class="investment-extra-fields" style="display:none;">
+                    <div class="form-row">
+                        <div class="form-group compact-group">
+                            <label for="nomeInvestimento">Nome do investimento</label>
+                            <input type="text" id="nomeInvestimento" placeholder="Ex.: CDB Banco X 120% CDI">
+                        </div>
+                        <div class="form-group compact-group">
+                            <label for="emissor">Emissor / instituição</label>
+                            <input type="text" id="emissor" placeholder="Ex.: Banco X">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group compact-group">
+                            <label for="indexador">Indexador</label>
+                            <select id="indexador">
+                                <option value="CDI">CDI</option>
+                                <option value="Selic">Selic</option>
+                                <option value="IPCA">IPCA</option>
+                                <option value="Prefixado">Prefixado</option>
+                                <option value="IGP-M">IGP-M</option>
+                                <option value="TR">TR</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+                        <div class="form-group compact-group">
+                            <label for="rentabilidadeInvestimento">Rentabilidade</label>
+                            <input type="number" id="rentabilidadeInvestimento" min="0" step="0.01" placeholder="Ex.: 120">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group compact-group">
+                            <label for="valorAplicado">Valor aplicado</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-brazilian-real-sign"></i>
+                                <input type="number" id="valorAplicado" min="0.01" step="0.01" placeholder="0,00">
+                            </div>
+                        </div>
+                        <div class="form-group compact-group">
+                            <label for="valorAtualRendaFixa">Valor atual</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-brazilian-real-sign"></i>
+                                <input type="number" id="valorAtualRendaFixa" min="0" step="0.01" placeholder="Igual ao aplicado se ainda não souber">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group compact-group">
+                            <label for="vencimento">Vencimento</label>
+                            <input type="date" id="vencimento">
+                        </div>
+                        <div class="form-group compact-group">
+                            <label for="liquidez">Liquidez</label>
+                            <select id="liquidez">
+                                <option value="Diária">Diária</option>
+                                <option value="No vencimento">No vencimento</option>
+                                <option value="D+1">D+1</option>
+                                <option value="D+2">D+2</option>
+                                <option value="Outra">Outra</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row market-only-field" id="marketFields">
                     <div class="form-group compact-group">
                     <label for="quantidade">Quantidade</label>
 

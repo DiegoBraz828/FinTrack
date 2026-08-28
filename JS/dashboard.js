@@ -1991,130 +1991,436 @@ document.addEventListener("DOMContentLoaded", () => {
         categoriasParaSelect(document.getElementById("categoria"));
     }
 });
+
+// ============================================================
+// CONECTAR BANCO - OPEN FINANCE / PLUGGY
+// ============================================================
+
 async function conectarBanco() {
-  try {
-    const { data: { user }, error: userError } =
-      await db.auth.getUser();
+    try {
 
-    if (userError || !user) {
-      alert("Você precisa estar logado para conectar um banco.");
-      return;
-    }
+        // ========================================================
+        // 1. USUÁRIO LOGADO
+        // ========================================================
 
-    const button = document.getElementById("btnConectarBanco");
+        const {
+            data: { user },
+            error: userError
+        } = await db.auth.getUser();
 
-    if (button) {
-      button.disabled = true;
-      button.innerHTML =
-        '<i class="fa-solid fa-spinner fa-spin"></i> Conectando...';
-    }
+        if (userError || !user) {
+            alert("Você precisa estar logado para conectar um banco.");
+            return;
+        }
 
-    const functionUrl =
-      `${SUPABASE_URL}/functions/v1/pluggy-connect-token`;
 
-    const response = await fetch(functionUrl, {
-      method: "POST",
+        // ========================================================
+        // 2. SESSÃO ATUAL
+        // ========================================================
 
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": SUPABASE_KEY,
-        "Authorization": `Bearer ${SUPABASE_KEY}`
-      },
+        const {
+            data: { session },
+            error: sessionError
+        } = await db.auth.getSession();
 
-      body: JSON.stringify({
-        clientUserId: user.id
-      })
-    });
+        if (sessionError || !session?.access_token) {
 
-    const data = await response.json();
+            console.error(
+                "Erro ao obter sessão:",
+                sessionError
+            );
 
-    if (!response.ok) {
-      console.error("Erro Pluggy:", data);
+            alert(
+                "Sua sessão expirou. Faça login novamente."
+            );
 
-      throw new Error(
-        data?.details?.message ||
-        data?.error ||
-        "Não foi possível iniciar a conexão."
-      );
-    }
+            return;
+        }
 
-    if (!data.accessToken) {
-      throw new Error(
-        "A Pluggy não retornou o Connect Token."
-      );
-    }
 
-    const pluggyConnect = new PluggyConnect({
-      connectToken: data.accessToken,
+        // ========================================================
+        // 3. BOTÃO
+        // ========================================================
 
-      // IMPORTANTE:
-      // true = mostra o Pluggy Bank Sandbox
-      includeSandbox: true,
+        const button =
+            document.getElementById("btnConectarBanco");
 
-      // Melhor para celular
-      allowFullscreen: true,
+        if (button) {
 
-      onSuccess: async (itemData) => {
+            button.disabled = true;
+
+            button.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Conectando...';
+
+        }
+
+
+        // ========================================================
+        // 4. PEDE O CONNECT TOKEN PARA A EDGE FUNCTION
+        // ========================================================
+
+        const functionUrl =
+            `${SUPABASE_URL}/functions/v1/pluggy-connect-token`;
+
+        const response =
+            await fetch(
+                functionUrl,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+
+                        "apikey":
+                            SUPABASE_KEY,
+
+                        // IMPORTANTE:
+                        // Aqui é o JWT do usuário.
+                        "Authorization":
+                            `Bearer ${session.access_token}`
+                    },
+
+                    body: JSON.stringify({
+                        clientUserId: user.id
+                    })
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
         console.log(
-          "Banco conectado com sucesso:",
-          itemData
+            "Resposta da Pluggy:",
+            data
         );
 
-        const itemId =
-          itemData?.item?.id ||
-          itemData?.id;
 
-        console.log("Pluggy Item ID:", itemId);
+        if (!response.ok) {
 
-        alert(
-          "Banco conectado com sucesso!"
-        );
+            console.error(
+                "Erro ao criar Connect Token:",
+                data
+            );
 
-        // Aqui vamos salvar o item no Supabase
-        // na próxima etapa.
-      },
+            throw new Error(
+                data?.details?.message ||
+                data?.error ||
+                "Não foi possível iniciar a conexão."
+            );
 
-      onError: (error) => {
+        }
+
+
+        // ========================================================
+        // 5. VERIFICA TOKEN
+        // ========================================================
+
+        if (!data.accessToken) {
+
+            throw new Error(
+                "A Pluggy não retornou o Connect Token."
+            );
+
+        }
+
+
+        // ========================================================
+        // 6. ABRE PLUGGY CONNECT
+        // ========================================================
+
+        const pluggyConnect =
+            new PluggyConnect({
+
+                connectToken:
+                    data.accessToken,
+
+                includeSandbox:
+                    true,
+
+                allowFullscreen:
+                    true,
+
+
+                // ==================================================
+                // BANCO CONECTADO
+                // ==================================================
+
+                onSuccess:
+                    async (itemData) => {
+
+                        try {
+
+                            console.log(
+                                "Banco conectado:",
+                                itemData
+                            );
+
+
+                            // ======================================
+                            // 7. PEGA O ITEM ID
+                            // ======================================
+
+                            const itemId =
+                                itemData?.item?.id ||
+                                itemData?.id;
+
+
+                            console.log(
+                                "Item ID:",
+                                itemId
+                            );
+
+
+                            if (!itemId) {
+
+                                throw new Error(
+                                    "A Pluggy não retornou o ID da conexão."
+                                );
+
+                            }
+
+
+                            // ======================================
+                            // 8. PEGA A SESSÃO NOVAMENTE
+                            // ======================================
+
+                            const {
+                                data: {
+                                    session:
+                                        currentSession
+                                },
+                                error:
+                                    currentSessionError
+                            } =
+                                await db.auth.getSession();
+
+
+                            if (
+                                currentSessionError ||
+                                !currentSession?.access_token
+                            ) {
+
+                                throw new Error(
+                                    "Sua sessão expirou. Faça login novamente."
+                                );
+
+                            }
+
+
+                            // ======================================
+                            // 9. SALVA A CONEXÃO
+                            // ======================================
+
+                            const saveUrl =
+                                `${SUPABASE_URL}/functions/v1/pluggy-save-connection`;
+
+
+                            console.log(
+                                "Salvando conexão no Supabase..."
+                            );
+
+
+                            const saveResponse =
+                                await fetch(
+                                    saveUrl,
+                                    {
+                                        method: "POST",
+
+                                        headers: {
+
+                                            "Content-Type":
+                                                "application/json",
+
+                                            "apikey":
+                                                SUPABASE_KEY,
+
+                                            "Authorization":
+                                                `Bearer ${currentSession.access_token}`
+
+                                        },
+
+                                        body:
+                                            JSON.stringify({
+
+                                                itemId:
+                                                    String(itemId)
+
+                                            })
+
+                                    }
+                                );
+
+
+                            const saveData =
+                                await saveResponse.json();
+
+
+                            console.log(
+                                "Resposta ao salvar:",
+                                saveData
+                            );
+
+
+                            // ======================================
+                            // 10. ERRO AO SALVAR
+                            // ======================================
+
+                            if (!saveResponse.ok) {
+
+                                throw new Error(
+                                    saveData?.details ||
+                                    saveData?.error ||
+                                    "O banco foi conectado, mas não conseguimos salvar a conexão no FinTrack."
+                                );
+
+                            }
+
+
+                            // ======================================
+                            // 11. SUCESSO
+                            // ======================================
+
+                            alert(
+                                "Banco conectado e salvo com sucesso!"
+                            );
+
+
+                            console.log(
+                                "Conexão salva no Supabase:",
+                                saveData
+                            );
+
+
+                            // ======================================
+                            // 12. ATUALIZA DASHBOARD
+                            // ======================================
+
+                            if (
+                                typeof carregarResumo ===
+                                "function"
+                            ) {
+
+                                await carregarResumo();
+
+                            }
+
+
+                            if (
+                                typeof carregarGrafico ===
+                                "function"
+                            ) {
+
+                                await carregarGrafico();
+
+                            }
+
+
+                            if (
+                                typeof carregarDistribuicao ===
+                                "function"
+                            ) {
+
+                                await carregarDistribuicao();
+
+                            }
+
+                        } catch (error) {
+
+                            console.error(
+                                "Erro ao salvar conexão:",
+                                error
+                            );
+
+
+                            alert(
+                                error?.message ||
+                                "O banco foi conectado, mas não conseguimos salvar a conexão no FinTrack."
+                            );
+
+                        }
+
+                    },
+
+
+                // ==================================================
+                // ERRO
+                // ==================================================
+
+                onError:
+                    (error) => {
+
+                        console.error(
+                            "Erro Pluggy:",
+                            error
+                        );
+
+                        alert(
+                            error?.message ||
+                            "Não foi possível conectar o banco."
+                        );
+
+                    },
+
+
+                // ==================================================
+                // FECHOU
+                // ==================================================
+
+                onClose:
+                    () => {
+
+                        console.log(
+                            "Pluggy Connect fechado."
+                        );
+
+                    }
+
+            });
+
+
+        // ========================================================
+        // 13. INICIA
+        // ========================================================
+
+        pluggyConnect.init();
+
+
+    } catch (error) {
+
         console.error(
-          "Erro ao conectar banco:",
-          error
+            "Erro ao iniciar conexão:",
+            error
         );
 
         alert(
-          error?.message ||
-          "Não foi possível conectar o banco."
+            error?.message ||
+            "Erro ao conectar banco."
         );
-      },
 
-      onClose: () => {
-        console.log(
-          "Widget Pluggy fechado."
-        );
-      }
-    });
 
-    pluggyConnect.init();
+    } finally {
 
-  } catch (error) {
-    console.error(
-      "Erro ao iniciar conexão:",
-      error
-    );
+        // ========================================================
+        // 14. RESTAURA BOTÃO
+        // ========================================================
 
-    alert(
-      error?.message ||
-      "Erro ao conectar banco."
-    );
+        const button =
+            document.getElementById(
+                "btnConectarBanco"
+            );
 
-  } finally {
-    const button =
-      document.getElementById("btnConectarBanco");
 
-    if (button) {
-      button.disabled = false;
+        if (button) {
 
-      button.innerHTML =
-        '<i class="fa-solid fa-building-columns"></i> Conectar banco';
+            button.disabled =
+                false;
+
+            button.innerHTML =
+                '<i class="fa-solid fa-building-columns"></i> Conectar banco';
+
+        }
+
     }
-  }
 }

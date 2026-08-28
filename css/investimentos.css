@@ -1055,3 +1055,38 @@
     .quote-name { max-width: 220px; }
     .delete-modal { padding: 23px 18px; }
 }
+
+/* =========================================================
+   NOVAS CATEGORIAS DE INVESTIMENTO
+   ========================================================= */
+
+.investment-extra-fields {
+    margin-top: 2px;
+}
+
+.investment-extra-fields .form-row {
+    margin-bottom: 0;
+}
+
+#categoriaInvestimento {
+    cursor: pointer;
+}
+
+#rendaFixaFields .form-group input[type="date"] {
+    color-scheme: dark;
+}
+
+.investment-icon-fixed {
+    background: rgba(167,121,255,.10);
+    color: var(--purple);
+}
+
+.market-only-field {
+    transition: opacity .2s ease;
+}
+
+@media (max-width: 600px) {
+    .investment-extra-fields .form-row {
+        grid-template-columns: 1fr;
+    }
+}
