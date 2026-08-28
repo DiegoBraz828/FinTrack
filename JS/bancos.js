@@ -216,38 +216,203 @@
                     allowFullscreen: false,
                     allowConnectInBackground: false,
 
-                    onSuccess: async (itemData) => {
-                        console.log(
-                            "FinTrack: banco conectado",
-                            itemData
-                        );
+onSuccess: async (itemData) => {
 
-                        try {
-                            const result =
-                                await savePluggyConnection(
-                                    itemData
-                                );
+    console.log(
+        "FinTrack: banco conectado",
+        itemData
+    );
 
-                            state.pluggy = null;
+    try {
 
-                            alert(
-                                `Banco conectado com sucesso!\n\n${result.institutionName}`
-                            );
+        // =====================================================
+        // 1. SALVA A CONEXÃO
+        // =====================================================
 
-                            await loadConnections();
+        const result =
+            await savePluggyConnection(
+                itemData
+            );
 
-                        } catch (error) {
-                            console.error(
-                                "FinTrack: erro ao salvar banco:",
-                                error
-                            );
 
-                            alert(
-                                error.message ||
-                                "Banco conectado, mas ocorreu um erro ao salvar."
-                            );
-                        }
+        const itemId =
+            result.itemId;
+
+
+        if (!itemId) {
+
+            throw new Error(
+                "A Pluggy não retornou o itemId da conexão."
+            );
+        }
+
+
+        console.log(
+            "FinTrack: itemId:",
+            itemId
+        );
+
+
+        // =====================================================
+        // 2. PEGA A SESSÃO ATUAL
+        // =====================================================
+
+        const {
+            data: sessionData,
+            error: sessionError
+        } =
+            await db.auth.getSession();
+
+
+        const session =
+            sessionData?.session;
+
+
+        if (
+            sessionError ||
+            !session?.access_token
+        ) {
+
+            throw new Error(
+                "Sua sessão expirou. Faça login novamente."
+            );
+        }
+
+
+        // =====================================================
+        // 3. SINCRONIZA CONTAS E TRANSAÇÕES
+        // =====================================================
+
+        console.log(
+            "FinTrack: iniciando sincronização..."
+        );
+
+
+        const syncResponse =
+            await fetch(
+                `${SUPABASE_URL}/functions/v1/sincronizar-pluggy`,
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json",
+
+                        "apikey":
+                            SUPABASE_KEY,
+
+                        "Authorization":
+                            `Bearer ${session.access_token}`
+
                     },
+
+                    body:
+                        JSON.stringify({
+
+                            itemId:
+                                String(itemId)
+
+                        })
+
+                }
+            );
+
+
+        const syncData =
+            await syncResponse
+                .json()
+                .catch(
+                    () => ({})
+                );
+
+
+        console.log(
+            "FinTrack: resposta sincronização:",
+            syncData
+        );
+
+
+        if (
+            !syncResponse.ok
+        ) {
+
+            throw new Error(
+                syncData?.error ||
+                "O banco foi conectado, mas não foi possível importar os dados."
+            );
+        }
+
+
+        // =====================================================
+        // 4. SUCESSO
+        // =====================================================
+
+        state.pluggy =
+            null;
+
+
+        alert(
+            `Banco conectado com sucesso!\n\n` +
+            `${result.institutionName}\n\n` +
+            `Contas importadas: ${syncData.contas ?? 0}\n` +
+            `Transações importadas: ${syncData.transacoes ?? 0}`
+        );
+
+
+        // Atualiza a lista de bancos
+        await loadConnections();
+
+
+        // =====================================================
+        // 5. ATUALIZA O DASHBOARD
+        // =====================================================
+
+        if (
+            typeof carregarResumo ===
+            "function"
+        ) {
+            await carregarResumo();
+        }
+
+
+        if (
+            typeof carregarGrafico ===
+            "function"
+        ) {
+            await carregarGrafico();
+        }
+
+
+        if (
+            typeof carregarDistribuicao ===
+            "function"
+        ) {
+            await carregarDistribuicao();
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "FinTrack: erro após conectar banco:",
+            error
+        );
+
+
+        alert(
+            error?.message ||
+            "Banco conectado, mas ocorreu um erro ao importar os dados."
+        );
+
+    } finally {
+
+        state.pluggy =
+            null;
+    }
+},
 
                     onError: (error) => {
                         console.error(
