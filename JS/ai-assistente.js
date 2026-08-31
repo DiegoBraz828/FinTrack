@@ -1,204 +1,1048 @@
 "use strict";
 
 (() => {
+
+  /* =======================================================
+     CRIAR INTERFACE DO ASSISTENTE
+  ======================================================= */
+
   function ensureAssistantUI() {
-    let bubble = document.getElementById("fintrackAiBubble");
+
+    let bubble =
+      document.getElementById(
+        "fintrackAiBubble"
+      );
+
+
     if (!bubble) {
-      bubble = document.createElement("button");
-      bubble.id = "fintrackAiBubble";
-      bubble.className = "fintrack-ai-bubble";
-      bubble.type = "button";
-      bubble.setAttribute("aria-label", "Abrir assistente FinTrack");
-      bubble.innerHTML = '<i class="fa-solid fa-message"></i><span>Assistente FinTrack</span>';
-      document.body.appendChild(bubble);
+
+      bubble =
+        document.createElement(
+          "button"
+        );
+
+      bubble.id =
+        "fintrackAiBubble";
+
+      bubble.className =
+        "fintrack-ai-bubble";
+
+      bubble.type =
+        "button";
+
+      bubble.setAttribute(
+        "aria-label",
+        "Abrir assistente FinTrack"
+      );
+
+      bubble.innerHTML =
+        '<i class="fa-solid fa-message"></i><span>Assistente FinTrack</span>';
+
+      document.body.appendChild(
+        bubble
+      );
+
     }
 
-    let modal = document.getElementById("modalAssistenteIA");
+
+    let modal =
+      document.getElementById(
+        "modalAssistenteIA"
+      );
+
+
     if (!modal) {
-      modal = document.createElement("div");
-      modal.id = "modalAssistenteIA";
-      modal.className = "ai-modal-overlay";
-      modal.setAttribute("aria-hidden", "true");
+
+      modal =
+        document.createElement(
+          "div"
+        );
+
+      modal.id =
+        "modalAssistenteIA";
+
+      modal.className =
+        "ai-modal-overlay";
+
+      modal.setAttribute(
+        "aria-hidden",
+        "true"
+      );
+
+
       modal.innerHTML = `
-        <div class="ai-modal" role="dialog" aria-modal="true" aria-labelledby="tituloAssistenteIA">
+
+        <div
+          class="ai-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="tituloAssistenteIA"
+        >
+
           <div class="ai-modal-head">
+
             <div class="ai-modal-brand">
-              <div class="ai-modal-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-              <div><strong id="tituloAssistenteIA">Assistente FinTrack</strong><span>Seu assistente financeiro</span></div>
+
+              <div class="ai-modal-icon">
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+              </div>
+
+              <div>
+
+                <strong id="tituloAssistenteIA">
+                  Assistente FinTrack
+                </strong>
+
+                <span>
+                  Seu assistente financeiro
+                </span>
+
+              </div>
+
             </div>
-            <button type="button" class="ai-close" id="fecharAssistenteIA" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+
+
+            <button
+              type="button"
+              class="ai-close"
+              id="fecharAssistenteIA"
+              aria-label="Fechar"
+            >
+
+              <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
           </div>
-          <div class="ai-messages" id="aiMessages">
-            <div class="ai-message assistant">Olá! Sou o assistente financeiro do FinTrack. Como posso ajudar?</div>
+
+
+          <div
+            class="ai-messages"
+            id="aiMessages"
+          >
+
+            <div class="ai-message assistant">
+
+              Olá! Sou o assistente financeiro do FinTrack.
+              Como posso ajudar?
+
+            </div>
+
           </div>
+
+
           <div class="ai-suggestions">
-            <button class="ai-suggestion" type="button" data-ai-question="Como estão minhas finanças?">Como estão minhas finanças?</button>
-            <button class="ai-suggestion" type="button" data-ai-question="Onde posso economizar?">Onde posso economizar?</button>
-            <button class="ai-suggestion" type="button" data-ai-question="Analise meus gastos deste mês.">Analisar meus gastos</button>
+
+            <button
+              class="ai-suggestion"
+              type="button"
+              data-ai-question="Como estão minhas finanças?"
+            >
+
+              Como estão minhas finanças?
+
+            </button>
+
+
+            <button
+              class="ai-suggestion"
+              type="button"
+              data-ai-question="Onde posso economizar?"
+            >
+
+              Onde posso economizar?
+
+            </button>
+
+
+            <button
+              class="ai-suggestion"
+              type="button"
+              data-ai-question="Analise meus gastos deste mês."
+            >
+
+              Analisar meus gastos
+
+            </button>
+
           </div>
-          <div class="ai-status" id="aiStatus"></div>
-          <form class="ai-composer" id="aiForm">
-            <textarea id="aiInput" maxlength="2000" placeholder="Pergunte algo sobre suas finanças..." aria-label="Pergunta para o assistente"></textarea>
-            <button class="ai-send" id="aiSend" type="submit" aria-label="Enviar"><i class="fa-solid fa-paper-plane"></i></button>
+
+
+          <div
+            class="ai-status"
+            id="aiStatus"
+          ></div>
+
+
+          <form
+            class="ai-composer"
+            id="aiForm"
+          >
+
+            <textarea
+              id="aiInput"
+              maxlength="2000"
+              placeholder="Pergunte algo sobre suas finanças..."
+              aria-label="Pergunta para o assistente"
+            ></textarea>
+
+
+            <button
+              class="ai-send"
+              id="aiSend"
+              type="submit"
+              aria-label="Enviar"
+            >
+
+              <i class="fa-solid fa-paper-plane"></i>
+
+            </button>
+
           </form>
-          <div class="ai-disclaimer">A IA é um recurso do FinTrack Pro. Não compartilhe senhas ou dados bancários sensíveis.</div>
-        </div>`;
-      document.body.appendChild(modal);
+
+
+          <div class="ai-disclaimer">
+
+            A IA é um recurso do FinTrack Pro.
+            Não compartilhe senhas ou dados bancários sensíveis.
+
+          </div>
+
+        </div>
+
+      `;
+
+
+      document.body.appendChild(
+        modal
+      );
+
     }
-    return { bubble, modal };
+
+
+    return {
+      bubble,
+      modal
+    };
+
   }
+
+
+  /* =======================================================
+     INICIALIZAÇÃO
+  ======================================================= */
 
   function init() {
-    if (typeof db === "undefined" || typeof SUPABASE_URL === "undefined") {
-      setTimeout(init, 150);
+
+    if (
+      typeof db ===
+        "undefined" ||
+
+      typeof SUPABASE_URL ===
+        "undefined"
+    ) {
+
+      setTimeout(
+        init,
+        150
+      );
+
       return;
+
     }
 
-    const { bubble, modal } = ensureAssistantUI();
-    const close = document.getElementById("fecharAssistenteIA");
-    const form = document.getElementById("aiForm");
-    const input = document.getElementById("aiInput");
-    const send = document.getElementById("aiSend");
-    const messages = document.getElementById("aiMessages");
-    const status = document.getElementById("aiStatus");
-    if (!modal || !form || !input || !messages || !status) return;
 
-    function setStatus(text = "", error = false) {
-      status.textContent = text;
-      status.classList.toggle("error", error);
+    const {
+      bubble,
+      modal
+    } =
+      ensureAssistantUI();
+
+
+    const close =
+      document.getElementById(
+        "fecharAssistenteIA"
+      );
+
+
+    const form =
+      document.getElementById(
+        "aiForm"
+      );
+
+
+    const input =
+      document.getElementById(
+        "aiInput"
+      );
+
+
+    const send =
+      document.getElementById(
+        "aiSend"
+      );
+
+
+    const messages =
+      document.getElementById(
+        "aiMessages"
+      );
+
+
+    const status =
+      document.getElementById(
+        "aiStatus"
+      );
+
+
+    if (
+      !modal ||
+      !form ||
+      !input ||
+      !messages ||
+      !status
+    ) {
+
+      return;
+
     }
 
-    function addMessage(text, role) {
-      const el = document.createElement("div");
-      el.className = `ai-message ${role}`;
-      el.textContent = text;
-      messages.appendChild(el);
-      messages.scrollTop = messages.scrollHeight;
+
+    /* =====================================================
+       STATUS
+    ===================================================== */
+
+    function setStatus(
+      text = "",
+      error = false
+    ) {
+
+      status.textContent =
+        text;
+
+      status.classList.toggle(
+        "error",
+        error
+      );
+
+    }
+
+
+    /* =====================================================
+       MENSAGEM
+    ===================================================== */
+
+    function addMessage(
+      text,
+      role
+    ) {
+
+      const el =
+        document.createElement(
+          "div"
+        );
+
+
+      el.className =
+        `ai-message ${role}`;
+
+
+      el.textContent =
+        text;
+
+
+      messages.appendChild(
+        el
+      );
+
+
+      messages.scrollTop =
+        messages.scrollHeight;
+
+
       return el;
+
     }
+
+
+    /* =====================================================
+       ABRIR MODAL
+    ===================================================== */
 
     function openModal() {
-      modal.classList.add("active");
-      modal.setAttribute("aria-hidden", "false");
-      setTimeout(() => input.focus(), 50);
+
+      modal.classList.add(
+        "active"
+      );
+
+
+      modal.setAttribute(
+        "aria-hidden",
+        "false"
+      );
+
+
+      setTimeout(
+        () =>
+          input.focus(),
+        50
+      );
+
     }
 
-    async function userIsPro() {
-      try {
-        if (!window.FinTrackSubscription) return false;
-        const plan = await window.FinTrackSubscription.getPlan();
-        return Boolean(plan?.is_pro);
-      } catch (e) {
-        console.error("FinTrack plano IA:", e);
-        return false;
-      }
-    }
 
-    async function openAssistantOrPlans() {
-      const pro = await userIsPro();
-      if (!pro) {
-        window.location.href = "planos.html";
-        return;
-      }
-      openModal();
-    }
+    /* =====================================================
+       FECHAR MODAL
+    ===================================================== */
 
     function closeModal() {
-      modal.classList.remove("active");
-      modal.setAttribute("aria-hidden", "true");
+
+      modal.classList.remove(
+        "active"
+      );
+
+
+      modal.setAttribute(
+        "aria-hidden",
+        "true"
+      );
+
     }
 
-    async function ask(question) {
-      question = String(question || "").trim();
-      if (!question || send.disabled) return;
-      addMessage(question, "user");
-      input.value = "";
-      send.disabled = true;
-      setStatus("Analisando seus dados…");
 
-      let localGoals = [];
-      try {
-        const raw = localStorage.getItem("fintrackMetas");
-        const parsed = JSON.parse(raw || "[]");
-        if (Array.isArray(parsed)) localGoals = parsed.slice(0, 20);
-      } catch (_) {}
+    /* =====================================================
+       VERIFICAR PLANO
+       
+       Essa verificação é apenas para UX.
+
+       A segurança REAL está na Edge Function.
+    ===================================================== */
+
+    async function userIsPro() {
 
       try {
-        const { data: sessionData, error: sessionError } = await db.auth.getSession();
-        if (sessionError) throw new Error(`Erro ao obter sessão: ${sessionError.message}`);
-        const session = sessionData?.session;
-        if (!session) throw new Error("Sua sessão expirou. Entre novamente.");
 
-        const endpoint = `${SUPABASE_URL}/functions/v1/assistente-financeiro`;
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${session.access_token}`,
-            apikey: SUPABASE_KEY,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ question, localGoals })
-        });
+        if (
+          !window.FinTrackSubscription
+        ) {
 
-        const rawText = await response.text();
-        let body = {};
-        try { body = rawText ? JSON.parse(rawText) : {}; } catch (_) {}
+          return false;
 
-        if (!response.ok) {
-          const details = body?.error || body?.message || rawText || "Sem detalhes retornados pelo servidor.";
-          const providerStatus = body?.provider_status ? ` | OpenAI HTTP ${body.provider_status}` : "";
-          const providerCode = body?.provider_code ? ` | código ${body.provider_code}` : "";
-          const model = body?.model ? ` | modelo ${body.model}` : "";
-          throw new Error(`Erro HTTP ${response.status}${providerStatus}${providerCode}${model}: ${details}`);
         }
-        if (!body?.answer) throw new Error(`A Edge Function respondeu sem uma resposta da IA. HTTP ${response.status}.`);
-        addMessage(body.answer, "assistant");
-        setStatus("");
-      } catch (error) {
-        console.error("FinTrack IA:", error);
-        const message = error?.message || "Erro desconhecido ao consultar a IA.";
-        addMessage(message, "assistant");
-        setStatus(message, true);
-      } finally {
-        send.disabled = false;
-        input.focus();
+
+
+        const plan =
+          await window
+            .FinTrackSubscription
+            .getPlan();
+
+
+        return Boolean(
+          plan?.is_pro
+        );
+
+      } catch (
+        error
+      ) {
+
+        console.error(
+          "FinTrack plano IA:",
+          error
+        );
+
+
+        return false;
+
       }
+
     }
 
-    // Remove the old dashboard card button if it still exists, avoiding duplicate triggers.
-    const oldOpen = document.getElementById("btnAbrirAssistente");
-    if (oldOpen && oldOpen !== bubble) oldOpen.style.display = "none";
 
-    bubble.addEventListener("click", openAssistantOrPlans);
-    close?.addEventListener("click", closeModal);
-    modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
-    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && modal.classList.contains("active")) closeModal(); });
+    /* =====================================================
+       ABRIR ASSISTENTE OU PLANOS
+    ===================================================== */
 
-    userIsPro().then((pro) => {
+    async function openAssistantOrPlans() {
+
+      const pro =
+        await userIsPro();
+
+
       if (!pro) {
-        bubble.innerHTML = '<i class="fa-solid fa-crown"></i><span>FinTrack IA</span>';
-        bubble.title = "Assistente financeiro — disponível no plano Pro";
+
+        window.location.href =
+          "planos.html";
+
+        return;
+
       }
-    });
 
-    document.querySelectorAll("[data-ai-question]").forEach((button) => {
-      if (button.dataset.aiBound === "1") return;
-      button.dataset.aiBound = "1";
-      button.addEventListener("click", () => ask(button.dataset.aiQuestion));
-    });
 
-    if (form.dataset.aiBound !== "1") {
-      form.dataset.aiBound = "1";
-      form.addEventListener("submit", (event) => { event.preventDefault(); ask(input.value); });
-      input.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" && !event.shiftKey) {
-          event.preventDefault();
-          form.requestSubmit();
-        }
-      });
+      openModal();
+
     }
+
+
+    /* =====================================================
+       FAZER PERGUNTA
+    ===================================================== */
+
+    async function ask(
+      question
+    ) {
+
+      question =
+        String(
+          question ||
+          ""
+        )
+          .trim();
+
+
+      if (
+        !question ||
+        send.disabled
+      ) {
+
+        return;
+
+      }
+
+
+      /* ================================================
+         MOSTRAR PERGUNTA
+      ================================================ */
+
+      addMessage(
+        question,
+        "user"
+      );
+
+
+      input.value =
+        "";
+
+
+      send.disabled =
+        true;
+
+
+      setStatus(
+        "Analisando seus dados…"
+      );
+
+
+      /* ================================================
+         METAS LOCAIS
+      ================================================ */
+
+      let localGoals =
+        [];
+
+
+      try {
+
+        const raw =
+          localStorage.getItem(
+            "fintrackMetas"
+          );
+
+
+        const parsed =
+          JSON.parse(
+            raw ||
+            "[]"
+          );
+
+
+        if (
+          Array.isArray(
+            parsed
+          )
+        ) {
+
+          localGoals =
+            parsed.slice(
+              0,
+              20
+            );
+
+        }
+
+      } catch (
+        error
+      ) {
+
+        console.warn(
+          "Não foi possível ler metas locais:",
+          error
+        );
+
+      }
+
+
+      /* ================================================
+         BUSCAR SESSÃO
+      ================================================ */
+
+      try {
+
+        const {
+          data:
+            sessionData,
+
+          error:
+            sessionError
+
+        } =
+          await db.auth.getSession();
+
+
+        if (
+          sessionError
+        ) {
+
+          throw new Error(
+            `Erro ao obter sessão: ${sessionError.message}`
+          );
+
+        }
+
+
+        const session =
+          sessionData?.session;
+
+
+        if (
+          !session
+        ) {
+
+          throw new Error(
+            "Sua sessão expirou. Entre novamente."
+          );
+
+        }
+
+
+        /* ==============================================
+           EDGE FUNCTION
+        ============================================== */
+
+        const endpoint =
+          `${SUPABASE_URL}/functions/v1/assistente-financeiro`;
+
+
+        const response =
+          await fetch(
+            endpoint,
+            {
+
+              method:
+                "POST",
+
+              headers: {
+
+                Authorization:
+                  `Bearer ${session.access_token}`,
+
+                apikey:
+                  SUPABASE_KEY,
+
+                "Content-Type":
+                  "application/json",
+
+              },
+
+              body:
+                JSON.stringify({
+
+                  question,
+
+                  localGoals,
+
+                }),
+
+            }
+          );
+
+
+        /* ==============================================
+           LER RESPOSTA
+        ============================================== */
+
+        const rawText =
+          await response.text();
+
+
+        let body =
+          {};
+
+
+        try {
+
+          body =
+            rawText
+              ? JSON.parse(
+                  rawText
+                )
+              : {};
+
+        } catch (
+          error
+        ) {
+
+          body = {};
+
+        }
+
+
+        /* ==============================================
+           TRATAR ERRO
+        ============================================== */
+
+        if (
+          !response.ok
+        ) {
+
+          const details =
+            body?.error ||
+            body?.message ||
+            rawText ||
+            "Sem detalhes retornados pelo servidor.";
+
+
+          const providerStatus =
+            body?.provider_status
+              ? ` | Gemini HTTP ${body.provider_status}`
+              : "";
+
+
+          const providerCode =
+            body?.provider_code
+              ? ` | código ${body.provider_code}`
+              : "";
+
+
+          const model =
+            body?.model
+              ? ` | modelo ${body.model}`
+              : "";
+
+
+          const errorCode =
+            body?.code
+              ? ` | ${body.code}`
+              : "";
+
+
+          throw new Error(
+
+            `Erro HTTP ${response.status}` +
+
+            providerStatus +
+
+            providerCode +
+
+            model +
+
+            errorCode +
+
+            `: ${details}`
+
+          );
+
+        }
+
+
+        /* ==============================================
+           RESPOSTA DA IA
+        ============================================== */
+
+        if (
+          !body?.answer
+        ) {
+
+          throw new Error(
+            `A Edge Function respondeu sem uma resposta da IA. HTTP ${response.status}.`
+          );
+
+        }
+
+
+        /* ==============================================
+           MOSTRAR RESPOSTA
+        ============================================== */
+
+        addMessage(
+          body.answer,
+          "assistant"
+        );
+
+
+        setStatus(
+          ""
+        );
+
+      } catch (
+        error
+      ) {
+
+        console.error(
+          "FinTrack IA:",
+          error
+        );
+
+
+        const message =
+          error?.message ||
+          "Erro desconhecido ao consultar a IA.";
+
+
+        addMessage(
+          message,
+          "assistant"
+        );
+
+
+        setStatus(
+          message,
+          true
+        );
+
+      } finally {
+
+        send.disabled =
+          false;
+
+
+        input.focus();
+
+      }
+
+    }
+
+
+    /* =====================================================
+       BOTÃO ANTIGO
+    ===================================================== */
+
+    const oldOpen =
+      document.getElementById(
+        "btnAbrirAssistente"
+      );
+
+
+    if (
+      oldOpen &&
+      oldOpen !== bubble
+    ) {
+
+      oldOpen.style.display =
+        "none";
+
+    }
+
+
+    /* =====================================================
+       EVENTOS
+    ===================================================== */
+
+    bubble.addEventListener(
+      "click",
+      openAssistantOrPlans
+    );
+
+
+    close?.addEventListener(
+      "click",
+      closeModal
+    );
+
+
+    modal.addEventListener(
+      "click",
+      (
+        event
+      ) => {
+
+        if (
+          event.target ===
+          modal
+        ) {
+
+          closeModal();
+
+        }
+
+      }
+    );
+
+
+    document.addEventListener(
+      "keydown",
+      (
+        event
+      ) => {
+
+        if (
+          event.key ===
+            "Escape" &&
+
+          modal.classList.contains(
+            "active"
+          )
+        ) {
+
+          closeModal();
+
+        }
+
+      }
+    );
+
+
+    /* =====================================================
+       ESTADO DO BOTÃO
+    ===================================================== */
+
+    userIsPro()
+      .then(
+        (
+          pro
+        ) => {
+
+          if (
+            !pro
+          ) {
+
+            bubble.innerHTML =
+              '<i class="fa-solid fa-crown"></i><span>FinTrack IA</span>';
+
+
+            bubble.title =
+              "Assistente financeiro — disponível no plano Pro";
+
+          }
+
+        }
+      );
+
+
+    /* =====================================================
+       SUGESTÕES
+    ===================================================== */
+
+    document
+      .querySelectorAll(
+        "[data-ai-question]"
+      )
+      .forEach(
+        (
+          button
+        ) => {
+
+          if (
+            button.dataset.aiBound ===
+            "1"
+          ) {
+
+            return;
+
+          }
+
+
+          button.dataset.aiBound =
+            "1";
+
+
+          button.addEventListener(
+            "click",
+            () =>
+              ask(
+                button.dataset.aiQuestion
+              )
+          );
+
+        }
+      );
+
+
+    /* =====================================================
+       FORMULÁRIO
+    ===================================================== */
+
+    if (
+      form.dataset.aiBound !==
+      "1"
+    ) {
+
+      form.dataset.aiBound =
+        "1";
+
+
+      form.addEventListener(
+        "submit",
+        (
+          event
+        ) => {
+
+          event.preventDefault();
+
+          ask(
+            input.value
+          );
+
+        }
+      );
+
+
+      input.addEventListener(
+        "keydown",
+        (
+          event
+        ) => {
+
+          if (
+            event.key ===
+              "Enter" &&
+
+            !event.shiftKey
+          ) {
+
+            event.preventDefault();
+
+            form.requestSubmit();
+
+          }
+
+        }
+      );
+
+    }
+
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+
+  /* =======================================================
+     INICIALIZAR
+  ======================================================= */
+
+  if (
+    document.readyState ===
+    "loading"
+  ) {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      init
+    );
+
+  } else {
+
+    init();
+
+  }
+
 })();
