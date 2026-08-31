@@ -1055,75 +1055,6 @@
 
 
     /* =====================================================
-       EXCLUSÃO DA CONVERSA
-    ===================================================== */
-
-    const deleteButton = deleteUI?.deleteButton;
-    const deleteOverlay = deleteUI?.overlay;
-    const cancelDelete = document.getElementById("cancelarExclusaoIA");
-    const confirmDelete = document.getElementById("confirmarExclusaoIA");
-
-    function openDeleteModal() {
-      if (!deleteOverlay) return;
-      deleteOverlay.classList.add("active");
-      deleteOverlay.setAttribute("aria-hidden", "false");
-    }
-
-    function closeDeleteModal() {
-      if (!deleteOverlay) return;
-      deleteOverlay.classList.remove("active");
-      deleteOverlay.setAttribute("aria-hidden", "true");
-    }
-
-    async function deleteConversation() {
-      if (!confirmDelete) return;
-
-      confirmDelete.disabled = true;
-      confirmDelete.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Excluindo...';
-
-      try {
-        const { data: sessionData, error: sessionError } = await db.auth.getSession();
-
-        if (sessionError || !sessionData?.session?.user) {
-          throw new Error("Sua sessão expirou. Entre novamente.");
-        }
-
-        const { error } = await db
-          .from("ai_conversas")
-          .delete()
-          .eq("user_id", sessionData.session.user.id);
-
-        if (error) {
-          throw new Error(`Não foi possível excluir a conversa: ${error.message}`);
-        }
-
-        messages.innerHTML = "";
-        addMessage(
-          "Olá! Posso analisar seus dados do FinTrack e ajudar você a entender seus gastos, orçamento, metas e investimentos. O que você quer saber?",
-          "assistant"
-        );
-
-        closeDeleteModal();
-        setStatus("Conversa excluída.");
-
-      } catch (error) {
-        console.error("FinTrack IA — exclusão:", error);
-        setStatus(error?.message || "Não foi possível excluir a conversa.", true);
-      } finally {
-        confirmDelete.disabled = false;
-        confirmDelete.innerHTML = '<i class="fa-solid fa-trash-can"></i> Excluir conversa';
-      }
-    }
-
-    deleteButton?.addEventListener("click", openDeleteModal);
-    cancelDelete?.addEventListener("click", closeDeleteModal);
-    confirmDelete?.addEventListener("click", deleteConversation);
-
-    deleteOverlay?.addEventListener("click", (event) => {
-      if (event.target === deleteOverlay) closeDeleteModal();
-    });
-
-    /* =====================================================
        BOTÃO ANTIGO
     ===================================================== */
 
@@ -1185,20 +1116,7 @@
         event
       ) => {
 
-<<<<<<< HEAD
-        if (event.key === "Escape" && deleteOverlay.classList.contains("active")) {
-
-          closeDeleteModal();
-          return;
-
-        }
-
-        if (
-          event.key ===
-            "Escape" &&
-=======
         if (event.key === "Escape") {
->>>>>>> a7652d6c2d82be943af91184f222c20948995aba
 
           if (deleteOverlay?.classList.contains("active")) {
             closeDeleteModal();
