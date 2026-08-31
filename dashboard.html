@@ -412,6 +412,53 @@
         </div>
     </div>
 
+    <!-- MODAL CONFIRMAR EXCLUSÃO DA CONVERSA IA -->
+<div id="modalExcluirConversaIA"
+     class="ai-delete-overlay"
+     aria-hidden="true">
+
+    <div class="ai-delete-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="tituloExcluirConversaIA">
+
+        <div class="ai-delete-icon">
+            <i class="fa-solid fa-trash-can"></i>
+        </div>
+
+        <h3 id="tituloExcluirConversaIA">
+            Excluir conversa?
+        </h3>
+
+        <p>
+            Tem certeza que deseja excluir toda a conversa com o
+            Assistente FinTrack?
+        </p>
+
+        <span class="ai-delete-warning">
+            Essa ação não poderá ser desfeita.
+        </span>
+
+        <div class="ai-delete-actions">
+
+            <button type="button"
+                    id="cancelarExclusaoIA"
+                    class="ai-delete-cancel">
+                Cancelar
+            </button>
+
+            <button type="button"
+                    id="confirmarExclusaoIA"
+                    class="ai-delete-confirm">
+                <i class="fa-solid fa-trash-can"></i>
+                Excluir conversa
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
     <!-- MODAL NOVA TRANSAÇÃO -->
 
     <div id="modalTransacao" class="modal-overlay">

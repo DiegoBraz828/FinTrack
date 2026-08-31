@@ -1030,3 +1030,181 @@
     line-height: 1;
     pointer-events: none;
 }
+
+/* =========================================================
+   MODAL DE EXCLUSÃO DA CONVERSA IA
+========================================================= */
+
+.ai-delete-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    backdrop-filter: blur(4px);
+}
+
+.ai-delete-overlay.active {
+    display: flex;
+}
+
+.ai-delete-modal {
+    width: min(420px, 100%);
+
+    background: var(--card-bg, #ffffff);
+
+    border-radius: 18px;
+
+    padding: 28px;
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.25);
+
+    animation: aiDeleteModalIn 0.2s ease;
+}
+
+@keyframes aiDeleteModalIn {
+
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+}
+
+.ai-delete-icon {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(220, 53, 69, 0.10);
+
+    color: #dc3545;
+
+    font-size: 23px;
+}
+
+.ai-delete-modal h3 {
+    margin: 0 0 10px;
+
+    font-size: 20px;
+
+    color: var(--text-color, #222);
+}
+
+.ai-delete-modal p {
+    margin: 0 auto 10px;
+
+    max-width: 340px;
+
+    line-height: 1.5;
+
+    font-size: 14px;
+
+    color: var(--text-secondary, #666);
+}
+
+.ai-delete-warning {
+    display: block;
+
+    margin-bottom: 24px;
+
+    font-size: 13px;
+
+    color: #dc3545;
+}
+
+.ai-delete-actions {
+    display: flex;
+
+    gap: 10px;
+
+    width: 100%;
+}
+
+.ai-delete-actions button {
+    flex: 1;
+
+    min-height: 44px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease;
+}
+
+.ai-delete-actions button:hover {
+    transform: translateY(-1px);
+}
+
+.ai-delete-cancel {
+    background: var(--input-bg, #f1f1f1);
+
+    color: var(--text-color, #333);
+}
+
+.ai-delete-confirm {
+    background: #dc3545;
+
+    color: #fff;
+}
+
+.ai-delete-confirm:hover {
+    opacity: 0.9;
+}
+
+/* =========================================================
+   TEMA ESCURO
+========================================================= */
+
+body.dark-theme .ai-delete-modal,
+[data-theme="dark"] .ai-delete-modal {
+    background: #1e1e1e;
+}
+
+body.dark-theme .ai-delete-modal h3,
+[data-theme="dark"] .ai-delete-modal h3 {
+    color: #fff;
+}
+
+body.dark-theme .ai-delete-modal p,
+[data-theme="dark"] .ai-delete-modal p {
+    color: #aaa;
+}
+
+body.dark-theme .ai-delete-cancel,
+[data-theme="dark"] .ai-delete-cancel {
+    background: #2c2c2c;
+
+    color: #fff;
+}

@@ -383,3 +383,114 @@
     init();
   }
 })();
+
+/* =========================================================
+   EXCLUSÃO DA CONVERSA IA
+========================================================= */
+
+const modalExcluirConversaIA =
+    document.getElementById("modalExcluirConversaIA");
+
+const cancelarExclusaoIA =
+    document.getElementById("cancelarExclusaoIA");
+
+const confirmarExclusaoIA =
+    document.getElementById("confirmarExclusaoIA");
+
+
+/* =========================================================
+   ABRIR CONFIRMAÇÃO
+========================================================= */
+
+function abrirModalExclusaoIA() {
+
+    if (!modalExcluirConversaIA) {
+        return;
+    }
+
+    modalExcluirConversaIA.classList.add("active");
+
+    modalExcluirConversaIA.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+}
+
+
+/* =========================================================
+   FECHAR CONFIRMAÇÃO
+========================================================= */
+
+function fecharModalExclusaoIA() {
+
+    if (!modalExcluirConversaIA) {
+        return;
+    }
+
+    modalExcluirConversaIA.classList.remove("active");
+
+    modalExcluirConversaIA.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+}
+
+
+/* =========================================================
+   CANCELAR
+========================================================= */
+
+cancelarExclusaoIA?.addEventListener(
+    "click",
+    () => {
+
+        fecharModalExclusaoIA();
+
+    }
+);
+
+
+/* =========================================================
+   CLICAR FORA
+========================================================= */
+
+modalExcluirConversaIA?.addEventListener(
+    "click",
+    (event) => {
+
+        if (
+            event.target ===
+            modalExcluirConversaIA
+        ) {
+
+            fecharModalExclusaoIA();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   ESC
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    (event) => {
+
+        if (
+            event.key === "Escape" &&
+            modalExcluirConversaIA?.classList.contains(
+                "active"
+            )
+        ) {
+
+            fecharModalExclusaoIA();
+
+        }
+
+    }
+);
