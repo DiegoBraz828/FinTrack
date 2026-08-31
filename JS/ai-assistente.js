@@ -248,15 +248,144 @@
       }
     }
 
+    function ensureDeleteConfirmUI() {
+      let overlay = document.getElementById("modalConfirmarExclusaoIA");
+
+      if (overlay) return overlay;
+
+      overlay = document.createElement("div");
+      overlay.id = "modalConfirmarExclusaoIA";
+      overlay.className = "ai-delete-confirm-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+
+      overlay.innerHTML = `
+        <div
+          class="ai-delete-confirm-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="tituloConfirmarExclusaoIA"
+          aria-describedby="textoConfirmarExclusaoIA"
+        >
+          <div class="ai-delete-confirm-icon" aria-hidden="true">
+            <i class="fa-solid fa-trash-can"></i>
+          </div>
+
+          <h3 id="tituloConfirmarExclusaoIA">Excluir conversa?</h3>
+
+          <p id="textoConfirmarExclusaoIA">
+            Tem certeza que deseja apagar toda a conversa com o Assistente FinTrack?
+          </p>
+
+          <span class="ai-delete-confirm-warning">
+            Essa ação não poderá ser desfeita.
+          </span>
+
+          <div class="ai-delete-confirm-actions">
+            <button type="button" class="ai-delete-confirm-cancel" id="cancelarExclusaoIA">
+              Cancelar
+            </button>
+
+            <button type="button" class="ai-delete-confirm-ok" id="confirmarExclusaoIA">
+              <i class="fa-solid fa-trash-can"></i>
+              Excluir conversa
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(overlay);
+
+      return overlay;
+    }
+
+    function askDeleteConfirmation() {
+      const overlay = ensureDeleteConfirmUI();
+      const cancel = overlay.querySelector("#cancelarExclusaoIA");
+      const confirm = overlay.querySelector("#confirmarExclusaoIA");
+
+      return new Promise((resolve) => {
+        let finished = false;
+
+        const finish = (value) => {
+          if (finished) return;
+          finished = true;
+
+          overlay.classList.remove("active");
+          overlay.setAttribute("aria-hidden", "true");
+
+          document.removeEventListener("keydown", onKeyDown);
+          overlay.removeEventListener("click", onOverlayClick);
+          cancel?.removeEventListener("click", onCancel);
+          confirm?.removeEventListener("click", onConfirm);
+
+          resolve(value);
+        };
+
+        const onCancel = () => finish(false);
+        const onConfirm = () => finish(true);
+
+        const onOverlayClick = (event) => {
+          if (event.target === overlay) finish(false);
+        };
+
+        const onKeyDown = (event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            finish(false);
+          }
+        };
+
+        overlay.classList.add("active");
+        overlay.setAttribute("aria-hidden", "false");
+
+        cancel?.addEventListener("click", onCancel);
+        confirm?.addEventListener("click", onConfirm);
+        overlay.addEventListener("click", onOverlayClick);
+        document.addEventListener("keydown", onKeyDown);
+
+        requestAnimationFrame(() => {
+          cancel?.focus();
+        });
+      });
+    }
+
     async function clearConversation() {
       if (!currentUserId) return;
-      const ok = window.confirm("Tem certeza que deseja apagar toda a conversa com o Assistente FinTrack? Esta ação não poderá ser desfeita.");
+
+      const ok = await askDeleteConfirmation();
       if (!ok) return;
 
       try {
         const session = await getSession();
         setStatus("Apagando conversa…");
-        await edgeRequest(session, { action: "clear_history" });
+
+        // Primeiro tenta apagar pelo servidor. A Edge Function é o caminho
+        // principal porque usa a service role para remover somente os dados
+        // pertencentes ao usuário autenticado.
+        let serverDeleted = false;
+        try {
+          const result = await edgeRequest(session, { action: "clear_history" });
+          serverDeleted = result?.ok === true;
+        } catch (serverError) {
+          console.warn("FinTrack IA: exclusão pela Edge Function falhou. Tentando exclusão autenticada direta…", serverError);
+        }
+
+        // Fallback para instalações em que a Edge Function antiga ainda está
+        // publicada. O cliente autenticado só consegue apagar as próprias
+        // linhas se a política DELETE da tabela ai_conversas permitir.
+        if (!serverDeleted) {
+          const { error: deleteError } = await db
+            .from("ai_conversas")
+            .delete()
+            .eq("user_id", currentUserId);
+
+          if (deleteError) {
+            throw new Error(deleteError.message || "Não foi possível apagar a conversa no banco de dados.");
+          }
+        }
+
+        // Só limpa a interface depois que a exclusão no servidor/banco
+        // realmente terminou sem erro.
         history = [];
         localStorage.removeItem(getStorageKey(currentUserId));
         renderHistory();
