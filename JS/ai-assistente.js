@@ -115,6 +115,18 @@
 
             </button>
 
+            <button
+              type="button"
+              class="ai-delete"
+              id="excluirConversaIA"
+              aria-label="Excluir conversa"
+              title="Excluir conversa"
+            >
+
+              <i class="fa-solid fa-trash-can"></i>
+
+            </button>
+
           </div>
 
 
@@ -222,6 +234,31 @@
     }
 
 
+    // O modal pode existir diretamente no HTML (ex.: Dashboard).
+    // Nesse caso, adicionamos apenas o botão de exclusão, sem alterar
+    // qualquer outro comportamento do assistente.
+    const modalHead = modal.querySelector(".ai-modal-head");
+
+    if (
+      modalHead &&
+      !document.getElementById("excluirConversaIA")
+    ) {
+
+      const deleteButton = document.createElement("button");
+
+      deleteButton.type = "button";
+      deleteButton.className = "ai-delete";
+      deleteButton.id = "excluirConversaIA";
+      deleteButton.setAttribute("aria-label", "Excluir conversa");
+      deleteButton.title = "Excluir conversa";
+      deleteButton.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+
+      modalHead.querySelector(".ai-modal-brand")?.insertAdjacentElement(
+        "afterend",
+        deleteButton
+      );
+    }
+
     return {
       bubble,
       modal
@@ -308,6 +345,126 @@
       return;
 
     }
+
+
+    /* =====================================================
+       EXCLUSÃO DA CONVERSA — SOMENTE SOB CONFIRMAÇÃO
+       Não altera o estado do modal ao trocar de página.
+    ===================================================== */
+
+    let deleteOverlay =
+      document.getElementById("modalExcluirConversaIA");
+
+    if (!deleteOverlay) {
+
+      deleteOverlay = document.createElement("div");
+      deleteOverlay.id = "modalExcluirConversaIA";
+      deleteOverlay.className = "ai-delete-overlay";
+      deleteOverlay.setAttribute("aria-hidden", "true");
+
+      deleteOverlay.innerHTML = `
+        <div class="ai-delete-modal" role="dialog" aria-modal="true" aria-labelledby="tituloExcluirConversaIA">
+          <div class="ai-delete-icon">
+            <i class="fa-solid fa-trash-can"></i>
+          </div>
+          <h3 id="tituloExcluirConversaIA">Excluir conversa?</h3>
+          <p>Tem certeza que deseja excluir toda a conversa com o Assistente FinTrack?</p>
+          <span class="ai-delete-warning">Essa ação não poderá ser desfeita.</span>
+          <div class="ai-delete-actions">
+            <button type="button" class="ai-delete-cancel" id="cancelarExclusaoIA">Cancelar</button>
+            <button type="button" class="ai-delete-confirm" id="confirmarExclusaoIA">
+              <i class="fa-solid fa-trash-can"></i> Excluir conversa
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(deleteOverlay);
+    }
+
+    const deleteButton =
+      document.getElementById("excluirConversaIA");
+
+    const cancelDelete =
+      document.getElementById("cancelarExclusaoIA");
+
+    const confirmDelete =
+      document.getElementById("confirmarExclusaoIA");
+
+    function openDeleteModal() {
+      deleteOverlay.classList.add("active");
+      deleteOverlay.setAttribute("aria-hidden", "false");
+      cancelDelete?.focus();
+    }
+
+    function closeDeleteModal() {
+      deleteOverlay.classList.remove("active");
+      deleteOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    async function deleteConversation() {
+
+      if (!confirmDelete) return;
+
+      confirmDelete.disabled = true;
+      confirmDelete.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Excluindo...';
+
+      try {
+
+        const { data: userData, error: userError } =
+          await db.auth.getUser();
+
+        if (userError || !userData?.user) {
+          throw new Error("Sua sessão expirou. Entre novamente.");
+        }
+
+        const { error } = await db
+          .from("ai_conversas")
+          .delete()
+          .eq("user_id", userData.user.id);
+
+        if (error) {
+          throw new Error(
+            `Não foi possível excluir a conversa: ${error.message}`
+          );
+        }
+
+        messages.innerHTML = `
+          <div class="ai-message assistant">
+            Olá! Posso analisar seus dados do FinTrack e ajudar você a entender seus gastos, orçamento, metas e investimentos. O que você quer saber?
+          </div>
+        `;
+
+        input.value = "";
+        setStatus("");
+        closeDeleteModal();
+        input.focus();
+
+      } catch (error) {
+
+        console.error("FinTrack IA — exclusão:", error);
+        setStatus(
+          error?.message || "Não foi possível excluir a conversa.",
+          true
+        );
+
+      } finally {
+
+        confirmDelete.disabled = false;
+        confirmDelete.innerHTML =
+          '<i class="fa-solid fa-trash-can"></i> Excluir conversa';
+      }
+    }
+
+    deleteButton?.addEventListener("click", openDeleteModal);
+    cancelDelete?.addEventListener("click", closeDeleteModal);
+
+    deleteOverlay.addEventListener("click", (event) => {
+      if (event.target === deleteOverlay) closeDeleteModal();
+    });
+
+    confirmDelete?.addEventListener("click", deleteConversation);
 
 
     /* =====================================================
@@ -885,6 +1042,13 @@
       (
         event
       ) => {
+
+        if (event.key === "Escape" && deleteOverlay.classList.contains("active")) {
+
+          closeDeleteModal();
+          return;
+
+        }
 
         if (
           event.key ===

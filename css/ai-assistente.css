@@ -136,3 +136,25 @@
     .topbar-bank-button span{display:none}
     .topbar-bank-button{width:36px;justify-content:center;padding:0;margin-right:0}
 }
+
+
+/* =========================================================
+   EXCLUSÃO DA CONVERSA IA — ADIÇÃO CIRÚRGICA
+========================================================= */
+.ai-modal-head{position:relative}
+.ai-delete{width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--text-muted);cursor:pointer;display:grid;place-items:center;transition:.18s ease}
+.ai-delete:hover{background:rgba(220,53,69,.10);color:var(--danger,#dc3545)}
+.ai-delete-overlay{position:fixed;inset:0;z-index:5200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.ai-delete-overlay.active{display:flex}
+.ai-delete-modal{width:min(420px,100%);background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.28);text-align:center}
+.ai-delete-icon{width:56px;height:56px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:rgba(220,53,69,.10);color:var(--danger,#dc3545);font-size:21px}
+.ai-delete-modal h3{margin:0 0 9px;font-size:19px;color:var(--text)}
+.ai-delete-modal p{margin:0 auto 9px;max-width:340px;color:var(--text-secondary);font-size:13px;line-height:1.5}
+.ai-delete-warning{display:block;margin-bottom:22px;color:var(--danger,#dc3545);font-size:12px}
+.ai-delete-actions{display:flex;gap:10px}
+.ai-delete-actions button{flex:1;min-height:42px;border:0;border-radius:10px;font:600 12px/1 inherit;cursor:pointer;transition:.18s ease}
+.ai-delete-actions button:hover{transform:translateY(-1px)}
+.ai-delete-actions button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.ai-delete-cancel{background:var(--background-secondary);color:var(--text)}
+.ai-delete-confirm{background:var(--danger,#dc3545);color:#fff}
+@media(max-width:480px){.ai-delete-modal{padding:22px}.ai-delete-actions{flex-direction:column}}
