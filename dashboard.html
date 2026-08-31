@@ -339,174 +339,78 @@
     </div>
 
 
-    <!-- =========================================================
-     MODAL ASSISTENTE FINANCEIRO IA
-========================================================= -->
-
-<div
-    id="modalAssistenteIA"
-    class="ai-modal-overlay"
-    aria-hidden="true"
->
-
-    <div
-        class="ai-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="tituloAssistenteIA"
-    >
-
-        <!-- CABEÇALHO -->
-        <div class="ai-modal-head">
-
-            <div class="ai-modal-brand">
-
-                <div class="ai-modal-icon">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+    <!-- MODAL ASSISTENTE FINANCEIRO IA -->
+    <div id="modalAssistenteIA" class="ai-modal-overlay" aria-hidden="true">
+        <div class="ai-modal" role="dialog" aria-modal="true" aria-labelledby="tituloAssistenteIA">
+            <div class="ai-modal-head">
+                <div class="ai-modal-brand">
+                    <div class="ai-modal-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <div><strong id="tituloAssistenteIA">Assistente FinTrack</strong><span>Seu assistente
+                            financeiro</span></div>
                 </div>
-
-                <div>
-                    <strong id="tituloAssistenteIA">
-                        Assistente FinTrack
-                    </strong>
-
-                    <span>
-                        Seu assistente financeiro
-                    </span>
+                <div class="ai-modal-actions">
+                    <button type="button" class="ai-clear" id="limparAssistenteIA" title="Limpar conversa" aria-label="Limpar conversa"><i class="fa-solid fa-trash-can"></i></button>
+                    <button type="button" class="ai-close" id="fecharAssistenteIA" aria-label="Fechar"><i
+                        class="fa-solid fa-xmark"></i></button>
                 </div>
-
             </div>
-
-
-            <!-- AÇÕES DO MODAL -->
-            <div class="ai-modal-actions">
-
-                <!-- LIMPAR CONVERSA -->
-                <button
-                    type="button"
-                    class="ai-clear"
-                    id="limparAssistenteIA"
-                    aria-label="Limpar conversa"
-                    title="Limpar conversa"
-                >
-                    <i class="fa-solid fa-trash"></i>
-                </button>
-
-
-                <!-- FECHAR -->
-                <button
-                    type="button"
-                    class="ai-close"
-                    id="fecharAssistenteIA"
-                    aria-label="Fechar"
-                    title="Fechar"
-                >
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-
+            <div class="ai-messages" id="aiMessages">
+                <div class="ai-message assistant">Olá! Posso analisar seus dados do FinTrack e ajudar você a entender
+                    seus gastos, orçamento, metas e investimentos. O que você quer saber?</div>
             </div>
-
-        </div>
-
-
-        <!-- MENSAGENS -->
-        <div
-            class="ai-messages"
-            id="aiMessages"
-        >
-
-            <div class="ai-message assistant">
-                Olá! Posso analisar seus dados do FinTrack e ajudar você a entender seus gastos, orçamento, metas e investimentos. O que você quer saber?
+            <div class="ai-suggestions">
+                <button type="button" class="ai-suggestion"
+                    data-ai-question="Como estão minhas finanças neste mês?">Como estão minhas finanças?</button>
+                <button type="button" class="ai-suggestion" data-ai-question="Onde estou gastando mais?">Onde gasto
+                    mais?</button>
+                <button type="button" class="ai-suggestion"
+                    data-ai-question="Como estão meus orçamentos neste mês?">Analisar orçamentos</button>
+                <button type="button" class="ai-suggestion"
+                    data-ai-question="Faça uma análise educativa dos meus investimentos com base nos dados cadastrados.">Analisar
+                    investimentos</button>
             </div>
-
+            <div class="ai-status" id="aiStatus" role="status"></div>
+            <div class="ai-disclaimer">A IA usa os dados financeiros disponíveis no seu FinTrack. As respostas são
+                informativas e não constituem recomendação financeira personalizada.</div>
+            <form class="ai-composer" id="aiForm">
+                <textarea id="aiInput" maxlength="2000" placeholder="Pergunte algo sobre suas finanças..."
+                    aria-label="Pergunta para o assistente"></textarea>
+                <button type="submit" class="ai-send" id="aiSend" aria-label="Enviar"><i
+                        class="fa-solid fa-paper-plane"></i></button>
+            </form>
         </div>
-
-
-        <!-- SUGESTÕES -->
-        <div class="ai-suggestions">
-
-            <button
-                type="button"
-                class="ai-suggestion"
-                data-ai-question="Como estão minhas finanças neste mês?"
-            >
-                Como estão minhas finanças?
-            </button>
-
-
-            <button
-                type="button"
-                class="ai-suggestion"
-                data-ai-question="Onde estou gastando mais?"
-            >
-                Onde gasto mais?
-            </button>
-
-
-            <button
-                type="button"
-                class="ai-suggestion"
-                data-ai-question="Como estão meus orçamentos neste mês?"
-            >
-                Analisar orçamentos
-            </button>
-
-
-            <button
-                type="button"
-                class="ai-suggestion"
-                data-ai-question="Faça uma análise educativa dos meus investimentos com base nos dados cadastrados."
-            >
-                Analisar investimentos
-            </button>
-
-        </div>
-
-
-        <!-- STATUS -->
-        <div
-            class="ai-status"
-            id="aiStatus"
-            role="status"
-        ></div>
-
-
-        <!-- AVISO -->
-        <div class="ai-disclaimer">
-            A IA usa os dados financeiros disponíveis no seu FinTrack.
-            As respostas são informativas e não constituem recomendação
-            financeira personalizada.
-        </div>
-
-
-        <!-- COMPOSITOR -->
-        <form
-            class="ai-composer"
-            id="aiForm"
-        >
-
-            <textarea
-                id="aiInput"
-                maxlength="2000"
-                placeholder="Pergunte algo sobre suas finanças..."
-                aria-label="Pergunta para o assistente"
-            ></textarea>
-
-
-            <button
-                type="submit"
-                class="ai-send"
-                id="aiSend"
-                aria-label="Enviar"
-            >
-                <i class="fa-solid fa-paper-plane"></i>
-            </button>
-
-        </form>
-
     </div>
 
-</div>
+    <!-- MODAL CONECTAR BANCO -->
+    <div id="modalBanco" class="bank-modal-overlay" aria-hidden="true">
+        <div class="bank-modal bank-modal-dashboard" role="dialog" aria-modal="true" aria-labelledby="tituloModalBanco">
+            <div class="bank-modal-head">
+                <div class="bank-modal-title-wrap">
+                    <div class="bank-modal-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <div><span>Open Finance</span>
+                        <h2 id="tituloModalBanco">Conectar banco</h2>
+                    </div>
+                </div>
+                <button type="button" class="close-bank" id="fecharModalBanco" aria-label="Fechar"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="bank-modal-description">Escolha sua instituição. A autenticação acontece no ambiente seguro do
+                banco/provedor. O FinTrack não recebe sua senha bancária.</p>
+            <div class="provider-list">
+                <button type="button" class="provider-btn" id="btnIniciarPluggy">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span>
+                        <strong>Escolher meu banco</strong>
+                        <small>Conexão segura via Open Finance</small>
+                    </span>
+                    <i class="fa-solid fa-chevron-right provider-arrow"></i>
+                </button>
+            </div>
+            <div id="feedbackBanco" class="bank-feedback" role="status"></div>
+            <div class="bank-security-note"><i class="fa-solid fa-shield-halved"></i><span>Você controla o consentimento
+                    e pode desconectar o banco em Configurações.</span></div>
+        </div>
+    </div>
 
     <!-- MODAL NOVA TRANSAÇÃO -->
 
