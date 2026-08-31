@@ -104,16 +104,30 @@
             </div>
 
 
-            <button
-              type="button"
-              class="ai-close"
-              id="fecharAssistenteIA"
-              aria-label="Fechar"
-            >
+            <div class="ai-head-actions">
 
-              <i class="fa-solid fa-xmark"></i>
+              <button
+                type="button"
+                class="ai-delete-chat"
+                id="excluirConversaIA"
+                aria-label="Excluir conversa"
+                title="Excluir conversa"
+              >
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
 
-            </button>
+              <button
+                type="button"
+                class="ai-close"
+                id="fecharAssistenteIA"
+                aria-label="Fechar"
+              >
+
+                <i class="fa-solid fa-xmark"></i>
+
+              </button>
+
+            </div>
 
           </div>
 
@@ -221,10 +235,93 @@
 
     }
 
+    /* =====================================================
+       MODAL DE CONFIRMAÇÃO DE EXCLUSÃO
+    ===================================================== */
+
+    let deleteModal =
+      document.getElementById(
+        "modalExcluirConversaIA"
+      );
+
+    if (!deleteModal) {
+
+      deleteModal =
+        document.createElement("div");
+
+      deleteModal.id =
+        "modalExcluirConversaIA";
+
+      deleteModal.className =
+        "ai-delete-overlay";
+
+      deleteModal.setAttribute(
+        "aria-hidden",
+        "true"
+      );
+
+      deleteModal.innerHTML = `
+
+        <div
+          class="ai-delete-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="tituloExcluirConversaIA"
+        >
+
+          <div class="ai-delete-icon">
+            <i class="fa-solid fa-trash-can"></i>
+          </div>
+
+          <h3 id="tituloExcluirConversaIA">
+            Excluir conversa?
+          </h3>
+
+          <p>
+            Tem certeza que deseja excluir toda a conversa
+            com o Assistente FinTrack?
+          </p>
+
+          <span class="ai-delete-warning">
+            Essa ação não poderá ser desfeita.
+          </span>
+
+          <div class="ai-delete-actions">
+
+            <button
+              type="button"
+              class="ai-delete-cancel"
+              id="cancelarExclusaoIA"
+            >
+              Cancelar
+            </button>
+
+            <button
+              type="button"
+              class="ai-delete-confirm"
+              id="confirmarExclusaoIA"
+            >
+              <i class="fa-solid fa-trash-can"></i>
+              Excluir conversa
+            </button>
+
+          </div>
+
+        </div>
+
+      `;
+
+      document.body.appendChild(
+        deleteModal
+      );
+
+    }
+
 
     return {
       bubble,
-      modal
+      modal,
+      deleteModal
     };
 
   }
@@ -256,7 +353,8 @@
 
     const {
       bubble,
-      modal
+      modal,
+      deleteModal
     } =
       ensureAssistantUI();
 
@@ -294,6 +392,21 @@
     const status =
       document.getElementById(
         "aiStatus"
+      );
+
+    const deleteButton =
+      document.getElementById(
+        "excluirConversaIA"
+      );
+
+    const cancelDelete =
+      document.getElementById(
+        "cancelarExclusaoIA"
+      );
+
+    const confirmDelete =
+      document.getElementById(
+        "confirmarExclusaoIA"
       );
 
 
@@ -825,6 +938,139 @@
 
 
     /* =====================================================
+       EXCLUSÃO DA CONVERSA
+    ===================================================== */
+
+    function openDeleteModal() {
+
+      if (!deleteModal) {
+        return;
+      }
+
+      deleteModal.classList.add(
+        "active"
+      );
+
+      deleteModal.setAttribute(
+        "aria-hidden",
+        "false"
+      );
+
+    }
+
+
+    function closeDeleteModal() {
+
+      if (!deleteModal) {
+        return;
+      }
+
+      deleteModal.classList.remove(
+        "active"
+      );
+
+      deleteModal.setAttribute(
+        "aria-hidden",
+        "true"
+      );
+
+    }
+
+
+    async function deleteConversation() {
+
+      if (!confirmDelete) {
+        return;
+      }
+
+      confirmDelete.disabled = true;
+
+      confirmDelete.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Excluindo...';
+
+      try {
+
+        const {
+          data: sessionData,
+          error: sessionError
+        } =
+          await db.auth.getSession();
+
+        if (
+          sessionError ||
+          !sessionData?.session
+        ) {
+          throw new Error(
+            "Sua sessão expirou. Entre novamente."
+          );
+        }
+
+        const session =
+          sessionData.session;
+
+        /*
+         * A exclusão é feita diretamente no banco
+         * respeitando o RLS da tabela ai_conversas.
+         */
+
+        const {
+          error
+        } =
+          await db
+            .from("ai_conversas")
+            .delete()
+            .eq("user_id", session.user.id);
+
+        if (error) {
+          throw new Error(
+            `Não foi possível excluir a conversa: ${error.message}`
+          );
+        }
+
+        /*
+         * Limpa somente as mensagens exibidas.
+         * A mensagem inicial permanece.
+         */
+
+        messages.innerHTML = "";
+
+        addMessage(
+          "Olá! Sou o assistente financeiro do FinTrack. Como posso ajudar?",
+          "assistant"
+        );
+
+        closeDeleteModal();
+
+        setStatus(
+          "Conversa excluída."
+        );
+
+      } catch (error) {
+
+        console.error(
+          "FinTrack IA — exclusão:",
+          error
+        );
+
+        setStatus(
+          error?.message ||
+          "Não foi possível excluir a conversa.",
+          true
+        );
+
+      } finally {
+
+        confirmDelete.disabled = false;
+
+        confirmDelete.innerHTML =
+          '<i class="fa-solid fa-trash-can"></i> Excluir conversa';
+
+      }
+
+    }
+
+
+    /* =====================================================
        BOTÃO ANTIGO
     ===================================================== */
 
@@ -852,6 +1098,41 @@
     bubble.addEventListener(
       "click",
       openAssistantOrPlans
+    );
+
+
+    deleteButton?.addEventListener(
+      "click",
+      openDeleteModal
+    );
+
+
+    cancelDelete?.addEventListener(
+      "click",
+      closeDeleteModal
+    );
+
+
+    confirmDelete?.addEventListener(
+      "click",
+      deleteConversation
+    );
+
+
+    deleteModal?.addEventListener(
+      "click",
+      (event) => {
+
+        if (
+          event.target ===
+          deleteModal
+        ) {
+
+          closeDeleteModal();
+
+        }
+
+      }
     );
 
 
@@ -885,6 +1166,21 @@
       (
         event
       ) => {
+
+        if (
+          event.key ===
+            "Escape" &&
+
+          deleteModal?.classList.contains(
+            "active"
+          )
+        ) {
+
+          closeDeleteModal();
+
+          return;
+
+        }
 
         if (
           event.key ===
