@@ -268,6 +268,74 @@
 
 
   /* =======================================================
+     UI DE EXCLUSÃO DA CONVERSA
+     Adicionada de forma não invasiva para não substituir
+     o modal existente nem criar conflitos com as páginas.
+  ======================================================= */
+
+  function ensureDeleteUI(modal) {
+
+    if (!modal) return null;
+
+    let actions = modal.querySelector(".ai-head-actions");
+
+    if (!actions) {
+      actions = document.createElement("div");
+      actions.className = "ai-head-actions";
+
+      const close = modal.querySelector("#fecharAssistenteIA");
+      if (close) {
+        close.parentNode.insertBefore(actions, close);
+        actions.appendChild(close);
+      } else {
+        modal.querySelector(".ai-modal-head")?.appendChild(actions);
+      }
+    }
+
+    let deleteButton = document.getElementById("excluirConversaIA");
+
+    if (!deleteButton) {
+      deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "ai-delete-chat";
+      deleteButton.id = "excluirConversaIA";
+      deleteButton.setAttribute("aria-label", "Excluir conversa");
+      deleteButton.title = "Excluir conversa";
+      deleteButton.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+      actions.insertBefore(deleteButton, actions.firstChild);
+    }
+
+    let overlay = document.getElementById("modalExcluirConversaIA");
+
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "modalExcluirConversaIA";
+      overlay.className = "ai-delete-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.innerHTML = `
+        <div class="ai-delete-modal" role="dialog" aria-modal="true" aria-labelledby="tituloExcluirConversaIA">
+          <div class="ai-delete-icon">
+            <i class="fa-solid fa-trash-can"></i>
+          </div>
+          <h3 id="tituloExcluirConversaIA">Excluir conversa?</h3>
+          <p>Tem certeza que deseja excluir toda a conversa com o Assistente FinTrack?</p>
+          <span class="ai-delete-warning">Essa ação não poderá ser desfeita.</span>
+          <div class="ai-delete-actions">
+            <button type="button" class="ai-delete-cancel" id="cancelarExclusaoIA">Cancelar</button>
+            <button type="button" class="ai-delete-confirm" id="confirmarExclusaoIA">
+              <i class="fa-solid fa-trash-can"></i> Excluir conversa
+            </button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+    }
+
+    return { deleteButton, overlay };
+  }
+
+
+  /* =======================================================
      INICIALIZAÇÃO
   ======================================================= */
 
@@ -332,6 +400,10 @@
       document.getElementById(
         "aiStatus"
       );
+
+
+    const deleteUI =
+      ensureDeleteUI(modal);
 
 
     if (
@@ -981,6 +1053,76 @@
     }
 
 
+
+    /* =====================================================
+       EXCLUSÃO DA CONVERSA
+    ===================================================== */
+
+    const deleteButton = deleteUI?.deleteButton;
+    const deleteOverlay = deleteUI?.overlay;
+    const cancelDelete = document.getElementById("cancelarExclusaoIA");
+    const confirmDelete = document.getElementById("confirmarExclusaoIA");
+
+    function openDeleteModal() {
+      if (!deleteOverlay) return;
+      deleteOverlay.classList.add("active");
+      deleteOverlay.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDeleteModal() {
+      if (!deleteOverlay) return;
+      deleteOverlay.classList.remove("active");
+      deleteOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    async function deleteConversation() {
+      if (!confirmDelete) return;
+
+      confirmDelete.disabled = true;
+      confirmDelete.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Excluindo...';
+
+      try {
+        const { data: sessionData, error: sessionError } = await db.auth.getSession();
+
+        if (sessionError || !sessionData?.session?.user) {
+          throw new Error("Sua sessão expirou. Entre novamente.");
+        }
+
+        const { error } = await db
+          .from("ai_conversas")
+          .delete()
+          .eq("user_id", sessionData.session.user.id);
+
+        if (error) {
+          throw new Error(`Não foi possível excluir a conversa: ${error.message}`);
+        }
+
+        messages.innerHTML = "";
+        addMessage(
+          "Olá! Posso analisar seus dados do FinTrack e ajudar você a entender seus gastos, orçamento, metas e investimentos. O que você quer saber?",
+          "assistant"
+        );
+
+        closeDeleteModal();
+        setStatus("Conversa excluída.");
+
+      } catch (error) {
+        console.error("FinTrack IA — exclusão:", error);
+        setStatus(error?.message || "Não foi possível excluir a conversa.", true);
+      } finally {
+        confirmDelete.disabled = false;
+        confirmDelete.innerHTML = '<i class="fa-solid fa-trash-can"></i> Excluir conversa';
+      }
+    }
+
+    deleteButton?.addEventListener("click", openDeleteModal);
+    cancelDelete?.addEventListener("click", closeDeleteModal);
+    confirmDelete?.addEventListener("click", deleteConversation);
+
+    deleteOverlay?.addEventListener("click", (event) => {
+      if (event.target === deleteOverlay) closeDeleteModal();
+    });
+
     /* =====================================================
        BOTÃO ANTIGO
     ===================================================== */
@@ -1043,6 +1185,7 @@
         event
       ) => {
 
+<<<<<<< HEAD
         if (event.key === "Escape" && deleteOverlay.classList.contains("active")) {
 
           closeDeleteModal();
@@ -1053,13 +1196,18 @@
         if (
           event.key ===
             "Escape" &&
+=======
+        if (event.key === "Escape") {
+>>>>>>> a7652d6c2d82be943af91184f222c20948995aba
 
-          modal.classList.contains(
-            "active"
-          )
-        ) {
+          if (deleteOverlay?.classList.contains("active")) {
+            closeDeleteModal();
+            return;
+          }
 
-          closeModal();
+          if (modal.classList.contains("active")) {
+            closeModal();
+          }
 
         }
 
