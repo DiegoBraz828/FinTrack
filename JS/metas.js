@@ -736,17 +736,32 @@ async function carregarUsuarioTopo() {
             "Usuário";
 
 
+        // O Google pode entregar a foto em avatar_url/picture
+        // ou dentro de identity_data. Usamos todas as fontes
+        // antes de cair no avatar padrão.
+        const identidadeGoogle =
+            usuario.identities?.find(
+                identidade => identidade.provider === "google"
+            )?.identity_data || {};
+
         const foto =
             metadata.avatar_url ||
             metadata.picture ||
+            identidadeGoogle.avatar_url ||
+            identidadeGoogle.picture ||
             "./imagem/user-default.svg";
 
 
         $("nomeTopo").textContent =
             nome;
 
-        $("emailUsuario").textContent =
-            usuario.email || "";
+        const emailTopo =
+            $("emailUsuario");
+
+        if (emailTopo) {
+            emailTopo.textContent =
+                usuario.email || "";
+        }
 
 
         const imagem =
@@ -755,10 +770,21 @@ async function carregarUsuarioTopo() {
 
         if (imagem) {
 
+            imagem.referrerPolicy =
+                "no-referrer";
+
             imagem.src =
                 foto;
 
             imagem.onerror = () => {
+
+                if (
+                    imagem.src.endsWith(
+                        "/imagem/user-default.svg"
+                    )
+                ) {
+                    return;
+                }
 
                 imagem.src =
                     "./imagem/user-default.svg";
