@@ -356,6 +356,28 @@
         for (const tx of (data || [])) {
             const description = tx.descricao || tx.nome || tx.titulo || tx.estabelecimento || '';
             if (!looksLikeBill(description)) continue;
+
+            // Transação registrada não significa conta pendente.
+            // Só gerar alerta de vencimento quando o próprio registro
+            // informar explicitamente que está pendente/em aberto.
+            // Isso evita avisar "vence amanhã" para boletos já pagos
+            // ou para despesas comuns lançadas pelo cliente.
+            const status = String(tx.status || tx.situacao || tx.estado || '').trim().toLowerCase();
+            const pendente = [
+                'pendente', 'pending', 'aberta', 'aberto', 'open',
+                'aguardando', 'a pagar', 'não pago', 'nao pago'
+            ].includes(status);
+
+            const explicitamentePendente =
+                tx.pago === false ||
+                tx.paid === false ||
+                tx.is_paid === false ||
+                tx.quitado === false ||
+                tx.liquidado === false ||
+                pendente;
+
+            if (!explicitamentePendente) continue;
+
             const d = new Date(`${tx.data}T12:00:00`);
             const days = Math.ceil((d - now) / 86400000);
             const when = days === 0 ? 'vence hoje' : days === 1 ? 'vence amanhã' : `vence em ${days} dias`;
