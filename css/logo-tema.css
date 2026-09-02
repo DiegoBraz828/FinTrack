@@ -1,4 +1,4 @@
-/* FinTrack — troca da logo conforme o tema do próprio site */
+/* FinTrack — logo conforme o tema definido pelo próprio site */
 .fintrack-logo .logo-light { display: block; }
 .fintrack-logo .logo-dark { display: none; }
 
@@ -6,6 +6,5 @@ html[data-theme="dark"] .fintrack-logo .logo-light { display: none; }
 html[data-theme="dark"] .fintrack-logo .logo-dark { display: block; }
 
 .fintrack-logo img {
-  max-width: 100%;
-  height: auto;
+    height: auto;
 }
