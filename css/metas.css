@@ -892,21 +892,3 @@
     }
 
 }
-
-/* =========================================================
-   PERFIL — FOTO DO USUÁRIO
-========================================================= */
-
-#fotoUsuario {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    min-height: 42px;
-    display: block;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center;
-    flex-shrink: 0;
-    background: var(--card);
-    border: 1px solid var(--border);
-}

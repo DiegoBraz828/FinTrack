@@ -414,6 +414,18 @@
         </main>
     </div>
 
+    <div class="modal-overlay" id="modalDesconectarBanco" aria-hidden="true">
+        <div class="confirm-modal bank-disconnect-modal" role="dialog" aria-modal="true" aria-labelledby="desconectarBancoTitulo">
+            <div class="confirm-icon bank-disconnect-icon"><i class="fa-solid fa-link-slash"></i></div>
+            <h2 id="desconectarBancoTitulo">Desconectar banco?</h2>
+            <p id="desconectarBancoTexto">As novas sincronizações serão interrompidas. As transações já importadas permanecerão no histórico.</p>
+            <div class="confirm-actions">
+                <button class="btn-secondary" id="desconectarBancoCancelar" type="button">Cancelar</button>
+                <button class="btn-danger" id="desconectarBancoConfirmar" type="button">Desconectar</button>
+            </div>
+        </div>
+    </div>
+
     <div class="modal-overlay" id="confirmModal" aria-hidden="true">
         <div class="confirm-modal">
             <div class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>

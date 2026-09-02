@@ -3,6 +3,7 @@
 
     const PANEL_ID = 'fintrackNotificationsPanel';
     const STYLE_ID = 'fintrackNotificationsStyle';
+    const DAYS_AHEAD = 7;
     let initPromise = null;
     let authListenerBound = false;
 
@@ -264,6 +265,12 @@
         if (insertError) console.error('FinTrack notificações - criar:', insertError);
     }
 
+    function todayStart() {
+        const d = new Date();
+        d.setHours(0,0,0,0);
+        return d;
+    }
+
     function monthKey() {
         const now = new Date();
         return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
@@ -325,54 +332,40 @@
         }
     }
 
-    /*
-     * A regra antiga criava avisos de vencimento a partir de transacoes.
-     * Como transacoes são movimentações já registradas pelo cliente, esse
-     * modelo gerava falsos positivos (inclusive "vence amanhã" para algo
-     * que já foi pago).
-     *
-     * Os avisos antigos usam dedupe_key no formato due:<id>. Eles são
-     * desativados aqui para não reaparecerem.
-     */
-    async function cleanupInvalidDueNotifications(userId) {
+    function looksLikeBill(text) {
+        const s = String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+        return /\b(boleto|aluguel|condominio|luz|energia|agua|internet|telefone|celular|mensalidade|escola|faculdade|seguro|financiamento|parcela|cartao|fatura)\b/.test(s);
+    }
 
-        const { data, error } =
-            await db.from('notificacoes')
-                .select('id')
-                .eq('user_id', userId)
-                .eq('tipo', 'conta')
-                .eq('excluida', false)
-                .like('dedupe_key', 'due:%')
-                .limit(100);
+    async function generateDueNotifications(userId) {
+        const config = window.FinTrackPreferences?.getConfig?.() || {};
+        if (!notificationsEnabled(config, 'alertaContas')) return;
 
+        const now = todayStart();
+        const end = new Date(now);
+        end.setDate(end.getDate() + DAYS_AHEAD);
+        const { data, error } = await db.from('transacoes').select('*')
+            .eq('user_id',userId).eq('tipo','despesa')
+            .gte('data',now.toISOString().slice(0,10))
+            .lte('data',end.toISOString().slice(0,10));
         if (error) {
-            console.error(
-                'FinTrack notificações - limpar contas antigas:',
-                error
-            );
+            console.error('FinTrack notificações - contas:', error);
             return;
         }
 
-        const ids =
-            (data || []).map(notification => notification.id);
-
-        if (!ids.length) return;
-
-        const { error: cleanupError } =
-            await db.from('notificacoes')
-                .update({
-                    excluida: true,
-                    lida: true,
-                    lida_em: new Date().toISOString()
-                })
-                .eq('user_id', userId)
-                .in('id', ids);
-
-        if (cleanupError) {
-            console.error(
-                'FinTrack notificações - remover contas inválidas:',
-                cleanupError
-            );
+        for (const tx of (data || [])) {
+            const description = tx.descricao || tx.nome || tx.titulo || tx.estabelecimento || '';
+            if (!looksLikeBill(description)) continue;
+            const d = new Date(`${tx.data}T12:00:00`);
+            const days = Math.ceil((d - now) / 86400000);
+            const when = days === 0 ? 'vence hoje' : days === 1 ? 'vence amanhã' : `vence em ${days} dias`;
+            await createIfMissing(userId, {
+                dedupe_key:`due:${tx.id}`,
+                tipo:'conta',
+                referencia_id:tx.id,
+                titulo:'Conta próxima do vencimento',
+                mensagem:`${description} ${when} • ${money(tx.valor)}.`
+            });
         }
     }
 
@@ -415,7 +408,7 @@
         try {
             await Promise.allSettled([
                 generateBudgetNotifications(user.id),
-                cleanupInvalidDueNotifications(user.id),
+                generateDueNotifications(user.id),
                 generateGoalNotifications(user.id)
             ]);
             await updateBadge();

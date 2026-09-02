@@ -891,12 +891,158 @@ async function excluirTransacao(
 
 
 // ============================================================
+// EXCLUIR TODAS AS TRANSAÇÕES
+// ============================================================
+
+async function excluirTodasTransacoes() {
+
+    const user =
+        await obterUsuario();
+
+    if (!user) {
+        return;
+    }
+
+    const {
+        error
+    } = await db
+        .from("transacoes")
+        .delete()
+        .eq("user_id", user.id);
+
+    if (error) {
+        console.error(
+            "Erro ao excluir todas as transações:",
+            error
+        );
+
+        mostrarMensagem(
+            "Não foi possível excluir",
+            error.message,
+            "error"
+        );
+
+        return;
+    }
+
+    await carregarTransacoes();
+
+    mostrarMensagem(
+        "Transações excluídas!",
+        "Todas as suas transações foram excluídas com sucesso.",
+        "success"
+    );
+}
+
+function mostrarConfirmacaoTodasTransacoes() {
+
+    const modal =
+        document.getElementById(
+            "mensagemModal"
+        );
+
+    const tituloEl =
+        document.getElementById(
+            "mensagemTitulo"
+        );
+
+    const textoEl =
+        document.getElementById(
+            "mensagemTexto"
+        );
+
+    const icon =
+        document.getElementById(
+            "mensagemIcon"
+        );
+
+    const confirmar =
+        document.getElementById(
+            "fecharMensagem"
+        );
+
+    const cancelar =
+        document.getElementById(
+            "cancelarMensagem"
+        );
+
+    if (!modal || !tituloEl || !textoEl || !icon || !confirmar) {
+        return;
+    }
+
+    tituloEl.textContent =
+        "Excluir todas as transações?";
+
+    textoEl.textContent =
+        "Todas as movimentações da sua conta serão excluídas permanentemente. Essa ação não pode ser desfeita.";
+
+    icon.className =
+        "message-icon warning";
+
+    icon.innerHTML =
+        '<i class="fa-solid fa-trash-can"></i>';
+
+    confirmar.textContent =
+        "Excluir todas";
+
+    modal.classList.add(
+        "active"
+    );
+
+    if (cancelar) {
+        cancelar.style.display =
+            "block";
+
+        cancelar.textContent =
+            "Cancelar";
+
+        cancelar.onclick = () => {
+            modal.classList.remove(
+                "active"
+            );
+            cancelar.style.display =
+                "none";
+        };
+    }
+
+    confirmar.onclick = async () => {
+        modal.classList.remove(
+            "active"
+        );
+
+        if (cancelar) {
+            cancelar.style.display =
+                "none";
+        }
+
+        await excluirTodasTransacoes();
+    };
+}
+
+
+// ============================================================
 // BOTÕES DE EXCLUSÃO
 // ============================================================
 
 document.addEventListener(
     "click",
     (event) => {
+
+        if (event.target.closest("#btnExcluirTodasTransacoes")) {
+            const total = document.querySelectorAll(".delete-full-transaction").length;
+
+            if (!total) {
+                mostrarMensagem(
+                    "Nenhuma transação",
+                    "Não há transações para excluir.",
+                    "success"
+                );
+                return;
+            }
+
+            mostrarConfirmacaoTodasTransacoes();
+            return;
+        }
 
         const botao =
             event.target.closest(

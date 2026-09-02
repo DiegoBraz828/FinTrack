@@ -158,3 +158,30 @@ html[data-theme="light"] .danger-box {
 .plan-settings-card p{color:var(--text-secondary);font-size:13px;line-height:1.5;}
 .plan-settings-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
 @media(max-width:700px){.plan-settings-card{align-items:flex-start;flex-direction:column}.plan-settings-actions{width:100%}.plan-settings-actions .btn-primary,.plan-settings-actions .btn-secondary{width:100%;justify-content:center;}}
+
+
+/* =========================================================
+   MODAL DE DESCONEXÃO DO BANCO
+   ========================================================= */
+.bank-disconnect-modal {
+    max-width: 430px;
+}
+
+.bank-disconnect-icon {
+    background: rgba(255, 77, 103, .10);
+    color: var(--danger);
+}
+
+#desconectarBancoConfirmar {
+    min-width: 118px;
+}
+
+@media (max-width: 480px) {
+    .bank-disconnect-modal .confirm-actions {
+        flex-direction: column-reverse;
+    }
+
+    .bank-disconnect-modal .confirm-actions button {
+        width: 100%;
+    }
+}

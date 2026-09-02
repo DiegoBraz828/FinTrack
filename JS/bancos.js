@@ -551,14 +551,42 @@ onSuccess: async (itemData) => {
             .join("");
     }
 
-    async function disconnect(id) {
-        if (
-            !confirm(
-                "Desconectar este banco? Novas sincronizações serão interrompidas. As transações já importadas permanecerão no histórico."
-            )
-        ) {
+    let pendingDisconnectId = null;
+
+    function openDisconnectModal(id, institutionName) {
+        pendingDisconnectId = id;
+
+        const modal = document.getElementById("modalDesconectarBanco");
+        const text = document.getElementById("desconectarBancoTexto");
+
+        if (!modal) {
+            // Fallback somente para páginas que não possuem o modal de configurações.
+            if (confirm(`Desconectar ${institutionName || "este banco"}? Novas sincronizações serão interrompidas. As transações já importadas permanecerão no histórico.`)) {
+                disconnect(id);
+            }
             return;
         }
+
+        if (text) {
+            text.textContent = `Desconectar ${institutionName || "este banco"}? As novas sincronizações serão interrompidas. As transações já importadas permanecerão no histórico.`;
+        }
+
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDisconnectModal() {
+        pendingDisconnectId = null;
+
+        const modal = document.getElementById("modalDesconectarBanco");
+        if (!modal) return;
+
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+    }
+
+    async function disconnect(id) {
+        const user = state.user || (await getAuthenticatedUser());
 
         const {
             error
@@ -568,7 +596,7 @@ onSuccess: async (itemData) => {
             .eq("id", id)
             .eq(
                 "user_id",
-                state.user?.id
+                user.id
             );
 
         if (error) {
@@ -590,7 +618,7 @@ onSuccess: async (itemData) => {
 
     document.addEventListener(
         "click",
-        (event) => {
+        async (event) => {
             const connectBtn =
                 event.target.closest(
                     "#btnConectarBancoDashboard,#btnConectarBancoConfiguracoes"
@@ -625,9 +653,25 @@ onSuccess: async (itemData) => {
                 );
 
             if (disconnectBtn) {
-                disconnect(
-                    disconnectBtn.dataset.disconnect
+                const card = disconnectBtn.closest(".bank-settings-card");
+                const institution = card?.querySelector(".bank-settings-main strong")?.textContent?.trim();
+                openDisconnectModal(
+                    disconnectBtn.dataset.disconnect,
+                    institution
                 );
+                return;
+            }
+
+            if (event.target.closest("#desconectarBancoCancelar")) {
+                closeDisconnectModal();
+                return;
+            }
+
+            if (event.target.closest("#desconectarBancoConfirmar")) {
+                const id = pendingDisconnectId;
+                closeDisconnectModal();
+                if (id) await disconnect(id);
+                return;
             }
         }
     );
@@ -646,6 +690,11 @@ onSuccess: async (itemData) => {
             ) {
                 closeModal();
             }
+
+            const disconnectModal = event.target.closest("#modalDesconectarBanco");
+            if (disconnectModal && event.target === disconnectModal) {
+                closeDisconnectModal();
+            }
         }
     );
 
@@ -656,6 +705,7 @@ onSuccess: async (itemData) => {
                 event.key === "Escape"
             ) {
                 closeModal();
+                closeDisconnectModal();
             }
         }
     );
