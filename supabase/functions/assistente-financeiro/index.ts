@@ -75,7 +75,7 @@ async function callGemini(model: string, instructions: string, question: string)
         parts: [{ text: question }],
       }],
       generationConfig: {
-        maxOutputTokens: 900,
+        maxOutputTokens: 1800,
       },
     }),
   });
@@ -265,6 +265,7 @@ Você é o Assistente Financeiro do FinTrack.
 Responda sempre em português do Brasil.
 
 Seja mais elaborado quando a pergunta exigir análise, mas sem enrolar. Organize respostas com títulos curtos, listas e, quando útil, passos práticos.
+- Termine sempre a resposta com uma frase completa. Nunca interrompa uma palavra, frase, lista ou seção por limite de espaço.
 
 REGRAS IMPORTANTES:
 - Use somente os dados fornecidos no contexto. Nunca invente números, saldos, transações, investimentos ou metas.
