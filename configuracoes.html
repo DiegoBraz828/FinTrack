@@ -11,7 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
+   <link rel="stylesheet" href="logo-tema.css">
+   <script>
         (function () {
             try {
                 const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}");
@@ -40,7 +41,9 @@
 
     <div class="dashboard">
         <aside class="sidebar" id="sidebar">
-            <div class="logo-area"><img src="./imagem/logo.png" alt="FinTrack"></div>
+            <div class="logo-area"><img src="logo-light.png" class="logo-light" alt="FinTrack">
+                <img src="logo-dark.png" class="logo-dark" alt="FinTrack">
+            </div>
             <nav class="menu">
                 <a href="dashboard.html" class="menu-item"><i class="fa-solid fa-chart-line"></i><span>Visão
                         geral</span></a>
@@ -293,7 +296,6 @@
                                     Carregando conexões...</div>
                             </div>
                             <div class="settings-bank-actions">
-
                             </div>
                             <p class="action-feedback" id="bancosFeedback"></p>
                             <div class="security-note"><i class="fa-solid fa-shield-halved"></i><span>Desconectar
@@ -414,10 +416,12 @@
     </div>
 
     <div class="modal-overlay" id="modalDesconectarBanco" aria-hidden="true">
-        <div class="confirm-modal bank-disconnect-modal" role="dialog" aria-modal="true" aria-labelledby="desconectarBancoTitulo">
+        <div class="confirm-modal bank-disconnect-modal" role="dialog" aria-modal="true"
+            aria-labelledby="desconectarBancoTitulo">
             <div class="confirm-icon bank-disconnect-icon"><i class="fa-solid fa-link-slash"></i></div>
             <h2 id="desconectarBancoTitulo">Desconectar banco?</h2>
-            <p id="desconectarBancoTexto">As novas sincronizações serão interrompidas. As transações já importadas permanecerão no histórico.</p>
+            <p id="desconectarBancoTexto">As novas sincronizações serão interrompidas. As transações já importadas
+                permanecerão no histórico.</p>
             <div class="confirm-actions">
                 <button class="btn-secondary" id="desconectarBancoCancelar" type="button">Cancelar</button>
                 <button class="btn-danger" id="desconectarBancoConfirmar" type="button">Desconectar</button>
