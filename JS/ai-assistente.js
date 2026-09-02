@@ -165,13 +165,133 @@
       messages.scrollTop = messages.scrollHeight;
     }
 
+    function appendInlineMarkdown(parent, text) {
+      const source = String(text || "");
+      const pattern = /(\*\*([^*]+?)\*\*|__([^_]+?)__|`([^`]+?)`|\*([^*]+?)\*|_([^_]+?)_|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\))/g;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = pattern.exec(source)) !== null) {
+        if (match.index > lastIndex) {
+          parent.appendChild(document.createTextNode(source.slice(lastIndex, match.index)));
+        }
+
+        if (match[2] || match[3]) {
+          const strong = document.createElement("strong");
+          strong.textContent = match[2] || match[3];
+          parent.appendChild(strong);
+        } else if (match[4]) {
+          const code = document.createElement("code");
+          code.textContent = match[4];
+          parent.appendChild(code);
+        } else if (match[5] || match[6]) {
+          const em = document.createElement("em");
+          em.textContent = match[5] || match[6];
+          parent.appendChild(em);
+        } else if (match[7] && match[8]) {
+          const link = document.createElement("a");
+          link.textContent = match[7];
+          link.href = match[8];
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          parent.appendChild(link);
+        }
+
+        lastIndex = pattern.lastIndex;
+      }
+
+      if (lastIndex < source.length) {
+        parent.appendChild(document.createTextNode(source.slice(lastIndex)));
+      }
+    }
+
+    function renderMarkdown(container, markdown) {
+      container.replaceChildren();
+      const lines = String(markdown || "").replace(/\r\n?/g, "\n").split("\n");
+      let currentList = null;
+      let currentListType = null;
+
+      const finishList = () => {
+        currentList = null;
+        currentListType = null;
+      };
+
+      const addParagraph = (linesForParagraph) => {
+        const p = document.createElement("p");
+        linesForParagraph.forEach((line, index) => {
+          if (index > 0) p.appendChild(document.createElement("br"));
+          appendInlineMarkdown(p, line);
+        });
+        container.appendChild(p);
+      };
+
+      let paragraph = [];
+
+      const flushParagraph = () => {
+        if (paragraph.length) {
+          addParagraph(paragraph);
+          paragraph = [];
+        }
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          flushParagraph();
+          finishList();
+          continue;
+        }
+
+        const heading = trimmed.match(/^(#{1,3})\s+(.+)$/);
+        if (heading) {
+          flushParagraph();
+          finishList();
+          const level = Math.min(heading[1].length + 1, 4);
+          const h = document.createElement(`h${level}`);
+          appendInlineMarkdown(h, heading[2]);
+          container.appendChild(h);
+          continue;
+        }
+
+        const unordered = trimmed.match(/^[-*]\s+(.+)$/);
+        const ordered = trimmed.match(/^\d+[.)]\s+(.+)$/);
+        if (unordered || ordered) {
+          flushParagraph();
+          const type = unordered ? "ul" : "ol";
+          if (!currentList || currentListType !== type) {
+            finishList();
+            currentList = document.createElement(type);
+            currentListType = type;
+            container.appendChild(currentList);
+          }
+          const li = document.createElement("li");
+          appendInlineMarkdown(li, unordered ? unordered[1] : ordered[1]);
+          currentList.appendChild(li);
+          continue;
+        }
+
+        finishList();
+        paragraph.push(trimmed);
+      }
+
+      flushParagraph();
+    }
+
     function addMessage(text, role, persist = true) {
       const clean = String(text || "").trim();
       if (!clean) return null;
 
       const el = document.createElement("div");
       el.className = `ai-message ${role}`;
-      el.textContent = clean;
+
+      if (role === "assistant") {
+        renderMarkdown(el, clean);
+      } else {
+        el.textContent = clean;
+      }
+
       messages.appendChild(el);
       messages.scrollTop = messages.scrollHeight;
 
