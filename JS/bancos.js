@@ -621,7 +621,7 @@ onSuccess: async (itemData) => {
         async (event) => {
             const connectBtn =
                 event.target.closest(
-                    "#btnConectarBancoDashboard,#btnConectarBancoConfiguracoes"
+                    "#btnConectarBancoDashboard,#btnConectarBancoConfiguracoes,#btnConectarBanco"
                 );
 
             if (connectBtn) {
