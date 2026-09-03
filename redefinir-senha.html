@@ -89,6 +89,42 @@
             border-color: rgba(0, 210, 106, .5)
         }
 
+
+        /* Olho da redefinição de senha */
+        .campo-senha-redefinir {
+            position: relative;
+        }
+
+        .campo-senha-redefinir input {
+            padding-right: 45px;
+        }
+
+        .campo-senha-redefinir #olhoRedefinirSenha {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .campo-senha-redefinir #olhoRedefinirSenha:hover {
+            opacity: .7;
+        }
+
+        .campo-senha-redefinir #olhoRedefinirSenha i {
+            pointer-events: none;
+        }
+
         button {
             width: 100%;
             height: 42px;
@@ -128,9 +164,16 @@
         <p class="sub">Escolha uma senha forte para proteger sua conta.</p>
         <form id="formSenha">
             <label for="senha">Nova senha</label>
-            <input id="senha" type="password" minlength="6" required placeholder="Mínimo de 6 caracteres">
+            <div class="campo-senha-redefinir">
+                <input id="senha" type="password" minlength="6" required placeholder="Mínimo de 6 caracteres">
+            </div>
             <label for="confirmar">Confirmar senha</label>
-            <input id="confirmar" type="password" minlength="6" required placeholder="Digite novamente">
+            <div class="campo-senha-redefinir">
+                <input id="confirmar" type="password" minlength="6" required placeholder="Digite novamente">
+                <button type="button" id="olhoRedefinirSenha" aria-label="Mostrar senhas" title="Mostrar senhas">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
             <button type="submit">Salvar nova senha</button>
         </form>
         <p id="msg"></p>
@@ -152,6 +195,37 @@
             setTimeout(() => location.href = "configuracoes.html", 1200);
         });
     </script>
+
+
+    <script>
+        /* Olho: mostra/oculta as duas senhas da redefinição */
+        const senhaRedefinir = document.getElementById("senha");
+        const confirmarRedefinir = document.getElementById("confirmar");
+        const olhoRedefinir = document.getElementById("olhoRedefinirSenha");
+
+        if (senhaRedefinir && confirmarRedefinir && olhoRedefinir) {
+            olhoRedefinir.addEventListener("click", function () {
+                const mostrar = senhaRedefinir.type === "password";
+
+                senhaRedefinir.type = mostrar ? "text" : "password";
+                confirmarRedefinir.type = mostrar ? "text" : "password";
+
+                olhoRedefinir.innerHTML = mostrar
+                    ? '<i class="fa-solid fa-eye-slash"></i>'
+                    : '<i class="fa-solid fa-eye"></i>';
+
+                olhoRedefinir.setAttribute(
+                    "aria-label",
+                    mostrar ? "Ocultar senhas" : "Mostrar senhas"
+                );
+
+                olhoRedefinir.title = mostrar
+                    ? "Ocultar senhas"
+                    : "Mostrar senhas";
+            });
+        }
+    </script>
+
 </body>
 
 </html>
