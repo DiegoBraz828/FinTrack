@@ -8,66 +8,46 @@
 
     <title>FinTrack - Relatórios</title>
 
-    <link
-        rel="icon"
-        type="image/png"
-        href="./imagem/fintrack-favicon.png"
-    >
+    <link rel="icon" type="image/png" href="./imagem/fintrack-favicon.png">
 
     <!-- GOOGLE FONT -->
 
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <!-- FONT AWESOME -->
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+       <link rel="stylesheet" href="./css/logo-tema.css">
     <!-- CSS COMPARTILHADO -->
 
-    <link
-        rel="stylesheet"
-        href="./css/common.css"
-    <link rel="stylesheet" href="./css/ai-assistente.css">
+    <link rel="stylesheet" href="./css/common.css" <link rel="stylesheet" href="./css/ai-assistente.css">
     >
 
     <!-- CSS DA PÁGINA -->
 
-    <link
-        rel="stylesheet"
-        href="./css/relatorios.css">
+    <link rel="stylesheet" href="./css/relatorios.css">
     <link rel="stylesheet" href="./css/theme.css">
 
-<script>
-    (function(){
-        try {
-            const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}");
-            let theme = c.tema || "dark";
-            if (theme === "system") {
-                theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    <script>
+        (function () {
+            try {
+                const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}");
+                let theme = c.tema || "dark";
+                if (theme === "system") {
+                    theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+                }
+                document.documentElement.dataset.theme = theme;
+            } catch (e) {
+                document.documentElement.dataset.theme = "dark";
             }
-            document.documentElement.dataset.theme = theme;
-        } catch(e) {
-            document.documentElement.dataset.theme = "dark";
-        }
-    })();
-</script>
+        })();
+    </script>
 </head>
 
 
@@ -78,13 +58,7 @@
          BOTÃO MENU
     ====================================================== -->
 
-    <button
-        type="button"
-        id="menuToggle"
-        class="menu-toggle"
-        aria-label="Abrir menu"
-        aria-expanded="false"
-    >
+    <button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
 
         <i class="fa-solid fa-bars"></i>
 
@@ -103,10 +77,7 @@
              SIDEBAR
         ================================================== -->
 
-        <aside
-            class="sidebar"
-            id="sidebar"
-        >
+        <aside class="sidebar" id="sidebar">
 
 
             <!-- LOGO -->
@@ -123,10 +94,7 @@
             <nav class="menu">
 
 
-                <a
-                    href="dashboard.html"
-                    class="menu-item"
-                >
+                <a href="dashboard.html" class="menu-item">
 
                     <i class="fa-solid fa-chart-line"></i>
 
@@ -138,10 +106,7 @@
 
 
 
-                <a
-                    href="transacoes.html"
-                    class="menu-item"
-                >
+                <a href="transacoes.html" class="menu-item">
 
                     <i class="fa-solid fa-arrow-right-arrow-left"></i>
 
@@ -153,10 +118,7 @@
 
 
 
-                <a
-                    href="orcamento.html"
-                    class="menu-item"
-                >
+                <a href="orcamento.html" class="menu-item">
 
                     <i class="fa-solid fa-wallet"></i>
 
@@ -168,10 +130,7 @@
 
 
 
-                <a
-                    href="relatorios.html"
-                    class="menu-item active"
-                >
+                <a href="relatorios.html" class="menu-item active">
 
                     <i class="fa-solid fa-chart-pie"></i>
 
@@ -183,10 +142,7 @@
 
 
 
-                <a
-                    href="investimentos.html"
-                    class="menu-item"
-                >
+                <a href="investimentos.html" class="menu-item">
 
                     <i class="fa-solid fa-chart-column"></i>
 
@@ -198,9 +154,7 @@
 
 
 
-                <a href="metas.html"
-                    class="menu-item"
-                >
+                <a href="metas.html" class="menu-item">
                     <i class="fa-solid fa-bullseye"></i>
                     <span>Metas</span>
                 </a>
@@ -214,20 +168,14 @@
             <div class="sidebar-bottom">
 
 
-                <a href="configuracoes.html"
-                    class="menu-item"
-                >
+                <a href="configuracoes.html" class="menu-item">
                     <i class="fa-solid fa-gear"></i>
                     <span>Configurações</span>
                 </a>
 
 
 
-                <button
-                    type="button"
-                    id="btnLogout"
-                    class="logout"
-                >
+                <button type="button" id="btnLogout" class="logout">
 
                     <i class="fa-solid fa-right-from-bracket"></i>
 
@@ -287,11 +235,7 @@
                     <div class="user-info">
 
 
-                        <img
-                            id="fotoUsuario"
-                            src="./imagem/logo.png"
-                            alt="Foto do usuário"
-                        >
+                        <img id="fotoUsuario" src="./imagem/logo.png" alt="Foto do usuário">
 
 
                         <div class="user-text">
@@ -358,10 +302,7 @@
                                 Últimos 3 meses
                             </option>
 
-                            <option
-                                value="6"
-                                selected
-                            >
+                            <option value="6" selected>
                                 Últimos 6 meses
                             </option>
 
@@ -544,9 +485,7 @@
 
                         <div class="chart-container">
 
-                            <canvas
-                                id="graficoEvolucao"
-                            ></canvas>
+                            <canvas id="graficoEvolucao"></canvas>
 
                         </div>
 
@@ -579,17 +518,12 @@
 
                         <div class="category-chart-container">
 
-                            <canvas
-                                id="graficoCategorias"
-                            ></canvas>
+                            <canvas id="graficoCategorias"></canvas>
 
                         </div>
 
 
-                        <div
-                            class="category-legend"
-                            id="legendaCategorias"
-                        >
+                        <div class="category-legend" id="legendaCategorias">
                         </div>
 
 
@@ -631,9 +565,7 @@
 
                         <div class="chart-container">
 
-                            <canvas
-                                id="graficoComparacao"
-                            ></canvas>
+                            <canvas id="graficoComparacao"></canvas>
 
                         </div>
 
@@ -664,10 +596,7 @@
                         </div>
 
 
-                        <div
-                            class="expense-ranking"
-                            id="rankingDespesas"
-                        >
+                        <div class="expense-ranking" id="rankingDespesas">
                         </div>
 
 
@@ -748,11 +677,7 @@
                      ESTADO VAZIO
                 ================================================== -->
 
-                <div
-                    class="reports-empty"
-                    id="relatoriosVazio"
-                    style="display:none;"
-                >
+                <div class="reports-empty" id="relatoriosVazio" style="display:none;">
 
                     <div class="empty-icon">
 
@@ -772,10 +697,7 @@
                     </p>
 
 
-                    <a
-                        href="dashboard.html"
-                        class="primary-button"
-                    >
+                    <a href="dashboard.html" class="primary-button">
 
                         <i class="fa-solid fa-plus"></i>
 
@@ -800,18 +722,12 @@
          MODAL DE MENSAGEM
     ====================================================== -->
 
-    <div
-        class="modal-overlay"
-        id="mensagemModal"
-    >
+    <div class="modal-overlay" id="mensagemModal">
 
         <div class="message-modal">
 
 
-            <div
-                class="message-icon"
-                id="mensagemIcon"
-            >
+            <div class="message-icon" id="mensagemIcon">
 
                 <i class="fa-solid fa-check"></i>
 
@@ -828,11 +744,7 @@
             </p>
 
 
-            <button
-                type="button"
-                class="primary-button"
-                id="fecharMensagem"
-            >
+            <button type="button" class="primary-button" id="fecharMensagem">
 
                 Continuar
 
@@ -861,8 +773,8 @@
 
 
 
-<script src="./JS/assinatura.js"></script>
-<script src="./JS/ai-assistente.js"></script>
+    <script src="./JS/assinatura.js"></script>
+    <script src="./JS/ai-assistente.js"></script>
 </body>
 
 </html>
