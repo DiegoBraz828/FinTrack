@@ -8,31 +8,79 @@
     <title>Cadastro - FinTrack</title>
 
     <link rel="icon" type="image/png" href="./imagem/fintrack-favicon.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <link rel="stylesheet" href="./css/cadastro.css">
+
+    <style>
+        /* =====================================================
+           OLHO DAS SENHAS
+           ===================================================== */
+
+        .campo-senha {
+            position: relative;
+        }
+
+        .campo-senha input {
+            padding-right: 45px;
+        }
+
+        .botao-olho-senha {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+
+            transform: translateY(-50%);
+
+            width: 32px;
+            height: 32px;
+
+            padding: 0;
+
+            border: none;
+            background: transparent;
+
+            color: inherit;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            cursor: pointer;
+
+            z-index: 5;
+        }
+
+        .botao-olho-senha i {
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        .botao-olho-senha:hover {
+            opacity: 0.7;
+        }
+    </style>
 </head>
 
 <body>
+
     <nav>
 
-            <div class="logo fintrack-logo">
-                <a href="index.html">
-                    <img src="./imagem/logo.png" class="logo-light" alt="Logo FinTrack">
-                </a>
-            </div>
-        </nav>
+        <div class="logo fintrack-logo">
+            <a href="index.html">
+                <img src="./imagem/logo.png" class="logo-light" alt="Logo FinTrack">
+            </a>
+        </div>
+
+    </nav>
+
 
     <div class="container">
 
@@ -55,11 +103,7 @@
                         Entre agora mesmo!
                     </p>
 
-                    <button
-                        id="signin"
-                        class="btn-primary"
-                        type="button"
-                    >
+                    <button id="signin" class="btn-primary" type="button">
                         Entrar
                     </button>
 
@@ -79,10 +123,7 @@
 
                     <!-- FORMULÁRIO DE CADASTRO -->
 
-                    <form
-                        class="form"
-                        id="formCadastro"
-                    >
+                    <form class="form" id="formCadastro">
 
                         <!-- NOME -->
 
@@ -90,13 +131,8 @@
 
                             <i class="fa-solid fa-user icon"></i>
 
-                            <input
-                                id="nomeCadastro"
-                                type="text"
-                                placeholder="Nome Completo"
-                                autocomplete="name"
-                                required
-                            >
+                            <input id="nomeCadastro" type="text" placeholder="Nome Completo" autocomplete="name"
+                                required>
 
                         </label>
 
@@ -107,14 +143,8 @@
 
                             <i class="fa-solid fa-id-card icon"></i>
 
-                            <input
-                                id="cpfCadastro"
-                                type="text"
-                                placeholder="CPF"
-                                maxlength="14"
-                                inputmode="numeric"
-                                required
-                            >
+                            <input id="cpfCadastro" type="text" placeholder="CPF" maxlength="14" inputmode="numeric"
+                                required>
 
                         </label>
 
@@ -125,13 +155,7 @@
 
                             <i class="fa-solid fa-envelope icon"></i>
 
-                            <input
-                                id="emailCadastro"
-                                type="email"
-                                placeholder="Email"
-                                autocomplete="email"
-                                required
-                            >
+                            <input id="emailCadastro" type="email" placeholder="Email" autocomplete="email" required>
 
                         </label>
 
@@ -142,15 +166,8 @@
 
                             <i class="fa-solid fa-phone icon"></i>
 
-                            <input
-                                id="telefoneCadastro"
-                                type="text"
-                                placeholder="Telefone"
-                                maxlength="15"
-                                inputmode="numeric"
-                                autocomplete="tel"
-                                required
-                            >
+                            <input id="telefoneCadastro" type="text" placeholder="Telefone" maxlength="15"
+                                inputmode="numeric" autocomplete="tel" required>
 
                         </label>
 
@@ -158,46 +175,36 @@
                         <!-- SENHA -->
 
                         <label>
-
                             <i class="fa-solid fa-lock icon"></i>
 
-                            <input
-                                id="senhaCadastro"
-                                type="password"
-                                placeholder="Senha"
-                                minlength="6"
-                                autocomplete="new-password"
-                                required
-                            >
-
+                            <input id="senhaCadastro" type="password" placeholder="Senha" minlength="6"
+                                autocomplete="new-password" required>
                         </label>
 
 
                         <!-- CONFIRMAR SENHA -->
 
-                        <label>
-
+                        <label class="campo-senha">
                             <i class="fa-solid fa-lock icon"></i>
 
-                            <input
-                                id="confirmarSenhaCadastro"
-                                type="password"
-                                placeholder="Confirmar Senha"
-                                minlength="6"
-                                autocomplete="new-password"
-                                required
-                            >
+                            <input id="confirmarSenhaCadastro" type="password" placeholder="Confirmar Senha"
+                                minlength="6" autocomplete="new-password" required>
 
+                            <button type="button" class="botao-olho-senha" id="olhoSenhasCadastro"
+                                aria-label="Mostrar senhas" title="Mostrar senhas">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            </button>
                         </label>
 
 
                         <!-- BOTÃO -->
 
-                        <button
-                            type="submit"
-                            class="btn-create"
-                        >
+                        <button type="submit" class="btn-create">
+
                             Criar Conta
+
                         </button>
 
                     </form>
@@ -224,12 +231,10 @@
                         simples, inteligente e segura.
                     </p>
 
-                    <button
-                        id="signup"
-                        class="btn-primary"
-                        type="button"
-                    >
+                    <button id="signup" class="btn-primary" type="button">
+
                         Cadastrar
+
                     </button>
 
                 </div>
@@ -244,11 +249,7 @@
 
                     <!-- GOOGLE APENAS NO LOGIN -->
 
-                    <button
-                        type="button"
-                        class="item-social-media"
-                        id="googleLogin"
-                    >
+                    <button type="button" class="item-social-media" id="googleLogin">
 
                         <i class="fa-brands fa-google"></i>
 
@@ -264,10 +265,7 @@
 
                     <!-- FORMULÁRIO DE LOGIN -->
 
-                    <form
-                        class="form"
-                        id="formLogin"
-                    >
+                    <form class="form" id="formLogin">
 
                         <!-- EMAIL -->
 
@@ -275,54 +273,44 @@
 
                             <i class="fa-solid fa-envelope icon"></i>
 
-                            <input
-                                id="emailLogin"
-                                type="email"
-                                placeholder="Email"
-                                autocomplete="email"
-                                required
-                            >
+                            <input id="emailLogin" type="email" placeholder="Email" autocomplete="email" required>
 
                         </label>
 
 
                         <!-- SENHA -->
-
-                        <label>
-
+                        <label class="campo-senha">
                             <i class="fa-solid fa-lock icon"></i>
 
-                            <input
-                                id="senhaLogin"
-                                type="password"
-                                placeholder="Senha"
-                                autocomplete="current-password"
-                                required
-                            >
+                            <input id="senhaLogin" type="password" placeholder="Senha" autocomplete="current-password"
+                                required>
 
+                            <button type="button" class="botao-olho-senha" id="olhoSenhaLogin"
+                                aria-label="Mostrar senha" title="Mostrar senha">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            </button>
                         </label>
 
 
                         <!-- ESQUECEU A SENHA -->
 
-                        <a
-                            class="esqueceu-senha"
-                            href="#"
-                        >
+                        <a class="esqueceu-senha" href="#">
+
                             Esqueceu a Senha?
+
                         </a>
 
 
                         <!-- BOTÃO LOGIN -->
 
-                        <button
-                            type="submit"
-                            class="btn-create"
-                        >
+                        <button type="submit" class="btn-create">
+
                             Entrar
+
                         </button>
 
-                        
                     </form>
 
                 </div>
@@ -350,20 +338,11 @@
          MODAL PERSONALIZADO
     ================================================== -->
 
-    <div
-        class="modal-overlay"
-        id="modalOverlay"
-    >
+    <div class="modal-overlay" id="modalOverlay">
 
-        <div
-            class="custom-modal"
-            id="customModal"
-        >
+        <div class="custom-modal" id="customModal">
 
-            <div
-                class="modal-icon"
-                id="modalIcon"
-            >
+            <div class="modal-icon" id="modalIcon">
 
                 <i class="fa-solid fa-check"></i>
 
@@ -380,17 +359,145 @@
             </p>
 
 
-            <button
-                type="button"
-                class="modal-btn"
-                id="modalBtn"
-            >
+            <button type="button" class="modal-btn" id="modalBtn">
+
                 OK
+
             </button>
 
         </div>
 
     </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            /* =========================================
+               CADASTRO
+               Um único olho no "Confirmar Senha"
+               Controla os dois campos
+               ========================================= */
+
+            const senhaCadastro = document.getElementById("senhaCadastro");
+            const confirmarSenhaCadastro = document.getElementById("confirmarSenhaCadastro");
+            const olhoSenhasCadastro = document.getElementById("olhoSenhasCadastro");
+
+            if (olhoSenhasCadastro) {
+
+                olhoSenhasCadastro.addEventListener("click", function (event) {
+
+                    // Impede o botão de enviar o formulário
+                    event.preventDefault();
+
+                    // Verifica se a senha está escondida
+                    const senhaEscondida =
+                        senhaCadastro.type === "password";
+
+                    if (senhaEscondida) {
+
+                        // MOSTRAR AS DUAS SENHAS
+                        senhaCadastro.type = "text";
+                        confirmarSenhaCadastro.type = "text";
+
+                        // Olho fechado
+                        olhoSenhasCadastro.innerHTML =
+                            '<i class="fa-solid fa-eye-slash"></i>';
+
+                        olhoSenhasCadastro.setAttribute(
+                            "aria-label",
+                            "Ocultar senhas"
+                        );
+
+                        olhoSenhasCadastro.setAttribute(
+                            "title",
+                            "Ocultar senhas"
+                        );
+
+                    } else {
+
+                        // ESCONDER AS DUAS SENHAS
+                        senhaCadastro.type = "password";
+                        confirmarSenhaCadastro.type = "password";
+
+                        // Olho aberto
+                        olhoSenhasCadastro.innerHTML =
+                            '<i class="fa-solid fa-eye"></i>';
+
+                        olhoSenhasCadastro.setAttribute(
+                            "aria-label",
+                            "Mostrar senhas"
+                        );
+
+                        olhoSenhasCadastro.setAttribute(
+                            "title",
+                            "Mostrar senhas"
+                        );
+                    }
+
+                });
+
+            }
+
+
+            /* =========================================
+               LOGIN
+               Um olho somente para a senha do login
+               ========================================= */
+
+            const senhaLogin = document.getElementById("senhaLogin");
+            const olhoSenhaLogin = document.getElementById("olhoSenhaLogin");
+
+            if (olhoSenhaLogin) {
+
+                olhoSenhaLogin.addEventListener("click", function (event) {
+
+                    // Impede envio do formulário
+                    event.preventDefault();
+
+                    if (senhaLogin.type === "password") {
+
+                        // MOSTRAR
+                        senhaLogin.type = "text";
+
+                        olhoSenhaLogin.innerHTML =
+                            '<i class="fa-solid fa-eye-slash"></i>';
+
+                        olhoSenhaLogin.setAttribute(
+                            "aria-label",
+                            "Ocultar senha"
+                        );
+
+                        olhoSenhaLogin.setAttribute(
+                            "title",
+                            "Ocultar senha"
+                        );
+
+                    } else {
+
+                        // ESCONDER
+                        senhaLogin.type = "password";
+
+                        olhoSenhaLogin.innerHTML =
+                            '<i class="fa-solid fa-eye"></i>';
+
+                        olhoSenhaLogin.setAttribute(
+                            "aria-label",
+                            "Mostrar senha"
+                        );
+
+                        olhoSenhaLogin.setAttribute(
+                            "title",
+                            "Mostrar senha"
+                        );
+                    }
+
+                });
+
+            }
+
+        });
+    </script>
+
 
 </body>
 
