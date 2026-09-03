@@ -53,3 +53,60 @@
 .saudacao-com-olho .fintrack-olho-valores i {
     font-size: 17px;
 }
+
+/* =========================================
+   OLHO DE PRIVACIDADE - DASHBOARD
+   ========================================= */
+
+.dashboard-saudacao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard-saudacao h1 {
+    margin: 0;
+}
+
+.dashboard-saudacao .fintrack-olho-valores {
+    position: static !important;
+
+    width: 34px;
+    height: 34px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+    color: inherit;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    box-shadow: none;
+
+    border-radius: 50%;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.dashboard-saudacao .fintrack-olho-valores:hover {
+    background-color: rgba(128, 128, 128, 0.12);
+    transform: scale(1.08);
+}
+
+.dashboard-saudacao .fintrack-olho-valores:active {
+    transform: scale(0.95);
+}
+
+.dashboard-saudacao .fintrack-olho-valores i {
+    font-size: 16px;
+}

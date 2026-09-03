@@ -5,10 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>FinTrack - Transações</title>
 
@@ -16,21 +13,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <link rel="stylesheet" href="./css/logo-tema.css">
     <link rel="stylesheet" href="./css/animacoes.css">
     <link rel="stylesheet" href="./css/olho-valores.css">
 
-    <link
-        rel="stylesheet"
-        href="./css/transacoes.css">
+    <link rel="stylesheet" href="./css/transacoes.css">
 
     <script src="./JS/preferencias.js"></script>
     <link rel="stylesheet" href="./css/common.css">
@@ -44,13 +36,7 @@
 
     <!-- BOTÃO MENU -->
 
-    <button
-        type="button"
-        id="menuToggle"
-        class="menu-toggle"
-        aria-label="Abrir menu"
-        aria-expanded="false"
-    >
+    <button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
 
         <i class="fa-solid fa-bars"></i>
 
@@ -62,10 +48,7 @@
 
         <!-- SIDEBAR -->
 
-        <aside
-            class="sidebar"
-            id="sidebar"
-        >
+        <aside class="sidebar" id="sidebar">
 
 
             <div class="logo-area fintrack-logo">
@@ -112,23 +95,15 @@
             <div class="sidebar-bottom">
 
 
-                <a href="configuracoes.html"
-                    class="menu-item"
-                >
+                <a href="configuracoes.html" class="menu-item">
                     <i class="fa-solid fa-gear"></i>
                     <span>Configurações</span>
                 </a>
 
 
-                <button
-                    type="button"
-                    id="btnLogout"
-                    class="logout"
-                >
+                <button type="button" id="btnLogout" class="logout">
 
-                    <i
-                        class="fa-solid fa-right-from-bracket"
-                    ></i>
+                    <i class="fa-solid fa-right-from-bracket"></i>
 
                     <span>
                         Sair
@@ -150,7 +125,7 @@
             <header class="topbar">
 
 
-                <div>
+                <div class="page-title saudacao-com-olho">
 
                     <p class="welcome-small">
                         Finanças
@@ -159,7 +134,10 @@
                     <h1>
                         Transações
                     </h1>
-
+                    <button type="button" class="fintrack-olho-valores" id="btnOlhoValores"
+                        aria-label="Esconder valores" title="Esconder valores">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
                 </div>
 
 
@@ -168,27 +146,19 @@
 
                     <div class="notification">
 
-                        <i
-                            class="fa-regular fa-bell"
-                        ></i>
+                        <i class="fa-regular fa-bell"></i>
 
                     </div>
 
 
                     <div class="user-info">
 
-                        <img
-                            id="fotoUsuario"
-                            src="./imagem/logo.png"
-                            alt="Usuário"
-                        >
+                        <img id="fotoUsuario" src="./imagem/logo.png" alt="Usuário">
 
 
                         <div>
 
-                            <strong
-                                id="nomeTopo"
-                            >
+                            <strong id="nomeTopo">
                                 Usuário
                             </strong>
 
@@ -204,9 +174,7 @@
 
             <!-- HISTÓRICO -->
 
-            <section
-                class="panel transactions-panel"
-            >
+            <section class="panel transactions-panel">
 
 
                 <div class="panel-header">
@@ -226,19 +194,12 @@
 
 
                     <div class="transactions-header-actions">
-                        <span
-                            id="totalTransacoes"
-                            class="transaction-count"
-                        >
+                        <span id="totalTransacoes" class="transaction-count">
                             0 transações
                         </span>
 
-                        <button
-                            type="button"
-                            id="btnExcluirTodasTransacoes"
-                            class="delete-all-transactions"
-                            aria-label="Excluir todas as transações"
-                        >
+                        <button type="button" id="btnExcluirTodasTransacoes" class="delete-all-transactions"
+                            aria-label="Excluir todas as transações">
                             <i class="fa-solid fa-trash-can"></i>
                             Excluir todas
                         </button>
@@ -247,16 +208,11 @@
                 </div>
 
 
-                <div
-                    id="listaTransacoes"
-                    class="transactions-list"
-                >
+                <div id="listaTransacoes" class="transactions-list">
 
                     <div class="loading">
 
-                        <i
-                            class="fa-solid fa-spinner fa-spin"
-                        ></i>
+                        <i class="fa-solid fa-spinner fa-spin"></i>
 
                         Carregando transações...
 
@@ -275,18 +231,12 @@
 
     <!-- MODAL -->
 
-    <div
-        id="mensagemModal"
-        class="message-overlay"
-    >
+    <div id="mensagemModal" class="message-overlay">
 
         <div class="message-modal">
 
 
-            <div
-                id="mensagemIcon"
-                class="message-icon success"
-            >
+            <div id="mensagemIcon" class="message-icon success">
 
                 <i class="fa-solid fa-check"></i>
 
@@ -305,19 +255,11 @@
 
             <div class="message-actions">
 
-                <button
-                    id="cancelarMensagem"
-                    class="message-cancel-button"
-                    type="button"
-                >
+                <button id="cancelarMensagem" class="message-cancel-button" type="button">
                     Cancelar
                 </button>
 
-                <button
-                    id="fecharMensagem"
-                    class="message-button"
-                    type="button"
-                >
+                <button id="fecharMensagem" class="message-button" type="button">
                     Continuar
                 </button>
 
@@ -338,9 +280,9 @@
     <script src="./JS/transacoes.js"></script>
 
 
-<script src="./JS/assinatura.js"></script>
-<script src="./JS/ai-assistente.js"></script>
-<script src="./JS/valores-olho.js"></script>
+    <script src="./JS/assinatura.js"></script>
+    <script src="./JS/ai-assistente.js"></script>
+    <script src="./JS/valores-olho.js"></script>
 </body>
 
 </html>

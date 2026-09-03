@@ -23,20 +23,20 @@
     <link rel="stylesheet" href="./css/theme.css">
     <link rel="stylesheet" href="./css/animacoes.css">
     <link rel="stylesheet" href="./css/olho-valores.css">
-<script>
-    (function(){
-        try {
-            const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}");
-            let theme = c.tema || "dark";
-            if (theme === "system") {
-                theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    <script>
+        (function () {
+            try {
+                const c = JSON.parse(localStorage.getItem("fintrackConfig") || "{}");
+                let theme = c.tema || "dark";
+                if (theme === "system") {
+                    theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+                }
+                document.documentElement.dataset.theme = theme;
+            } catch (e) {
+                document.documentElement.dataset.theme = "dark";
             }
-            document.documentElement.dataset.theme = theme;
-        } catch(e) {
-            document.documentElement.dataset.theme = "dark";
-        }
-    })();
-</script>
+        })();
+    </script>
     <link rel="stylesheet" href="./css/logo-tema.css">
 </head>
 
@@ -103,9 +103,13 @@
         <main class="main-content">
 
             <header class="topbar">
-                <div>
+                <div class="saudacao-com-olho">
                     <span class="welcome-small">Finanças</span>
                     <h1>Investimentos</h1>
+                    <button type="button" class="fintrack-olho-valores" id="btnOlhoValores"
+                        aria-label="Esconder valores" title="Esconder valores">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
                 </div>
 
                 <div class="user-area">
@@ -262,7 +266,8 @@
 
             <div class="modal-title">
                 <h2 id="tituloModalInvestimento">Adicionar investimento</h2>
-                <p id="subtituloModalInvestimento">Pesquise o ativo, confira a cotação e informe quantas cotas você possui.</p>
+                <p id="subtituloModalInvestimento">Pesquise o ativo, confira a cotação e informe quantas cotas você
+                    possui.</p>
             </div>
 
             <form id="formInvestimento" autocomplete="off">
@@ -281,7 +286,8 @@
                         <option value="Fundos">Fundos</option>
                         <option value="Outros">Outros</option>
                     </select>
-                    <small id="categoriaAjuda">Escolha a categoria para mostrar os campos adequados ao investimento.</small>
+                    <small id="categoriaAjuda">Escolha a categoria para mostrar os campos adequados ao
+                        investimento.</small>
                 </div>
 
                 <div class="form-group market-only-field" id="tickerGroup">
@@ -357,7 +363,8 @@
                         </div>
                         <div class="form-group compact-group">
                             <label for="rentabilidadeInvestimento">Rentabilidade</label>
-                            <input type="number" id="rentabilidadeInvestimento" min="0" step="0.01" placeholder="Ex.: 120">
+                            <input type="number" id="rentabilidadeInvestimento" min="0" step="0.01"
+                                placeholder="Ex.: 120">
                         </div>
                     </div>
 
@@ -373,7 +380,8 @@
                             <label for="valorAtualRendaFixa">Valor atual</label>
                             <div class="input-with-icon">
                                 <i class="fa-solid fa-brazilian-real-sign"></i>
-                                <input type="number" id="valorAtualRendaFixa" min="0" step="0.01" placeholder="Igual ao aplicado se ainda não souber">
+                                <input type="number" id="valorAtualRendaFixa" min="0" step="0.01"
+                                    placeholder="Igual ao aplicado se ainda não souber">
                             </div>
                         </div>
                     </div>
@@ -398,12 +406,12 @@
 
                 <div class="form-row market-only-field" id="marketFields">
                     <div class="form-group compact-group">
-                    <label for="quantidade">Quantidade</label>
+                        <label for="quantidade">Quantidade</label>
 
-                    <div class="input-with-icon">
-                        <i class="fa-solid fa-hashtag"></i>
-                        <input type="number" id="quantidade" min="0.0001" step="0.0001" value="1" required>
-                    </div>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-hashtag"></i>
+                            <input type="number" id="quantidade" min="0.0001" step="0.0001" value="1" required>
+                        </div>
                     </div>
 
                     <div class="form-group compact-group" id="precoCompraGroup" style="display:none;">
@@ -482,9 +490,9 @@
     <script src="./JS/investimentos.js"></script>
 
 
-<script src="./JS/assinatura.js"></script>
-<script src="./JS/ai-assistente.js"></script>
-<script src="./JS/valores-olho.js"></script>
+    <script src="./JS/assinatura.js"></script>
+    <script src="./JS/ai-assistente.js"></script>
+    <script src="./JS/valores-olho.js"></script>
 </body>
 
 </html>
