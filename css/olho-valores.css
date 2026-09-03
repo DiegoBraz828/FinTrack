@@ -1,44 +1,11 @@
-.fintrack-olho-valores {
-    width: 42px;
-    height: 42px;
-
-    border: none;
-    border-radius: 50%;
-
-    background: var(--cor-card, #ffffff);
-    color: var(--cor-texto, #333333);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    cursor: pointer;
-
-    z-index: 9999;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-
-    transition:
-        transform 0.2s ease,
-        opacity 0.2s ease;
-}
-
-.fintrack-olho-valores:hover {
-    transform: scale(1.08);
-}
-
-.fintrack-olho-valores:active {
-    transform: scale(0.95);
-}
-
-.fintrack-olho-valores i {
-    font-size: 17px;
-}
+/* =========================================
+   OLHO PARA ESCONDER/MOSTRAR VALORES
+   ========================================= */
 
 .saudacao-com-olho {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .saudacao-com-olho h1 {
@@ -47,9 +14,42 @@
 
 .saudacao-com-olho .fintrack-olho-valores {
     position: static;
+
     width: 36px;
     height: 36px;
+
+    padding: 0;
     margin: 0;
-    box-shadow: none;
+
+    border: none;
+    border-radius: 50%;
+
     background: transparent;
+    color: inherit;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    box-shadow: none;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.saudacao-com-olho .fintrack-olho-valores:hover {
+    background: rgba(128, 128, 128, 0.12);
+    transform: scale(1.08);
+}
+
+.saudacao-com-olho .fintrack-olho-valores:active {
+    transform: scale(0.95);
+}
+
+.saudacao-com-olho .fintrack-olho-valores i {
+    font-size: 17px;
 }
