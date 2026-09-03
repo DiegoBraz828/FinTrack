@@ -1,8 +1,4 @@
 .fintrack-olho-valores {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-
     width: 42px;
     height: 42px;
 
@@ -37,4 +33,23 @@
 
 .fintrack-olho-valores i {
     font-size: 17px;
+}
+
+.saudacao-com-olho {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.saudacao-com-olho h1 {
+    margin: 0;
+}
+
+.saudacao-com-olho .fintrack-olho-valores {
+    position: static;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    box-shadow: none;
+    background: transparent;
 }

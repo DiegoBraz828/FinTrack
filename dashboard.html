@@ -15,7 +15,7 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-       
+
     <link rel="stylesheet" href="./css/logo-tema.css">
 
     <script src="./JS/preferencias.js"></script>
@@ -124,7 +124,7 @@
 
             <header class="topbar">
 
-                <div>
+                <div class="saudacao-com-olho">
 
                     <p class="welcome-small">
                         Visão geral
@@ -137,13 +137,17 @@
                         </span>
                         👋
                     </h1>
-
+                    <button type="button" class="fintrack-olho-valores" aria-label="Esconder valores"
+                        title="Esconder valores">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
                 </div>
 
 
                 <div class="user-area">
 
-                    <button type="button" class="topbar-bank-button" id="btnConectarBancoDashboard" aria-label="Conectar banco" title="Conectar banco">
+                    <button type="button" class="topbar-bank-button" id="btnConectarBancoDashboard"
+                        aria-label="Conectar banco" title="Conectar banco">
                         <i class="fa-solid fa-building-columns"></i>
                         <span>Conectar banco</span>
                     </button>
@@ -352,9 +356,10 @@
                             financeiro</span></div>
                 </div>
                 <div class="ai-modal-actions">
-                    <button type="button" class="ai-clear" id="limparAssistenteIA" title="Limpar conversa" aria-label="Limpar conversa"><i class="fa-solid fa-trash-can"></i></button>
+                    <button type="button" class="ai-clear" id="limparAssistenteIA" title="Limpar conversa"
+                        aria-label="Limpar conversa"><i class="fa-solid fa-trash-can"></i></button>
                     <button type="button" class="ai-close" id="fecharAssistenteIA" aria-label="Fechar"><i
-                        class="fa-solid fa-xmark"></i></button>
+                            class="fa-solid fa-xmark"></i></button>
                 </div>
             </div>
             <div class="ai-messages" id="aiMessages">
