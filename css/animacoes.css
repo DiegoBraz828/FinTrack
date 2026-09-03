@@ -1,0 +1,386 @@
+/* FinTrack — animações das páginas internas e telas de autenticação.
+   Não altera regras de layout ou lógica. As animações usam principalmente
+   opacity/transform para manter a interação leve. */
+
+@keyframes ftPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ftSoftEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ftSideEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes ftAuthEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Transição de entrada comum das páginas internas. */
+html:not([data-animations="false"]) .main-content {
+    animation: ftPageEnter .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .logo-area,
+html:not([data-animations="false"]) .sidebar-bottom {
+    animation: ftSideEnter .45s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* DASHBOARD */
+html:not([data-animations="false"]) .cards .card {
+    animation: ftSoftEnter .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .cards .card:nth-child(1) {
+    animation-delay: .08s;
+}
+
+html:not([data-animations="false"]) .cards .card:nth-child(2) {
+    animation-delay: .16s;
+}
+
+html:not([data-animations="false"]) .cards .card:nth-child(3) {
+    animation-delay: .24s;
+}
+
+html:not([data-animations="false"]) .content-grid>.panel {
+    animation: ftSoftEnter .6s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .content-grid>.panel:nth-child(2) {
+    animation-delay: .1s;
+}
+
+html:not([data-animations="false"]) .transactions-panel {
+    animation-delay: .18s;
+}
+
+/* CONTAS */
+html:not([data-animations="false"]) .accounts-page .accounts-head {
+    animation: ftSoftEnter .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .accounts-page .bank-grid,
+html:not([data-animations="false"]) .accounts-page .accounts-empty {
+    animation: ftSoftEnter .6s cubic-bezier(.22, 1, .36, 1) .12s both;
+}
+
+html:not([data-animations="false"]) .bank-grid>* {
+    animation: ftSoftEnter .5s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .bank-grid>*:nth-child(1) {
+    animation-delay: .18s;
+}
+
+html:not([data-animations="false"]) .bank-grid>*:nth-child(2) {
+    animation-delay: .26s;
+}
+
+html:not([data-animations="false"]) .bank-grid>*:nth-child(3) {
+    animation-delay: .34s;
+}
+
+/* INVESTIMENTOS */
+html:not([data-animations="false"]) .investments-page .page-heading {
+    animation: ftSoftEnter .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .summary-grid .summary-card {
+    animation: ftSoftEnter .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .summary-grid .summary-card:nth-child(1) {
+    animation-delay: .08s;
+}
+
+html:not([data-animations="false"]) .summary-grid .summary-card:nth-child(2) {
+    animation-delay: .16s;
+}
+
+html:not([data-animations="false"]) .summary-grid .summary-card:nth-child(3) {
+    animation-delay: .24s;
+}
+
+html:not([data-animations="false"]) .summary-grid .summary-card:nth-child(4) {
+    animation-delay: .32s;
+}
+
+html:not([data-animations="false"]) .investments-panel {
+    animation: ftPageEnter .6s cubic-bezier(.22, 1, .36, 1) .18s both;
+}
+
+/* METAS */
+html:not([data-animations="false"]) .goals-page .page-heading {
+    animation: ftSoftEnter .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .goals-grid>* {
+    animation: ftSoftEnter .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .goals-grid>*:nth-child(1) {
+    animation-delay: .08s;
+}
+
+html:not([data-animations="false"]) .goals-grid>*:nth-child(2) {
+    animation-delay: .16s;
+}
+
+html:not([data-animations="false"]) .goals-grid>*:nth-child(3) {
+    animation-delay: .24s;
+}
+
+html:not([data-animations="false"]) .goals-grid>*:nth-child(4) {
+    animation-delay: .32s;
+}
+
+/* ORÇAMENTO */
+html:not([data-animations="false"]) .page-title {
+    animation: ftSoftEnter .5s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .page-content>.budget-toolbar {
+    animation: ftSoftEnter .55s cubic-bezier(.22, 1, .36, 1) .08s both;
+}
+
+html:not([data-animations="false"]) .page-content .summary-grid .summary-card {
+    animation: ftSoftEnter .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .page-content .summary-grid .summary-card:nth-child(1) {
+    animation-delay: .14s;
+}
+
+html:not([data-animations="false"]) .page-content .summary-grid .summary-card:nth-child(2) {
+    animation-delay: .22s;
+}
+
+html:not([data-animations="false"]) .page-content .summary-grid .summary-card:nth-child(3) {
+    animation-delay: .30s;
+}
+
+/* RELATÓRIOS */
+html:not([data-animations="false"]) .reports-header {
+    animation: ftSoftEnter .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .report-summary-grid .report-card {
+    animation: ftSoftEnter .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .report-summary-grid .report-card:nth-child(1) {
+    animation-delay: .08s;
+}
+
+html:not([data-animations="false"]) .report-summary-grid .report-card:nth-child(2) {
+    animation-delay: .16s;
+}
+
+html:not([data-animations="false"]) .report-summary-grid .report-card:nth-child(3) {
+    animation-delay: .24s;
+}
+
+html:not([data-animations="false"]) .report-summary-grid .report-card:nth-child(4) {
+    animation-delay: .32s;
+}
+
+html:not([data-animations="false"]) .reports-grid>* {
+    animation: ftPageEnter .6s cubic-bezier(.22, 1, .36, 1) .18s both;
+}
+
+/* TRANSAÇÕES */
+html:not([data-animations="false"]) .transactions-panel {
+    animation: ftPageEnter .6s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .transactions-list>* {
+    animation: ftSoftEnter .45s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .transactions-list>*:nth-child(1) {
+    animation-delay: .10s;
+}
+
+html:not([data-animations="false"]) .transactions-list>*:nth-child(2) {
+    animation-delay: .16s;
+}
+
+html:not([data-animations="false"]) .transactions-list>*:nth-child(3) {
+    animation-delay: .22s;
+}
+
+html:not([data-animations="false"]) .transactions-list>*:nth-child(4) {
+    animation-delay: .28s;
+}
+
+html:not([data-animations="false"]) .transactions-list>*:nth-child(5) {
+    animation-delay: .34s;
+}
+
+/* CONFIGURAÇÕES */
+html:not([data-animations="false"]) .settings-page .page-heading {
+    animation: ftSoftEnter .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .settings-layout {
+    animation: ftPageEnter .6s cubic-bezier(.22, 1, .36, 1) .10s both;
+}
+
+html:not([data-animations="false"]) .settings-tab {
+    transition: transform .2s ease, opacity .2s ease;
+}
+
+html:not([data-animations="false"]) .settings-tab:hover {
+    transform: translateX(3px);
+}
+
+/* PLANOS */
+html:not([data-animations="false"]) .plan-hero {
+    animation: ftSoftEnter .6s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .plan-grid .plan-card {
+    animation: ftSoftEnter .6s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .plan-grid .plan-card:nth-child(1) {
+    animation-delay: .10s;
+}
+
+html:not([data-animations="false"]) .plan-grid .plan-card:nth-child(2) {
+    animation-delay: .20s;
+}
+
+html:not([data-animations="false"]) .plan-grid .plan-card:nth-child(3) {
+    animation-delay: .30s;
+}
+
+/* MICROINTERAÇÕES — somente elementos que já são interativos. */
+html:not([data-animations="false"]) .btn-primary,
+html:not([data-animations="false"]) .btn-bank,
+html:not([data-animations="false"]) .primary-button,
+html:not([data-animations="false"]) .new-transaction,
+html:not([data-animations="false"]) .plan-button {
+    transition: transform .2s ease, filter .2s ease;
+}
+
+html:not([data-animations="false"]) .btn-primary:hover,
+html:not([data-animations="false"]) .btn-bank:hover,
+html:not([data-animations="false"]) .primary-button:hover,
+html:not([data-animations="false"]) .new-transaction:hover,
+html:not([data-animations="false"]) .plan-button:hover {
+    transform: translateY(-2px);
+}
+
+/* CADASTRO */
+html:not([data-animations="false"]) .container {
+    animation: ftAuthEnter .7s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .first-content,
+html:not([data-animations="false"]) .second-content {
+    animation: ftSoftEnter .65s cubic-bezier(.22, 1, .36, 1) .12s both;
+}
+
+html:not([data-animations="false"]) .logo {
+    animation: ftSideEnter .5s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* NOVA SENHA */
+html:not([data-animations="false"]) .reset-card {
+    animation: ftAuthEnter .65s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+html:not([data-animations="false"]) .reset-card .icon {
+    animation: ftSoftEnter .55s cubic-bezier(.22, 1, .36, 1) .12s both;
+}
+
+/* Acessibilidade: respeita a preferência do sistema. */
+@media (prefers-reduced-motion: reduce) {
+
+    .main-content,
+    .logo-area,
+    .sidebar-bottom,
+    .cards .card,
+    .content-grid>.panel,
+    .accounts-page .accounts-head,
+    .accounts-page .bank-grid,
+    .accounts-page .accounts-empty,
+    .bank-grid>*,
+    .investments-page .page-heading,
+    .summary-grid .summary-card,
+    .investments-panel,
+    .goals-page .page-heading,
+    .goals-grid>*,
+    .page-title,
+    .page-content>.budget-toolbar,
+    .page-content .summary-grid .summary-card,
+    .reports-header,
+    .report-summary-grid .report-card,
+    .reports-grid>*,
+    .transactions-panel,
+    .transactions-list>*,
+    .settings-page .page-heading,
+    .settings-layout,
+    .plan-hero,
+    .plan-grid .plan-card,
+    .container,
+    .first-content,
+    .second-content,
+    .logo,
+    .reset-card,
+    .reset-card .icon {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* A preferência interna do FinTrack também pode desligar tudo. */
+html[data-animations="false"] * {
+    animation: none !important;
+}
+
+html[data-animations="false"] .settings-tab,
+html[data-animations="false"] .btn-primary,
+html[data-animations="false"] .btn-bank,
+html[data-animations="false"] .primary-button,
+html[data-animations="false"] .new-transaction,
+html[data-animations="false"] .plan-button {
+    transition: none !important;
+}
