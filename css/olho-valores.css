@@ -1,0 +1,40 @@
+.fintrack-olho-valores {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--cor-card, #ffffff);
+    color: var(--cor-texto, #333333);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    z-index: 9999;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.fintrack-olho-valores:hover {
+    transform: scale(1.08);
+}
+
+.fintrack-olho-valores:active {
+    transform: scale(0.95);
+}
+
+.fintrack-olho-valores i {
+    font-size: 17px;
+}
