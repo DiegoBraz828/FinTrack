@@ -1031,3 +1031,78 @@
 .sidebar.collapsed {
     overflow: hidden;
 }
+
+/* ============================================================
+   MODAL DE MENSAGEM
+   ============================================================ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.70);
+    backdrop-filter: blur(6px);
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 5000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.message-modal {
+    width: min(400px, 100%);
+
+    padding: 28px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.message-icon {
+    width: 52px;
+    height: 52px;
+
+    margin: 0 auto 12px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 210, 106, 0.1);
+
+    color: var(--green);
+}
+
+.message-modal h2 {
+    font-size: 17px;
+
+    margin-bottom: 6px;
+}
+
+.message-modal p {
+    color: var(--text-muted);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+    margin-bottom: 18px;
+}
