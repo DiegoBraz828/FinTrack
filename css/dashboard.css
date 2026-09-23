@@ -1030,3 +1030,20 @@
     line-height: 1;
     pointer-events: none;
 }
+
+/* =========================================================
+   CONECTAR BANCO DESATIVADO
+   ========================================================= */
+#conectarBanco:disabled,
+#btnConectarBancoDashboard:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(0.3);
+}
+
+.recurso-em-desenvolvimento {
+    display: block;
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
