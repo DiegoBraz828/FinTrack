@@ -139,11 +139,10 @@ function renderizarMetas() {
                     </div>
 
                     <span class="goal-status">
-                        ${
-                            concluida
-                                ? "Meta concluída"
-                                : "Em andamento"
-                        }
+                        ${concluida
+                ? "Meta concluída"
+                : "Em andamento"
+            }
                     </span>
 
                 </div>
@@ -207,11 +206,10 @@ function renderizarMetas() {
             <div class="goal-percent">
 
                 <span>
-                    ${
-                        concluida
-                            ? "Objetivo alcançado!"
-                            : "Progresso"
-                    }
+                    ${concluida
+                ? "Objetivo alcançado!"
+                : "Progresso"
+            }
                 </span>
 
                 <strong>
@@ -745,8 +743,14 @@ async function carregarUsuarioTopo() {
         $("nomeTopo").textContent =
             nome;
 
-        $("emailUsuario").textContent =
-            usuario.email || "";
+        const emailUsuario =
+            $("emailUsuario");
+
+        if (emailUsuario) {
+            emailUsuario.textContent =
+                usuario.email || "";
+        }
+
 
 
         const imagem =
