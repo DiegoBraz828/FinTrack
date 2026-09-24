@@ -1954,3 +1954,39 @@ document.addEventListener("DOMContentLoaded", () => {
         categoriasParaSelect(document.getElementById("categoria"));
     }
 });
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+const btnLogout = document.getElementById("btnLogout");
+
+if (btnLogout) {
+
+    btnLogout.addEventListener("click", async () => {
+
+        try {
+
+            btnLogout.disabled = true;
+
+            const { error } = await db.auth.signOut();
+
+            if (error) {
+                throw error;
+            }
+
+            window.location.href = "index.html";
+
+        } catch (error) {
+
+            console.error("Erro ao sair:", error);
+
+            btnLogout.disabled = false;
+
+            alert("Não foi possível sair da conta. Tente novamente.");
+
+        }
+
+    });
+
+}
