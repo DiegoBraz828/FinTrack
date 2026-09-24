@@ -1,0 +1,723 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    font-family: "Poppins", sans-serif;
+
+    background: #071018;
+
+    color: #ffffff;
+
+    min-height: 100vh;
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.article-header {
+
+    width: 100%;
+
+    padding: 24px 7%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.06);
+
+    background: #08121c;
+
+}
+
+
+.article-logo img {
+
+    width: 150px;
+
+    display: block;
+
+}
+
+
+.back-link {
+
+    color: #9aa5b5;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    transition: color 0.2s ease;
+
+}
+
+
+.back-link:hover {
+
+    color: #00d26a;
+
+}
+
+
+/* =========================================================
+   ARTIGO
+========================================================= */
+
+.article-page {
+
+    padding: 80px 20px 100px;
+
+}
+
+
+.article-container {
+
+    max-width: 850px;
+
+    margin: 0 auto;
+
+}
+
+
+.article-category {
+
+    display: inline-block;
+
+    color: #00d26a;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.article-container h1 {
+
+    font-size: clamp(32px, 5vw, 52px);
+
+    line-height: 1.15;
+
+    margin-bottom: 22px;
+
+}
+
+
+.article-intro {
+
+    color: #9aa5b5;
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+    margin-bottom: 45px;
+
+}
+
+
+/* =========================================================
+   TEXTO
+========================================================= */
+
+.article-content {
+
+    color: #dce2e9;
+
+    font-size: 16px;
+
+    line-height: 1.9;
+
+}
+
+
+.article-content h2 {
+
+    color: #ffffff;
+
+    font-size: 27px;
+
+    margin-top: 45px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.article-content h3 {
+
+    color: #ffffff;
+
+    font-size: 21px;
+
+    margin-top: 30px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.article-content p {
+
+    margin-bottom: 20px;
+
+}
+
+
+.article-content ul {
+
+    margin:
+
+        15px 0
+
+        25px
+
+        25px;
+
+}
+
+
+.article-content li {
+
+    margin-bottom: 10px;
+
+}
+
+
+.article-content strong {
+
+    color: #ffffff;
+
+}
+
+
+.article-content blockquote {
+
+    margin: 30px 0;
+
+    padding: 20px 25px;
+
+    border-left:
+
+        3px solid #00d26a;
+
+    background:
+
+        rgba(0,210,106,0.06);
+
+    border-radius: 8px;
+
+}
+
+
+/* =========================================================
+   TABELAS
+========================================================= */
+
+.article-content table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin: 25px 0 35px;
+
+}
+
+
+.article-content th,
+.article-content td {
+
+    padding: 13px;
+
+    text-align: left;
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.08);
+
+}
+
+
+.article-content th {
+
+    color: #00d26a;
+
+}
+
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+
+.article-footer {
+
+    margin-top: 60px;
+
+    padding-top: 30px;
+
+    border-top:
+        1px solid rgba(255,255,255,0.08);
+
+}
+
+
+.back-blog {
+
+    color: #00d26a;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .article-header {
+
+        padding: 20px;
+
+    }
+
+
+    .article-logo img {
+
+        width: 125px;
+
+    }
+
+
+    .article-page {
+
+        padding:
+
+            55px
+
+            20px
+
+            70px;
+
+    }
+
+
+    .article-intro {
+
+        font-size: 16px;
+
+    }
+
+
+    .article-content {
+
+        font-size: 15px;
+
+    }
+
+
+    .article-content h2 {
+
+        font-size: 24px;
+
+    }
+
+
+    .article-content table {
+
+        font-size: 13px;
+
+    }
+
+}
+
+/* =========================================================
+   ANIMAÇÕES DOS ARTIGOS FINTRACK
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   BARRA DE PROGRESSO
+--------------------------------------------------------- */
+
+.reading-progress {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: transparent;
+
+    z-index: 9999;
+
+}
+
+
+.reading-progress-bar {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: #00d26a;
+
+    box-shadow:
+        0 0 10px rgba(0, 210, 106, 0.45);
+
+    transition:
+        width 0.08s linear;
+
+}
+
+
+/* ---------------------------------------------------------
+   ENTRADA DO CABEÇALHO
+--------------------------------------------------------- */
+
+.article-category {
+
+    opacity: 0;
+
+    transform:
+        translateY(15px);
+
+    animation:
+        articleFadeUp 0.7s ease forwards;
+
+}
+
+
+.article-container h1 {
+
+    opacity: 0;
+
+    transform:
+        translateY(20px);
+
+    animation:
+        articleFadeUp 0.8s ease forwards;
+
+    animation-delay: 0.12s;
+
+}
+
+
+.article-intro {
+
+    opacity: 0;
+
+    transform:
+        translateY(20px);
+
+    animation:
+        articleFadeUp 0.8s ease forwards;
+
+    animation-delay: 0.24s;
+
+}
+
+
+/* ---------------------------------------------------------
+   CONTEÚDO
+--------------------------------------------------------- */
+
+.article-content > * {
+
+    opacity: 0;
+
+    transform:
+        translateY(28px);
+
+    animation:
+        articleReveal linear both;
+
+    animation-timeline: view();
+
+    animation-range:
+        entry 5% cover 25%;
+
+}
+
+
+/* Parágrafos */
+
+.article-content p {
+
+    animation-range:
+        entry 5% cover 25%;
+
+}
+
+
+/* Títulos */
+
+.article-content h2 {
+
+    position: relative;
+
+    padding-left: 18px;
+
+}
+
+
+.article-content h2::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 7px;
+
+    width: 4px;
+
+    height: 0;
+
+    border-radius: 5px;
+
+    background: #00d26a;
+
+    box-shadow:
+        0 0 10px rgba(0, 210, 106, 0.35);
+
+    transition:
+        height 0.5s ease;
+
+}
+
+
+.article-content h2:hover::before {
+
+    height: calc(100% - 14px);
+
+}
+
+
+/* ---------------------------------------------------------
+   LISTAS
+--------------------------------------------------------- */
+
+.article-content li {
+
+    opacity: 0;
+
+    transform:
+        translateX(-15px);
+
+    animation:
+        articleListReveal linear both;
+
+    animation-timeline: view();
+
+    animation-range:
+        entry 5% cover 30%;
+
+}
+
+
+/* ---------------------------------------------------------
+   BLOCKQUOTE
+--------------------------------------------------------- */
+
+.article-content blockquote {
+
+    opacity: 0;
+
+    transform:
+        translateX(-25px);
+
+    animation:
+        quoteReveal linear both;
+
+    animation-timeline: view();
+
+    animation-range:
+        entry 5% cover 30%;
+
+}
+
+
+/* ---------------------------------------------------------
+   LINKS
+--------------------------------------------------------- */
+
+.article-content a,
+.back-blog,
+.back-link {
+
+    position: relative;
+
+}
+
+
+.back-blog {
+
+    transition:
+        transform 0.25s ease,
+        color 0.25s ease;
+
+}
+
+
+.back-blog:hover {
+
+    transform:
+        translateX(-5px);
+
+}
+
+
+/* ---------------------------------------------------------
+   KEYFRAMES
+--------------------------------------------------------- */
+
+@keyframes articleFadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes articleReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(28px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes articleListReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(-15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(0);
+
+    }
+
+}
+
+
+@keyframes quoteReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(-25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(0);
+
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   ACESSIBILIDADE
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .article-category,
+    .article-container h1,
+    .article-intro,
+    .article-content > *,
+    .article-content li,
+    .article-content blockquote {
+
+        opacity: 1;
+
+        transform: none;
+
+        animation: none;
+
+    }
+
+}
