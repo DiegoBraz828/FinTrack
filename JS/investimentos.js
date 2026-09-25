@@ -466,7 +466,15 @@ async function buscarCotacao(ticker) {
         variacaoPercentual:
             Number(
                 dados.data.variacaoPercentual
-            ) || 0
+            ) || 0,
+
+        // A Edge Function pode repassar a logo da BRAPI.
+        // Se não repassar, o FinTrack usa a URL pública da logo
+        // como fallback em obterLogoAtivo().
+        logoUrl:
+            dados.data.logourl ||
+            dados.data.logoUrl ||
+            null
 
     };
 
@@ -601,16 +609,16 @@ async function atualizarPreviewCotacao() {
                     <div class="quote-symbol">
 
                         ${escaparHTML(
-            cotacao.ticker
-        )}
+                            cotacao.ticker
+                        )}
 
                     </div>
 
                     <div class="quote-name">
 
                         ${escaparHTML(
-            cotacao.nome
-        )}
+                            cotacao.nome
+                        )}
 
                     </div>
 
@@ -621,17 +629,18 @@ async function atualizarPreviewCotacao() {
                     <div class="quote-price">
 
                         ${formatarMoeda(
-            cotacao.preco
-        )}
+                            cotacao.preco
+                        )}
 
                     </div>
 
                     <div class="quote-total">
 
-                        ${quantidade > 0
-                ? `Valor: ${formatarMoeda(total)}`
-                : "Informe a quantidade"
-            }
+                        ${
+                            quantidade > 0
+                                ? `Valor: ${formatarMoeda(total)}`
+                                : "Informe a quantidade"
+                        }
 
                     </div>
 
@@ -657,9 +666,9 @@ async function atualizarPreviewCotacao() {
                 <i class="fa-solid fa-circle-exclamation"></i>
 
                 ${escaparHTML(
-            erro.message ||
-            "Não foi possível consultar o ativo."
-        )}
+                    erro.message ||
+                    "Não foi possível consultar o ativo."
+                )}
 
             </div>
 
@@ -775,16 +784,16 @@ if (quantidadeInput) {
                             <div class="quote-symbol">
 
                                 ${escaparHTML(
-                    cotacao.ticker
-                )}
+                                    cotacao.ticker
+                                )}
 
                             </div>
 
                             <div class="quote-name">
 
                                 ${escaparHTML(
-                    cotacao.nome
-                )}
+                                    cotacao.nome
+                                )}
 
                             </div>
 
@@ -795,17 +804,18 @@ if (quantidadeInput) {
                             <div class="quote-price">
 
                                 ${formatarMoeda(
-                    cotacao.preco
-                )}
+                                    cotacao.preco
+                                )}
 
                             </div>
 
                             <div class="quote-total">
 
-                                ${quantidade > 0
-                        ? `Valor: ${formatarMoeda(total)}`
-                        : "Informe a quantidade"
-                    }
+                                ${
+                                    quantidade > 0
+                                        ? `Valor: ${formatarMoeda(total)}`
+                                        : "Informe a quantidade"
+                                }
 
                             </div>
 
@@ -919,28 +929,101 @@ const CATEGORIAS_RENDA_FIXA = new Set([
 ]);
 
 function normalizarCategoria(item) {
-    const categoria = String(item?.categoria || "").trim();
-    const tipo = String(item?.tipo || "").toLowerCase();
+    const categoriaOriginal = String(item?.categoria || "").trim();
+    const tipo = String(item?.tipo || "").trim().toLowerCase();
+    const ticker = String(item?.ticker || "").trim().toUpperCase();
+    const nome = String(item?.nome || "").trim().toLowerCase();
+
     const mapa = {
         acao: "Ações",
         acoes: "Ações",
+        ação: "Ações",
+        ações: "Ações",
         fii: "FIIs",
         fiis: "FIIs",
         etf: "ETFs",
+        etfs: "ETFs",
+        bdr: "BDRs",
+        bdrs: "BDRs",
         criptomoeda: "Criptomoedas",
+        criptomoedas: "Criptomoedas",
         cripto: "Criptomoedas",
         renda_fixa: "Renda Fixa",
+        "renda fixa": "Renda Fixa",
+        "renda-fixa": "Renda Fixa",
         "tesouro-direto": "Tesouro Direto",
+        "tesouro direto": "Tesouro Direto",
+        tesouro: "Tesouro Direto",
         cdb: "CDB",
         "lci/lca": "LCI/LCA",
-        fundo: "Fundos"
+        fundo: "Fundos",
+        fundos: "Fundos"
     };
 
-    // A coluna categoria foi adicionada depois dos investimentos antigos.
-    // Como ela recebeu "Outros" por padrão, usamos o tipo antigo para
-    // preservar automaticamente Ações/FIIs/ETFs já cadastrados.
-    if (categoria === "Outros" && mapa[tipo]) return mapa[tipo];
-    return categoria || mapa[tipo] || "Outros";
+    // ETFs conhecidos que também terminam em 11.
+    const etfsConhecidos = new Set([
+        "IVVB11", "BOVA11", "SMAL11", "DIVO11", "GOLD11",
+        "NASD11", "WRLD11", "XINA11", "EURP11", "USTK11",
+        "ACWI11", "NDIV11", "PIBB11", "ECOO11", "SPXI11"
+    ]);
+
+    // IMPORTANTE: registros antigos podem ter categoria/tipo incorretos.
+    // Para ativos de mercado, o ticker é usado como correção de segurança.
+    // Isso corrige, por exemplo, MXRF11 e XPML11 que estavam salvos como Ações.
+    if (etfsConhecidos.has(ticker)) {
+        return "ETFs";
+    }
+
+    if (/11$/.test(ticker)) {
+        return "FIIs";
+    }
+
+    // Se o tipo salvo for específico, usamos o tipo.
+    if (mapa[tipo]) {
+        return mapa[tipo];
+    }
+
+    const tipoGenerico = !tipo || [
+        "auto",
+        "automático",
+        "automatico",
+        "investimento",
+        "ativo",
+        "outro",
+        "outros"
+    ].includes(tipo);
+
+    if (tipoGenerico) {
+        const nomePareceFII =
+            nome.includes("fundo de investimento imobiliário") ||
+            nome.includes("fundo imobiliário") ||
+            nome.includes("fundo imobiliario");
+
+        if (nomePareceFII) return "FIIs";
+
+        // Ações brasileiras normalmente usam finais 3, 4, 5, 6, 7 ou 8.
+        if (/[345678]$/.test(ticker)) {
+            return "Ações";
+        }
+    }
+
+    const categoria =
+        mapa[categoriaOriginal.toLowerCase()] ||
+        categoriaOriginal;
+
+    // Correção final para registros antigos salvos como Ações.
+    if (
+        categoria === "Ações" &&
+        (/11$/.test(ticker) ||
+            nome.includes("fundo de investimento imobiliário") ||
+            nome.includes("fundo imobiliário") ||
+            nome.includes("fundo imobiliario")) &&
+        !etfsConhecidos.has(ticker)
+    ) {
+        return "FIIs";
+    }
+
+    return categoria || "Outros";
 }
 
 function ehRendaFixa(itemOuCategoria) {
@@ -1212,33 +1295,33 @@ function atualizarGraficoEvolucao(rows, filtro = "todos") {
  * O primeiro registro representa somente o ponto inicial
  * da carteira.
  */
-    if (!dados.length) {
-        canvas.style.display = "none";
-
-        if (empty) {
-            empty.hidden = false;
-
-            const titulo = empty.querySelector("strong");
-            const texto = empty.querySelector("span");
-
-            if (titulo) {
-                titulo.textContent = "Histórico começando agora";
-            }
-
-            if (texto) {
-                texto.textContent =
-                    "O FinTrack começará a registrar a evolução da sua carteira a partir de agora.";
-            }
-        }
-
-        return;
-    }
-
-    canvas.style.display = "block";
+if (!dados.length) {
+    canvas.style.display = "none";
 
     if (empty) {
-        empty.hidden = true;
+        empty.hidden = false;
+
+        const titulo = empty.querySelector("strong");
+        const texto = empty.querySelector("span");
+
+        if (titulo) {
+            titulo.textContent = "Histórico começando agora";
+        }
+
+        if (texto) {
+            texto.textContent =
+                "O FinTrack começará a registrar a evolução da sua carteira a partir de agora.";
+        }
     }
+
+    return;
+}
+
+canvas.style.display = "block";
+
+if (empty) {
+    empty.hidden = true;
+}
 
     canvas.style.display = "block";
     if (empty) empty.hidden = true;
@@ -1926,9 +2009,133 @@ function obterIconeCategoria(categoria) {
 
 
 
-// ========================================================
-// RENDERIZAR
-// ========================================================
+    // ========================================================
+    // RENDERIZAR
+    // ========================================================
+
+    // ============================================================
+// LOGOS DOS ATIVOS
+// ============================================================
+
+function obterLogoAtivo(itemOuTicker, categoriaInformada = null) {
+
+    const item =
+        typeof itemOuTicker === "object" && itemOuTicker !== null
+            ? itemOuTicker
+            : null;
+
+    const ticker =
+        String(
+            item?.ticker ||
+            itemOuTicker ||
+            ""
+        )
+            .trim()
+            .toUpperCase();
+
+    if (!ticker || ticker.startsWith("RF-")) {
+        return null;
+    }
+
+    // 1. Logo já devolvida pela cotação/Edge Function.
+    const cotacao = cotacoes[ticker];
+    const logoDaCotacao =
+        cotacao?.logoUrl ||
+        cotacao?.logourl ||
+        item?.logoUrl ||
+        item?.logo_url ||
+        item?.logourl ||
+        null;
+
+    if (logoDaCotacao) {
+        return logoDaCotacao;
+    }
+
+    const categoria =
+        categoriaInformada ||
+        (item ? normalizarCategoria(item) : "");
+
+    // 2. Ativos negociados no mercado brasileiro.
+    // A BRAPI disponibiliza as logos oficiais neste padrão.
+    if (CATEGORIAS_MERCADO.has(categoria)) {
+        return `https://icons.brapi.dev/icons/${encodeURIComponent(ticker)}.svg`;
+    }
+
+    return null;
+}
+
+function obterIniciaisAtivo(itemOuTicker, nomeInformado = "") {
+
+    const ticker =
+        String(
+            typeof itemOuTicker === "object"
+                ? itemOuTicker?.ticker || ""
+                : itemOuTicker || ""
+        )
+            .replace(/^RF-.*$/i, "")
+            .trim()
+            .toUpperCase();
+
+    if (ticker) {
+        return ticker.substring(0, 3);
+    }
+
+    const nome =
+        String(nomeInformado || "Investimento")
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+
+    if (!nome.length) return "FT";
+
+    return nome
+        .slice(0, 2)
+        .map(parte => parte.charAt(0))
+        .join("")
+        .toUpperCase();
+}
+
+function obterIconeAtivoFallback(categoria) {
+    return obterIconeCategoria(categoria);
+}
+
+function renderizarLogoAtivo(item, categoria, nome) {
+
+    const logo = obterLogoAtivo(item, categoria);
+    const iniciais = escaparHTML(
+        obterIniciaisAtivo(item, nome)
+    );
+    const icone = escaparHTML(
+        obterIconeAtivoFallback(categoria)
+    );
+
+    if (!logo) {
+        return `
+            <div class="investment-asset-icon investment-logo-wrap investment-logo-fallback-only">
+                <i class="fa-solid ${icone}"></i>
+                <span class="investment-logo-initials">${iniciais}</span>
+            </div>
+        `;
+    }
+
+    return `
+        <div class="investment-asset-icon investment-logo-wrap">
+
+            <img
+                class="investment-logo"
+                src="${escaparHTML(logo)}"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                onerror="this.style.display='none'; this.parentElement.classList.add('logo-error');"
+            >
+
+            <span class="investment-logo-initials">${iniciais}</span>
+
+        </div>
+    `;
+}
+
 
 // ============================================================
 // RENDERIZAR TABELA
@@ -2193,9 +2400,10 @@ function renderizarInvestimentos() {
 
 
             const textoRentabilidade =
-                `${rentabilidade >= 0
-                    ? "+"
-                    : ""
+                `${
+                    rentabilidade >= 0
+                        ? "+"
+                        : ""
                 }${formatarPercentual(
                     rentabilidade
                 )}`;
@@ -2228,20 +2436,12 @@ function renderizarInvestimentos() {
             // NOME EXIBIDO
             // =================================================
 
+            // Para renda fixa, o ticker RF-... é apenas um
+            // identificador interno e nunca deve aparecer na tela.
             const identificador =
                 rendaFixa
                     ? nome
                     : ticker || nome;
-
-
-            // =================================================
-            // ÍCONE DO INVESTIMENTO
-            // =================================================
-
-            const icone =
-                obterIconeCategoria(
-                    categoriaAtual
-                );
 
 
             // =================================================
@@ -2262,25 +2462,25 @@ function renderizarInvestimentos() {
 
                     <div class="investment-asset">
 
-                        <div class="investment-asset-icon">
-
-                            <i class="fa-solid ${icone}"></i>
-
-                        </div>
+                        ${renderizarLogoAtivo(
+                            investimento,
+                            categoriaAtual,
+                            nome
+                        )}
 
 
                         <div class="investment-asset-info">
 
                             <strong>
                                 ${escaparHTML(
-                identificador
-            )}
+                                    identificador
+                                )}
                             </strong>
 
                             <span>
                                 ${escaparHTML(
-                nome
-            )}
+                                    nome
+                                )}
                             </span>
 
                         </div>
@@ -2295,8 +2495,8 @@ function renderizarInvestimentos() {
                     <span class="investment-type">
 
                         ${escaparHTML(
-                tipo
-            )}
+                            tipo
+                        )}
 
                     </span>
 
@@ -2313,8 +2513,8 @@ function renderizarInvestimentos() {
                 <td>
 
                     ${formatarMoeda(
-                precoMedio
-            )}
+                        precoMedio
+                    )}
 
                 </td>
 
@@ -2322,8 +2522,8 @@ function renderizarInvestimentos() {
                 <td>
 
                     ${formatarMoeda(
-                precoAtual
-            )}
+                        precoAtual
+                    )}
 
                 </td>
 
@@ -2333,8 +2533,8 @@ function renderizarInvestimentos() {
                     <strong>
 
                         ${formatarMoeda(
-                valorAtual
-            )}
+                            valorAtual
+                        )}
 
                     </strong>
 
@@ -3558,26 +3758,26 @@ function escaparHTML(valor) {
     return String(
         valor || ""
     )
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-        .replace(
-            /</g,
-            "&lt;"
-        )
-        .replace(
-            />/g,
-            "&gt;"
-        )
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-        .replace(
-            /'/g,
-            "&#039;"
-        );
+    .replace(
+        /&/g,
+        "&amp;"
+    )
+    .replace(
+        /</g,
+        "&lt;"
+    )
+    .replace(
+        />/g,
+        "&gt;"
+    )
+    .replace(
+        /"/g,
+        "&quot;"
+    )
+    .replace(
+        /'/g,
+        "&#039;"
+    );
 
 }
 
@@ -3844,16 +4044,39 @@ function renderizarSugestoes(
                         );
 
 
-                    const icone =
-                        escaparHTML(
-                            ativo.ticker
-                                ?.substring(
-                                    0,
-                                    3
-                                )
-                                .toUpperCase()
+                    const categoriaAtivo =
+                        ativo.categoria ||
+                        ativo.tipo ||
+                        "Ações";
+
+                    const logo =
+                        obterLogoAtivo(
+                            ativo,
+                            // O autocomplete pesquisa ativos negociados;
+                            // a logo da BRAPI funciona para ações, FIIs, ETFs e BDRs.
+                            "Ações"
                         );
 
+                    const iniciais =
+                        escaparHTML(
+                            obterIniciaisAtivo(
+                                ativo,
+                                ativo.nome
+                            )
+                        );
+
+                    const visualLogo = logo
+                        ? `
+                            <img
+                                src="${escaparHTML(logo)}"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            >
+                            <span style="display:none">${iniciais}</span>
+                        `
+                        : `<span>${iniciais}</span>`;
 
                     return `
 
@@ -3864,9 +4087,9 @@ function renderizarSugestoes(
                         >
 
                             <div
-                                class="ticker-suggestion-icon"
+                                class="ticker-suggestion-icon ticker-suggestion-logo"
                             >
-                                ${icone}
+                                ${visualLogo}
                             </div>
 
 
@@ -3926,7 +4149,7 @@ function obterTipoAutocomplete(
             ativo.subType ||
             ""
         )
-            .toLowerCase();
+        .toLowerCase();
 
 
     if (

@@ -1971,3 +1971,109 @@
         flex-basis: 28px;
     }
 }
+
+
+/* =========================================================
+   LOGOS DOS ATIVOS — ESTILO FINTRACK / INVESTIDOR10
+   ========================================================= */
+
+.investment-logo-wrap {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    color: #172033;
+    border: 1px solid rgba(255, 255, 255, .10);
+}
+
+.investment-logo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    padding: 7px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+.investment-logo-initials {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+    background: rgba(0, 210, 106, .10);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+.investment-logo-wrap .investment-logo-initials {
+    display: none;
+}
+
+.investment-logo-wrap.logo-error .investment-logo-initials {
+    display: flex;
+}
+
+.investment-logo-fallback-only {
+    background: rgba(0, 210, 106, .10);
+}
+
+.investment-logo-fallback-only > i {
+    color: var(--green);
+    font-size: 13px;
+}
+
+.investment-logo-fallback-only .investment-logo-initials {
+    display: none;
+}
+
+/* Logos no autocomplete */
+.ticker-suggestion-logo {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    color: #172033;
+}
+
+.ticker-suggestion-logo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    padding: 5px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+.ticker-suggestion-logo > span {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--green);
+    background: rgba(0, 210, 106, .10);
+}
+
+.ticker-suggestion-logo img + span {
+    display: none;
+}
+
+.ticker-suggestions-loading,
+.ticker-suggestions-empty {
+    padding: 13px;
+    color: var(--text-muted);
+    font-size: 10px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+
+    .investment-logo {
+        padding: 6px;
+    }
+
+}
