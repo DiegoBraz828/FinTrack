@@ -2077,3 +2077,95 @@
     }
 
 }
+
+
+/* =========================================================
+   BOTÃO ADICIONAR INVESTIMENTO — CABEÇALHO
+========================================================= */
+
+.investment-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.btn-add-investment-header {
+    height: 38px;
+    min-width: 38px;
+    padding: 0 14px;
+    border: 1px solid rgba(0, 210, 106, 0.28);
+    border-radius: 9px;
+    background: rgba(0, 210, 106, 0.10);
+    color: #00d26a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.btn-add-investment-header i {
+    font-size: 12px;
+}
+
+.btn-add-investment-header:hover {
+    background: rgba(0, 210, 106, 0.18);
+    border-color: rgba(0, 210, 106, 0.45);
+    transform: translateY(-1px);
+}
+
+.btn-add-investment-header:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 700px) {
+    .btn-add-investment-header {
+        width: 38px;
+        min-width: 38px;
+        padding: 0;
+    }
+
+    .btn-add-investment-header span {
+        display: none;
+    }
+
+    .investment-header-actions {
+        gap: 6px;
+    }
+}
+
+
+/* =========================================================
+   FLUXO DE ADIÇÃO / INVESTIMENTOS INTERNACIONAIS
+   ========================================================= */
+.investment-add-step{animation:investmentStepIn .22s ease both}
+@keyframes investmentStepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.investment-step-head{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+.investment-step-number{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,210,106,.12);color:var(--green);font-weight:700;font-size:12px}
+.investment-step-head strong{display:block;color:var(--white);font-size:14px}
+.investment-step-head small{display:block;color:var(--text-muted);font-size:11px;margin-top:3px}
+.investment-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:52vh;overflow:auto;padding-right:2px}
+.investment-category-card{border:1px solid var(--border);background:rgba(255,255,255,.025);border-radius:12px;padding:13px;text-align:left;cursor:pointer;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;transition:.18s ease;color:var(--white)}
+.investment-category-card:hover{border-color:rgba(0,210,106,.45);transform:translateY(-1px);background:rgba(0,210,106,.06)}
+.investment-category-card .investment-category-icon{grid-row:1/3;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(0,210,106,.10);color:var(--green);font-size:13px}
+.investment-category-card strong{font-size:12px;align-self:end}
+.investment-category-card small{font-size:9px;color:var(--text-muted);margin-top:3px}
+.investment-add-form{display:none}
+.investment-form-stepbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.02)}
+.investment-form-stepbar>div{flex:1}.investment-form-stepbar span{display:block;color:var(--text-muted);font-size:9px}.investment-form-stepbar strong{font-size:12px;color:var(--white)}
+.investment-back-button,.investment-change-button{border:0;background:transparent;color:var(--text-muted);font:inherit;font-size:10px;cursor:pointer}.investment-change-button{color:var(--green);font-weight:600}
+.investment-subtype-panel{margin:0 0 13px;padding:11px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.018)}
+.investment-subtype-panel>label{display:block;color:var(--text-secondary);font-size:10px;margin-bottom:6px}.investment-subtype-panel small{display:block;color:var(--text-muted);font-size:9px;margin-top:7px}
+.investment-common-fields textarea{width:100%;resize:vertical;box-sizing:border-box;background:var(--input-bg,rgba(255,255,255,.035));border:1px solid var(--border);border-radius:8px;color:var(--white);padding:9px;font:inherit;font-size:11px}
+.buy-investment{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(0,210,106,.25);background:rgba(0,210,106,.08);color:var(--green);border-radius:7px;padding:6px 8px;cursor:pointer;font-size:9px;font-weight:600;white-space:nowrap}.buy-investment:hover{background:rgba(0,210,106,.15)}
+.investment-variation{white-space:nowrap}
+.investment-category-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.investment-category-summary{margin-left:auto;display:flex;gap:16px;align-items:center}.investment-category-summary span{font-size:10px;color:var(--text-muted)}.investment-category-summary strong{color:var(--white);font-size:11px}
+@media(max-width:700px){.investment-category-grid{grid-template-columns:1fr}.investment-form-stepbar{align-items:flex-start}.investment-category-summary{display:none}.buy-investment span{display:none}.buy-investment{padding:6px 7px}}
+
+.investment-category-toggle{width:28px;height:28px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.025);color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.investment-category-toggle:hover{color:var(--green);border-color:rgba(0,210,106,.35)}.investment-category-toggle.collapsed{background:rgba(0,210,106,.06);color:var(--green)}

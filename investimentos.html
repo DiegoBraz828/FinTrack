@@ -299,8 +299,10 @@
                                     <th>Quantidade</th>
                                     <th>Preço médio</th>
                                     <th>Preço atual</th>
-                                    <th>Valor atual</th>
+                                    <th>Variação</th>
                                     <th>Rentabilidade</th>
+                                    <th>Saldo</th>
+                                    <th>% atual</th>
                                     <th></th>
                                 </tr>
                             </thead>
@@ -355,25 +357,129 @@
                     possui.</p>
             </div>
 
-            <form id="formInvestimento" autocomplete="off">
+<div id="etapaCategoriaInvestimento" class="investment-add-step">
+    <div class="investment-step-head">
+        <span class="investment-step-number">1</span>
+        <div>
+            <strong>O que você deseja adicionar?</strong>
+            <small>Escolha o tipo do investimento para abrir os campos corretos.</small>
+        </div>
+    </div>
+    <div class="investment-category-grid" id="investmentCategoryGrid">
+        <button type="button" class="investment-category-card" data-categoria="Ações"><span class="investment-category-icon"><i class="fa-solid fa-chart-line"></i></span><strong>Ações</strong><small>Ações da B3</small></button>
+        <button type="button" class="investment-category-card" data-categoria="FIIs"><span class="investment-category-icon"><i class="fa-solid fa-building"></i></span><strong>FIIs</strong><small>Fundos imobiliários</small></button>
+        <button type="button" class="investment-category-card" data-categoria="ETFs"><span class="investment-category-icon"><i class="fa-solid fa-chart-pie"></i></span><strong>ETFs</strong><small>Fundos de índice</small></button>
+        <button type="button" class="investment-category-card" data-categoria="BDRs"><span class="investment-category-icon"><i class="fa-solid fa-globe"></i></span><strong>BDRs</strong><small>Ativos internacionais na B3</small></button>
+        <button type="button" class="investment-category-card" data-categoria="Stocks"><span class="investment-category-icon"><i class="fa-solid fa-dollar-sign"></i></span><strong>Stocks</strong><small>Ações dos EUA e exterior</small></button>
+        <button type="button" class="investment-category-card" data-categoria="ETFs Internacionais"><span class="investment-category-icon"><i class="fa-solid fa-earth-americas"></i></span><strong>ETFs Internacionais</strong><small>ETFs negociados no exterior</small></button>
+        <button type="button" class="investment-category-card" data-categoria="REITs"><span class="investment-category-icon"><i class="fa-solid fa-building-columns"></i></span><strong>REITs</strong><small>Imóveis no exterior</small></button>
+        <button type="button" class="investment-category-card" data-categoria="Fundos em Dólar"><span class="investment-category-icon"><i class="fa-solid fa-sack-dollar"></i></span><strong>Fundos em Dólar</strong><small>Fundos e ativos em USD</small></button>
+        <button type="button" class="investment-category-card" data-categoria="Renda Fixa"><span class="investment-category-icon"><i class="fa-solid fa-shield-halved"></i></span><strong>Renda Fixa</strong><small>CDB, LCI, LCA e outros</small></button>
+        <button type="button" class="investment-category-card" data-categoria="Tesouro Direto"><span class="investment-category-icon"><i class="fa-solid fa-landmark"></i></span><strong>Tesouro Direto</strong><small>Selic, IPCA+, Prefixado</small></button>
+        <button type="button" class="investment-category-card" data-categoria="Criptomoedas"><span class="investment-category-icon"><i class="fa-brands fa-bitcoin"></i></span><strong>Cripto</strong><small>Bitcoin e outros ativos</small></button>
+        <button type="button" class="investment-category-card" data-categoria="Fundos"><span class="investment-category-icon"><i class="fa-solid fa-layer-group"></i></span><strong>Fundos</strong><small>Outros fundos</small></button>
+    </div>
+</div>
 
-                <div class="form-group">
-                    <label for="categoriaInvestimento">Categoria do investimento</label>
-                    <select id="categoriaInvestimento">
-                        <option value="Ações">Ações</option>
-                        <option value="FIIs">FIIs</option>
-                        <option value="ETFs">ETFs</option>
-                        <option value="Tesouro Direto">Tesouro Direto</option>
-                        <option value="CDB">CDB</option>
-                        <option value="LCI/LCA">LCI/LCA</option>
-                        <option value="Renda Fixa">Renda Fixa</option>
-                        <option value="Criptomoedas">Criptomoedas</option>
-                        <option value="Fundos">Fundos</option>
-                        <option value="Outros">Outros</option>
-                    </select>
-                    <small id="categoriaAjuda">Escolha a categoria para mostrar os campos adequados ao
-                        investimento.</small>
-                </div>
+<form id="formInvestimento" autocomplete="off" class="investment-add-form">
+    <div class="investment-form-stepbar">
+        <button type="button" id="voltarCategoriaInvestimento" class="investment-back-button"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+        <div><span>Tipo selecionado</span><strong id="categoriaSelecionadaLabel">Ações</strong></div>
+        <button type="button" id="trocarCategoriaInvestimento" class="investment-change-button">Trocar</button>
+    </div>
+
+    <div class="form-group category-select-hidden" aria-hidden="true">
+        <label for="categoriaInvestimento">Categoria</label>
+        <select id="categoriaInvestimento">
+            <option value="Ações">Ações</option><option value="FIIs">FIIs</option><option value="ETFs">ETFs</option>
+            <option value="BDRs">BDRs</option><option value="Stocks">Stocks</option><option value="ETFs Internacionais">ETFs Internacionais</option><option value="REITs">REITs</option><option value="Fundos em Dólar">Fundos em Dólar</option><option value="Tesouro Direto">Tesouro Direto</option><option value="CDB">CDB</option>
+            <option value="LCI/LCA">LCI/LCA</option><option value="Renda Fixa">Renda Fixa</option><option value="Criptomoedas">Criptomoedas</option>
+            <option value="Fundos">Fundos</option><option value="Outros">Outros</option>
+        </select>
+    </div>
+
+    <div id="subtipoMercadoFields" class="investment-subtype-panel" style="display:none;">
+        <label for="tipoAtivo">Tipo do ativo</label>
+        <select id="tipoAtivo">
+            <option value="auto">Automático</option><option value="acao">Ação</option><option value="fii">FII</option>
+            <option value="etf">ETF</option><option value="bdr">BDR</option><option value="unit">Unit</option>
+            <option value="fi-infra">FI-Infra</option><option value="fi-agro">FI-Agro</option><option value="fip">FIP</option><option value="fidc">FIDC</option>
+        </select>
+        <small id="tipoAjuda">O tipo pode ser ajustado manualmente quando necessário.</small>
+    </div>
+
+    <div id="tipoRendaFixaGroup" class="investment-subtype-panel" style="display:none;">
+        <label for="tipoRendaFixa">Tipo de renda fixa</label>
+        <select id="tipoRendaFixa">
+            <option value="CDB">CDB</option><option value="LCI/LCA">LCI / LCA</option><option value="CRI/CRA">CRI / CRA</option>
+            <option value="Debênture">Debênture</option><option value="Conta remunerada">Conta remunerada</option><option value="Poupança">Poupança</option><option value="Outro">Outro</option>
+        </select>
+    </div>
+
+    <div id="tipoTesouroGroup" class="investment-subtype-panel" style="display:none;">
+        <label for="tipoTesouro">Título do Tesouro Direto</label>
+        <select id="tipoTesouro">
+            <option value="Selic">Tesouro Selic</option><option value="IPCA+">Tesouro IPCA+</option><option value="Prefixado">Tesouro Prefixado</option>
+            <option value="Renda+">Tesouro RendA+</option><option value="Educa+">Tesouro Educa+</option>
+        </select>
+    </div>
+
+    <div id="tesouroQuantidadeGroup" class="investment-subtype-panel" style="display:none;">
+        <div class="form-row">
+            <div class="form-group compact-group">
+                <label for="quantidadeTesouro">Quantidade de títulos</label>
+                <input type="number" id="quantidadeTesouro" min="0.01" step="0.01" value="0.01" placeholder="Ex.: 0,10">
+            </div>
+            <div class="form-group compact-group">
+                <label for="puCompraTesouro">PU / preço na compra</label>
+                <input type="number" id="puCompraTesouro" min="0.000001" step="0.000001" placeholder="Ex.: 820,00">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group compact-group">
+                <label for="puAtualTesouro">PU / valor atual por título</label>
+                <input type="number" id="puAtualTesouro" min="0.000001" step="0.000001" placeholder="Ex.: 850,00">
+            </div>
+            <div class="form-group compact-group">
+                <label for="taxaTesouro">Taxa contratada (% a.a.)</label>
+                <input type="number" id="taxaTesouro" step="0.0001" placeholder="Ex.: 6,50">
+            </div>
+        </div>
+        <small>O Tesouro Direto trabalha com múltiplos de 0,01 título. O FinTrack valida essa regra no cadastro.</small>
+    </div>
+
+    <div id="mercadoInternacionalGroup" class="investment-subtype-panel" style="display:none;">
+        <div class="form-row">
+            <div class="form-group compact-group">
+                <label for="moedaInvestimento">Moeda</label>
+                <select id="moedaInvestimento">
+                    <option value="USD">Dólar (USD)</option>
+                    <option value="EUR">Euro (EUR)</option>
+                </select>
+            </div>
+            <div class="form-group compact-group">
+                <label for="precoCompraMoeda">Preço médio em moeda</label>
+                <input type="number" id="precoCompraMoeda" min="0.000001" step="0.000001" placeholder="Ex.: 180,50">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group compact-group">
+                <label for="precoAtualMoeda">Preço atual em moeda</label>
+                <input type="number" id="precoAtualMoeda" min="0" step="0.000001" placeholder="Ex.: 190,20">
+            </div>
+            <div class="form-group compact-group">
+                <label for="cambioCompra">Câmbio na compra</label>
+                <input type="number" id="cambioCompra" min="0.000001" step="0.000001" placeholder="Ex.: 5,40">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group compact-group">
+                <label for="cambioAtual">Câmbio atual</label>
+                <input type="number" id="cambioAtual" min="0.000001" step="0.000001" placeholder="Ex.: 5,35">
+            </div>
+        </div>
+        <small>O FinTrack converte automaticamente o preço em USD/EUR para reais usando o câmbio informado.</small>
+    </div>
 
                 <div class="form-group market-only-field" id="tickerGroup">
                     <label for="ticker">Código ou nome do ativo</label>
@@ -400,27 +506,6 @@
                     </small>
                 </div>
 
-                <div class="form-group market-only-field" id="tipoGroup">
-                    <label for="tipoAtivo">Tipo de ativo</label>
-
-                    <select id="tipoAtivo">
-                        <option value="auto">Automático</option>
-                        <option value="acao">Ação</option>
-                        <option value="fii">FII</option>
-                        <option value="etf">ETF</option>
-                        <option value="bdr">BDR</option>
-                        <option value="unit">Unit</option>
-                        <option value="fi-infra">FI-Infra</option>
-                        <option value="fi-agro">FI-Agro</option>
-                        <option value="fip">FIP</option>
-                        <option value="fidc">FIDC</option>
-                    </select>
-
-                    <small id="tipoAjuda">
-                        O tipo pode ser ajustado manualmente quando necessário.
-                    </small>
-                </div>
-
                 <div id="rendaFixaFields" class="investment-extra-fields" style="display:none;">
                     <div class="form-row">
                         <div class="form-group compact-group">
@@ -441,6 +526,8 @@
                                 <option value="Selic">Selic</option>
                                 <option value="IPCA">IPCA</option>
                                 <option value="Prefixado">Prefixado</option>
+                                <option value="Renda+">Renda+</option>
+                                <option value="Educa+">Educa+</option>
                                 <option value="IGP-M">IGP-M</option>
                                 <option value="TR">TR</option>
                                 <option value="Outro">Outro</option>
@@ -487,6 +574,22 @@
                             </select>
                         </div>
                     </div>
+                </div>
+
+                <div class="form-row investment-common-fields">
+                    <div class="form-group compact-group">
+                        <label for="dataCompra">Data da compra / aplicação</label>
+                        <input type="date" id="dataCompra">
+                    </div>
+                    <div class="form-group compact-group">
+                        <label for="percentualIdeal">% ideal da carteira</label>
+                        <input type="number" id="percentualIdeal" min="0" max="100" step="0.01" placeholder="Ex.: 10">
+                    </div>
+                </div>
+
+                <div class="form-group investment-common-fields">
+                    <label for="observacaoInvestimento">Observação</label>
+                    <textarea id="observacaoInvestimento" rows="2" placeholder="Opcional"></textarea>
                 </div>
 
                 <div class="form-row market-only-field" id="marketFields">

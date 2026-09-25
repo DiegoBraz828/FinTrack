@@ -120,7 +120,7 @@ function formatarQuantidade(valor) {
         "pt-BR",
         {
             minimumFractionDigits: 0,
-            maximumFractionDigits: 6
+            maximumFractionDigits: 8
         }
     );
 }
@@ -913,10 +913,12 @@ async function buscarInvestimentos() {
 // ============================================================
 
 const CATEGORIAS_MERCADO = new Set([
-    "Ações",
-    "FIIs",
-    "ETFs",
-    "Criptomoedas"
+    "Ações", "FIIs", "ETFs", "BDRs", "Criptomoedas",
+    "Stocks", "ETFs Internacionais", "REITs", "Fundos em Dólar"
+]);
+
+const CATEGORIAS_BRAPI = new Set([
+    "Ações", "FIIs", "ETFs", "BDRs", "Criptomoedas"
 ]);
 
 const CATEGORIAS_RENDA_FIXA = new Set([
@@ -945,6 +947,14 @@ function normalizarCategoria(item) {
         etfs: "ETFs",
         bdr: "BDRs",
         bdrs: "BDRs",
+        stock: "Stocks",
+        stocks: "Stocks",
+        "etf internacional": "ETFs Internacionais",
+        "etfs internacionais": "ETFs Internacionais",
+        reit: "REITs",
+        reits: "REITs",
+        "fundo em dólar": "Fundos em Dólar",
+        "fundos em dólar": "Fundos em Dólar",
         criptomoeda: "Criptomoedas",
         criptomoedas: "Criptomoedas",
         cripto: "Criptomoedas",
@@ -1041,38 +1051,55 @@ function atualizarCamposPorCategoria() {
     const categoria = document.getElementById("categoriaInvestimento")?.value || "Ações";
     const rendaFixa = document.getElementById("rendaFixaFields");
     const tickerGroup = document.getElementById("tickerGroup");
-    const tipoGroup = document.getElementById("tipoGroup");
     const marketFields = document.getElementById("marketFields");
+    const tipoMercado = document.getElementById("subtipoMercadoFields");
+    const tipoRenda = document.getElementById("tipoRendaFixaGroup");
+    const tipoTesouro = document.getElementById("tipoTesouroGroup");
+    const tesouroQtd = document.getElementById("tesouroQuantidadeGroup");
+    const internacional = document.getElementById("mercadoInternacionalGroup");
     const ticker = document.getElementById("ticker");
     const quantidade = document.getElementById("quantidade");
     const subtitulo = document.getElementById("subtituloModalInvestimento");
 
-    const ehMercado = CATEGORIAS_MERCADO.has(categoria);
+    const ehTesouro = categoria === "Tesouro Direto";
+    const ehRenda = ["Renda Fixa", "CDB", "LCI/LCA", "Fundos"].includes(categoria);
+    const ehMercado = CATEGORIAS_MERCADO.has(categoria) && !ehTesouro;
+    const ehInternacional = ["Stocks", "ETFs Internacionais", "REITs", "Fundos em Dólar"].includes(categoria);
 
-    if (rendaFixa) rendaFixa.style.display = ehMercado ? "none" : "block";
-    if (tickerGroup) tickerGroup.style.display = ehMercado ? "block" : "none";
-    if (tipoGroup) tipoGroup.style.display = ehMercado ? "block" : "none";
+    if (rendaFixa) rendaFixa.style.display = ehRenda ? "block" : "none";
+    if (tickerGroup) tickerGroup.style.display = (ehMercado || ehTesouro) ? "block" : "none";
+    if (tipoMercado) tipoMercado.style.display = ehMercado ? "block" : "none";
+    if (tipoRenda) tipoRenda.style.display = ehRenda ? "block" : "none";
+    if (tipoTesouro) tipoTesouro.style.display = ehTesouro ? "block" : "none";
+    if (tesouroQtd) tesouroQtd.style.display = ehTesouro ? "block" : "none";
+    if (internacional) internacional.style.display = ehInternacional ? "block" : "none";
     if (marketFields) marketFields.style.display = ehMercado ? "grid" : "none";
 
     if (ticker) {
-        ticker.required = ehMercado;
-        if (!ehMercado) ticker.value = "";
+        ticker.required = ehMercado || ehInternacional;
+        if (!ehMercado && !ehInternacional && !ehTesouro) ticker.value = "";
+        ticker.placeholder = ehInternacional ? "Ticker ou nome do ativo/fundo no exterior" : "Digite o ticker ou nome do ativo";
+    }
+    if (quantidade) {
+        quantidade.required = ehMercado || ehInternacional;
+        quantidade.min = "0.00000001";
+        quantidade.step = "0.00000001";
+        if (!ehMercado && !ehInternacional) quantidade.value = "1";
     }
 
-    if (quantidade) {
-        quantidade.required = ehMercado;
-        if (!ehMercado) quantidade.value = "1";
-    }
+    const label = document.getElementById("categoriaSelecionadaLabel");
+    if (label) label.textContent = categoria;
 
     if (subtitulo) {
-        subtitulo.textContent = ehMercado
-            ? "Pesquise o ativo, confira a cotação e informe quantas cotas você possui."
-            : "Cadastre sua aplicação de renda fixa sem precisar de cotação de bolsa.";
+        if (ehTesouro) subtitulo.textContent = "Informe o tipo de título, a quantidade, o PU e a taxa contratada.";
+        else if (ehInternacional) subtitulo.textContent = "Cadastre o ativo no exterior usando a moeda e o câmbio da sua operação.";
+        else if (ehRenda) subtitulo.textContent = "Cadastre sua aplicação de renda fixa sem precisar de cotação de bolsa.";
+        else subtitulo.textContent = "Pesquise o ativo, confira a cotação e informe quantas cotas você possui.";
     }
 
     const preview = document.getElementById("quotePreview");
-    if (preview && !ehMercado) {
-        preview.innerHTML = '<div class="quote-loading"><i class="fa-solid fa-shield-halved"></i> Preencha os dados da aplicação.</div>';
+    if (preview && (ehRenda || ehTesouro || ehInternacional)) {
+        preview.innerHTML = `<div class="quote-loading"><i class="fa-solid ${ehInternacional ? "fa-dollar-sign" : ehTesouro ? "fa-landmark" : "fa-shield-halved"}"></i> Preencha os dados da aplicação.</div>`;
     }
 }
 
@@ -1120,6 +1147,10 @@ function categoriaParaGrafico(itemOuCategoria) {
     if (categoria === "Tesouro Direto") return "Tesouro Direto";
     if (["CDB", "LCI/LCA", "Renda Fixa"].includes(categoria)) return "Renda Fixa";
     if (categoria === "Criptomoedas") return "Criptomoedas";
+    if (categoria === "Stocks") return "Stocks";
+    if (categoria === "ETFs Internacionais") return "ETFs Internacionais";
+    if (categoria === "REITs") return "REITs";
+    if (categoria === "Fundos em Dólar") return "Fundos em Dólar";
     if (categoria === "Fundos") return "Fundos";
     return "Outros";
 }
@@ -1543,18 +1574,20 @@ function configurarGraficos() {
 
 async function salvarInvestimento(evento) {
     evento.preventDefault();
-
     const user = await obterUsuario();
     if (!user) return;
 
     const categoria = document.getElementById("categoriaInvestimento")?.value || "Ações";
-    const tipoInput = document.getElementById("tipoAtivo");
-    const tickerInput = document.getElementById("ticker");
-    const quantidadeInput = document.getElementById("quantidade");
-    const precoCompraEdicao = document.getElementById("precoCompraEdicao");
     const botao = document.getElementById("salvarInvestimento");
     const modoEdicao = Boolean(modoEdicaoInvestimentoId);
-    const ehMercado = CATEGORIAS_MERCADO.has(categoria);
+    const tickerInput = document.getElementById("ticker");
+    const tickerDigitado = tickerInput?.value?.trim()?.toUpperCase() || "";
+    const quantidadeInput = document.getElementById("quantidade");
+    const quantidade = Number(quantidadeInput?.value);
+    const dataCompra = document.getElementById("dataCompra")?.value || null;
+    const percentualIdeal = Number(document.getElementById("percentualIdeal")?.value);
+    const observacao = document.getElementById("observacaoInvestimento")?.value?.trim() || null;
+    const ideal = Number.isFinite(percentualIdeal) ? percentualIdeal : null;
 
     if (botao) {
         botao.disabled = true;
@@ -1562,12 +1595,65 @@ async function salvarInvestimento(evento) {
     }
 
     try {
-        // ====================================================
-        // RENDA FIXA / TESOURO / FUNDOS / OUTROS
-        // ====================================================
-        if (!ehMercado) {
-            const nome = document.getElementById("nomeInvestimento")?.value?.trim() || "";
+        // ==================== TESOURO DIRETO ====================
+        if (categoria === "Tesouro Direto") {
+            const nome = document.getElementById("nomeInvestimento")?.value?.trim() || `Tesouro ${document.getElementById("tipoTesouro")?.value || "Direto"}`;
+            const tipoTesouro = document.getElementById("tipoTesouro")?.value || "Selic";
+            const qtd = Number(document.getElementById("quantidadeTesouro")?.value);
+            const puCompra = Number(document.getElementById("puCompraTesouro")?.value);
+            const puAtual = Number(document.getElementById("puAtualTesouro")?.value);
+            const taxaTesouro = Number(document.getElementById("taxaTesouro")?.value);
+            const vencimento = document.getElementById("vencimento")?.value || null;
+
+            if (!Number.isFinite(qtd) || qtd <= 0) throw new Error("Informe uma quantidade válida de títulos.");
+            const centesimos = Math.round(qtd * 100);
+            if (Math.abs(qtd * 100 - centesimos) > 1e-8) throw new Error("No Tesouro Direto, a quantidade deve ser múltipla de 0,01 título.");
+            if (!Number.isFinite(puCompra) || puCompra <= 0) throw new Error("Informe o PU/preço de compra.");
+            if (!Number.isFinite(puAtual) || puAtual <= 0) throw new Error("Informe o PU/valor atual.");
+
+            const dados = {
+                nome,
+                ticker: `TD-${tipoTesouro.toUpperCase().replace(/[^A-Z0-9]+/g, "-")}`,
+                tipo: "tesouro",
+                subcategoria: tipoTesouro,
+                categoria,
+                quantidade: qtd,
+                preco_compra: puCompra,
+                preco_medio: puCompra,
+                preco_atual: puAtual,
+                valor_investido: puCompra * qtd,
+                valor_aplicado: puCompra * qtd,
+                valor_atual_renda_fixa: puAtual * qtd,
+                taxa_tesouro: Number.isFinite(taxaTesouro) ? taxaTesouro : null,
+                tipo_tesouro: tipoTesouro,
+                vencimento,
+                data_compra: dataCompra,
+                percentual_ideal: ideal,
+                observacao
+            };
+
+            if (modoEdicao) {
+                const existente = investimentos.find(i => String(i.id) === String(modoEdicaoInvestimentoId));
+                if (!existente) throw new Error("Investimento não encontrado.");
+                const { error } = await db.from("investimentos").update(dados).eq("id", existente.id).eq("user_id", user.id);
+                if (error) throw new Error(error.message);
+            } else {
+                const { error } = await db.from("investimentos").insert({ user_id: user.id, ...dados });
+                if (error) throw new Error(error.message);
+            }
+
+            await carregarInvestimentos();
+            fecharModalInvestimento();
+            mostrarMensagem("Tesouro salvo!", `${nome} foi salvo com ${formatarQuantidade(qtd)} título(s).`, "success");
+            return;
+        }
+
+        // ==================== RENDA FIXA ====================
+        const ehRenda = ["Renda Fixa", "CDB", "LCI/LCA", "Fundos"].includes(categoria);
+        if (ehRenda) {
+            const nome = document.getElementById("nomeInvestimento")?.value?.trim() || "Investimento de renda fixa";
             const emissor = document.getElementById("emissor")?.value?.trim() || null;
+            const tipoRenda = document.getElementById("tipoRendaFixa")?.value || categoria;
             const indexador = document.getElementById("indexador")?.value || null;
             const rentabilidade = Number(document.getElementById("rentabilidadeInvestimento")?.value);
             const valorAplicado = Number(document.getElementById("valorAplicado")?.value);
@@ -1575,197 +1661,171 @@ async function salvarInvestimento(evento) {
             const vencimento = document.getElementById("vencimento")?.value || null;
             const liquidez = document.getElementById("liquidez")?.value || null;
 
-            if (!nome) throw new Error("Informe o nome do investimento.");
-            if (!Number.isFinite(valorAplicado) || valorAplicado <= 0) {
-                throw new Error("Informe um valor aplicado maior que zero.");
-            }
-            if (Number.isFinite(rentabilidade) && rentabilidade < 0) {
-                throw new Error("A rentabilidade não pode ser negativa.");
-            }
-
-            const valorAtual = Number.isFinite(valorAtualInformado) && valorAtualInformado >= 0
-                ? valorAtualInformado
-                : valorAplicado;
-
+            if (!Number.isFinite(valorAplicado) || valorAplicado <= 0) throw new Error("Informe um valor aplicado maior que zero.");
+            if (Number.isFinite(rentabilidade) && rentabilidade < 0) throw new Error("A rentabilidade não pode ser negativa.");
+            const valorAtual = Number.isFinite(valorAtualInformado) && valorAtualInformado >= 0 ? valorAtualInformado : valorAplicado;
             const dados = {
-                nome,
-                emissor,
-                indexador,
+                nome, emissor, indexador,
                 rentabilidade: Number.isFinite(rentabilidade) ? rentabilidade : null,
                 tipo_rentabilidade: indexador,
-                vencimento,
-                liquidez,
+                subcategoria: tipoRenda,
+                vencimento, liquidez,
                 valor_aplicado: valorAplicado,
                 valor_atual_renda_fixa: valorAtual,
                 categoria,
-                observacao: document.getElementById("observacaoInvestimento")?.value?.trim() || null
+                data_compra: dataCompra,
+                percentual_ideal: ideal,
+                observacao
             };
 
             if (modoEdicao) {
-                const existente = investimentos.find(item => String(item.id) === String(modoEdicaoInvestimentoId));
-                if (!existente) throw new Error("O investimento que você tentou editar não foi encontrado.");
-
-                const { error } = await db
-                    .from("investimentos")
-                    .update(dados)
-                    .eq("id", existente.id)
-                    .eq("user_id", user.id);
-
-                if (error) throw new Error(error.message || "Não foi possível editar o investimento.");
-
-                await carregarInvestimentos();
-                fecharModalInvestimento();
-                mostrarMensagem("Investimento atualizado!", `${nome} foi atualizado com sucesso.`, "success");
-                return;
+                const existente = investimentos.find(i => String(i.id) === String(modoEdicaoInvestimentoId));
+                if (!existente) throw new Error("Investimento não encontrado.");
+                const { error } = await db.from("investimentos").update(dados).eq("id", existente.id).eq("user_id", user.id);
+                if (error) throw new Error(error.message);
+            } else {
+                const registro = {
+                    user_id: user.id,
+                    ticker: gerarTickerInterno(),
+                    nome,
+                    tipo: tipoRenda.toLowerCase(),
+                    quantidade: 1,
+                    preco_compra: valorAplicado,
+                    preco_medio: valorAplicado,
+                    preco_atual: valorAtual,
+                    valor_investido: valorAplicado,
+                    ...dados
+                };
+                const { error } = await db.from("investimentos").insert(registro);
+                if (error) throw new Error(error.message);
             }
-
-            const registro = {
-                user_id: user.id,
-                ticker: gerarTickerInterno(),
-                nome,
-                tipo: categoria === "Tesouro Direto" ? "tesouro" : categoria.toLowerCase(),
-                quantidade: 1,
-                preco_compra: valorAplicado,
-                preco_atual: valorAtual,
-                valor_investido: valorAplicado,
-                ...dados
-            };
-
-            const { error } = await db.from("investimentos").insert(registro);
-            if (error) throw new Error(error.message || "Erro ao salvar o investimento.");
 
             await carregarInvestimentos();
             fecharModalInvestimento();
-            mostrarMensagem("Investimento adicionado!", `${nome} foi adicionado à sua carteira.`, "success");
+            mostrarMensagem("Investimento salvo!", `${nome} foi salvo com sucesso.`, "success");
             return;
         }
 
-        // ====================================================
-        // AÇÕES / FIIs / ETFs / CRIPTOMOEDAS
-        // ====================================================
-        const tickerDigitado = tickerInput?.value?.trim()?.toUpperCase() || "";
-        const quantidade = Number(quantidadeInput?.value);
+        // ==================== INTERNACIONAL ====================
+        const ehInternacional = ["Stocks", "ETFs Internacionais", "REITs", "Fundos em Dólar"].includes(categoria);
+        if (ehInternacional) {
+            if (!tickerDigitado) throw new Error("Informe o ticker ou nome do ativo internacional.");
+            if (!Number.isFinite(quantidade) || quantidade <= 0) throw new Error("Informe uma quantidade maior que zero.");
 
-        if (!tickerDigitado) {
-            throw new Error("Informe o código ou selecione um ativo da lista.");
-        }
-        if (!Number.isFinite(quantidade) || quantidade <= 0) {
-            throw new Error("Informe uma quantidade maior que zero.");
-        }
-
-        if (modoEdicao && precoCompraEdicao) {
-            const precoEdicao = Number(precoCompraEdicao.value);
-            if (!Number.isFinite(precoEdicao) || precoEdicao <= 0) {
-                throw new Error("Informe um preço de compra válido.");
+            const moeda = document.getElementById("moedaInvestimento")?.value || "USD";
+            const precoUsd = Number(document.getElementById("precoCompraMoeda")?.value);
+            const atualUsd = Number(document.getElementById("precoAtualMoeda")?.value);
+            const cambioCompra = Number(document.getElementById("cambioCompra")?.value);
+            const cambioAtual = Number(document.getElementById("cambioAtual")?.value);
+            if (![precoUsd, atualUsd, cambioCompra, cambioAtual].every(v => Number.isFinite(v) && v > 0)) {
+                throw new Error("Preencha preço médio, preço atual e os dois câmbios.");
             }
+
+            const nome = tickerDigitado;
+            const precoBrl = precoUsd * cambioCompra;
+            const atualBrl = atualUsd * cambioAtual;
+            const dados = {
+                ticker: tickerDigitado,
+                nome,
+                tipo: categoria.toLowerCase(),
+                categoria,
+                quantidade,
+                moeda,
+                preco_compra_usd: precoUsd,
+                preco_atual_usd: atualUsd,
+                cambio_compra: cambioCompra,
+                cambio_atual: cambioAtual,
+                preco_compra: precoBrl,
+                preco_medio: precoBrl,
+                preco_atual: atualBrl,
+                valor_investido: precoBrl * quantidade,
+                valor_aplicado_usd: precoUsd * quantidade,
+                valor_atual_usd: atualUsd * quantidade,
+                data_compra: dataCompra,
+                percentual_ideal: ideal,
+                observacao
+            };
+
+            if (modoEdicao) {
+                const existente = investimentos.find(i => String(i.id) === String(modoEdicaoInvestimentoId));
+                if (!existente) throw new Error("Investimento não encontrado.");
+                const { error } = await db.from("investimentos").update(dados).eq("id", existente.id).eq("user_id", user.id);
+                if (error) throw new Error(error.message);
+            } else {
+                const existente = investimentos.find(i => normalizarCategoria(i) === categoria && String(i.ticker || "").trim().toUpperCase() === tickerDigitado);
+                if (existente) {
+                    const qtdAntiga = Number(existente.quantidade) || 0;
+                    const pmAntigo = Number(existente.preco_compra) || 0;
+                    const novaQtd = qtdAntiga + quantidade;
+                    const novoPM = ((qtdAntiga * pmAntigo) + (quantidade * precoBrl)) / novaQtd;
+                    const { error } = await db.from("investimentos").update({
+                        quantidade: novaQtd, preco_compra: novoPM, preco_medio: novoPM,
+                        preco_atual: atualBrl, valor_investido: novoPM * novaQtd,
+                        preco_compra_usd: novoPM / cambioCompra, preco_atual_usd: atualUsd,
+                        cambio_compra: cambioCompra, cambio_atual: cambioAtual,
+                        valor_aplicado_usd: (precoUsd * quantidade) + (Number(existente.valor_aplicado_usd) || 0),
+                        valor_atual_usd: atualUsd * novaQtd, percentual_ideal: ideal, data_compra: dataCompra, observacao
+                    }).eq("id", existente.id).eq("user_id", user.id);
+                    if (error) throw new Error(error.message);
+                } else {
+                    const { error } = await db.from("investimentos").insert({ user_id: user.id, ...dados });
+                    if (error) throw new Error(error.message);
+                }
+            }
+
+            await carregarInvestimentos();
+            fecharModalInvestimento();
+            mostrarMensagem("Investimento internacional salvo!", `${tickerDigitado} foi salvo em ${moeda}.`, "success");
+            return;
         }
+
+        // ==================== AÇÕES / FIIs / ETFs / BDRS / CRIPTO ====================
+        if (!tickerDigitado) throw new Error("Informe o código ou selecione um ativo da lista.");
+        if (!Number.isFinite(quantidade) || quantidade <= 0) throw new Error("Informe uma quantidade maior que zero.");
 
         let tickerFinal = tickerDigitado;
         let nomeFinal = tickerDigitado;
-        let tipo = tipoInput?.value || "outro";
-
-        if (ativoSelecionado?.ticker && !modoEdicao) {
-            tickerFinal = String(ativoSelecionado.ticker).trim().toUpperCase();
-            nomeFinal = ativoSelecionado.nome || tickerFinal;
-            tipo = ativoSelecionado.tipo || tipo;
-        }
-
+        let tipo = document.getElementById("tipoAtivo")?.value || categoria.toLowerCase();
         let cotacao = cotacoes[tickerFinal];
         if (!cotacao) cotacao = await buscarCotacao(tickerFinal);
-        if (!cotacao || !Number.isFinite(Number(cotacao.preco)) || Number(cotacao.preco) <= 0) {
-            throw new Error(`Não foi possível obter uma cotação válida para ${tickerFinal}.`);
-        }
-
+        if (!cotacao || !Number.isFinite(Number(cotacao.preco)) || Number(cotacao.preco) <= 0) throw new Error(`Não foi possível obter uma cotação válida para ${tickerFinal}.`);
         const precoAtual = Number(cotacao.preco);
         tickerFinal = String(cotacao.ticker || tickerFinal).trim().toUpperCase();
-        nomeFinal = cotacao.nome || nomeFinal || tickerFinal;
+        nomeFinal = cotacao.nome || tickerFinal;
         cotacoes[tickerFinal] = { ...cotacao, ticker: tickerFinal, preco: precoAtual };
 
         if (modoEdicao) {
-            const existente = investimentos.find(item => String(item.id) === String(modoEdicaoInvestimentoId));
-            if (!existente) throw new Error("O investimento que você tentou editar não foi encontrado.");
-
+            const existente = investimentos.find(i => String(i.id) === String(modoEdicaoInvestimentoId));
+            if (!existente) throw new Error("Investimento não encontrado.");
             const precoCompra = Number(precoCompraEdicao?.value);
-            const { error } = await db.from("investimentos").update({
-                quantidade,
-                preco_compra: precoCompra,
-                preco_medio: precoCompra,
-                preco_atual: precoAtual,
-                valor_investido: precoCompra * quantidade,
-                categoria,
-                tipo: tipoInput?.value || existente.tipo || tipo,
-                nome: existente.nome || nomeFinal
-            }).eq("id", existente.id).eq("user_id", user.id);
-
-            if (error) throw new Error(error.message || "Não foi possível editar o investimento.");
-            await carregarInvestimentos();
-            fecharModalInvestimento();
-            mostrarMensagem("Investimento atualizado!", `${tickerFinal} foi atualizado com sucesso.`, "success");
-            return;
+            if (!Number.isFinite(precoCompra) || precoCompra <= 0) throw new Error("Informe um preço médio válido.");
+            const { error } = await db.from("investimentos").update({ quantidade, preco_compra: precoCompra, preco_medio: precoCompra, preco_atual: precoAtual, valor_investido: precoCompra * quantidade, categoria, tipo, data_compra: dataCompra, percentual_ideal: ideal, observacao }).eq("id", existente.id).eq("user_id", user.id);
+            if (error) throw new Error(error.message);
+        } else {
+            const existente = investimentos.find(i => normalizarCategoria(i) === categoria && String(i.ticker || "").trim().toUpperCase() === tickerFinal);
+            if (existente) {
+                const antiga = Number(existente.quantidade) || 0;
+                const pmAntigo = Number(existente.preco_compra || existente.preco_medio) || 0;
+                const novaQtd = antiga + quantidade;
+                const novoPM = ((antiga * pmAntigo) + (quantidade * precoAtual)) / novaQtd;
+                const { error } = await db.from("investimentos").update({ quantidade: novaQtd, preco_compra: novoPM, preco_medio: novoPM, preco_atual: precoAtual, valor_investido: novoPM * novaQtd, data_compra: dataCompra || existente.data_compra, percentual_ideal: ideal ?? existente.percentual_ideal, observacao: observacao ?? existente.observacao }).eq("id", existente.id).eq("user_id", user.id);
+                if (error) throw new Error(error.message);
+            } else {
+                const { error } = await db.from("investimentos").insert({ user_id: user.id, ticker: tickerFinal, nome: nomeFinal, tipo, categoria, quantidade, preco_compra: precoAtual, preco_medio: precoAtual, preco_atual: precoAtual, valor_investido: precoAtual * quantidade, data_compra: dataCompra, percentual_ideal: ideal, observacao });
+                if (error) throw new Error(error.message);
+            }
         }
-
-        const existente = investimentos.find(item =>
-            normalizarCategoria(item) === categoria &&
-            String(item.ticker || "").trim().toUpperCase() === tickerFinal
-        );
-
-        if (existente) {
-            const quantidadeAntiga = Number(existente.quantidade) || 0;
-            const precoMedioAntigo = Number(existente.preco_compra || existente.preco_medio) || 0;
-            const novaQuantidade = quantidadeAntiga + quantidade;
-            const novoPrecoMedio = novaQuantidade > 0
-                ? ((quantidadeAntiga * precoMedioAntigo) + (quantidade * precoAtual)) / novaQuantidade
-                : precoAtual;
-
-            const { error } = await db.from("investimentos").update({
-                quantidade: novaQuantidade,
-                preco_compra: novoPrecoMedio,
-                preco_medio: novoPrecoMedio,
-                preco_atual: precoAtual,
-                valor_investido: novoPrecoMedio * novaQuantidade,
-                categoria
-            }).eq("id", existente.id).eq("user_id", user.id);
-
-            if (error) throw new Error(error.message || "Não foi possível adicionar as novas cotas.");
-            await carregarInvestimentos();
-            fecharModalInvestimento();
-            mostrarMensagem("Cotas adicionadas!", `${formatarQuantidade(quantidade)} ${tickerFinal} foram adicionadas à sua posição.`, "success");
-            return;
-        }
-
-        const registro = {
-            user_id: user.id,
-            ticker: tickerFinal,
-            nome: nomeFinal,
-            tipo,
-            categoria,
-            quantidade,
-            preco_compra: precoAtual,
-            preco_medio: precoAtual,
-            preco_atual: precoAtual,
-            valor_investido: precoAtual * quantidade
-        };
-
-        const { error } = await db.from("investimentos").insert(registro);
-        if (error) throw new Error(error.message || "Erro ao salvar o investimento.");
 
         await carregarInvestimentos();
         fecharModalInvestimento();
-        mostrarMensagem("Investimento adicionado!", `${tickerFinal} foi adicionado à sua carteira.`, "success");
-
+        mostrarMensagem("Investimento salvo!", `${tickerFinal} foi salvo com ${formatarQuantidade(quantidade)} unidade(s).`, "success");
     } catch (erro) {
         console.error("Erro ao salvar investimento:", erro);
-        mostrarMensagem(
-            modoEdicao ? "Não foi possível salvar" : "Não foi possível adicionar",
-            erro.message || "Ocorreu um erro ao salvar o investimento.",
-            "error"
-        );
+        mostrarMensagem(modoEdicao ? "Não foi possível salvar" : "Não foi possível adicionar", erro.message || "Ocorreu um erro ao salvar o investimento.", "error");
     } finally {
         if (botao) {
             botao.disabled = false;
-            botao.innerHTML = modoEdicao
-                ? '<i class="fa-solid fa-check"></i> Salvar alterações'
-                : '<i class="fa-solid fa-check"></i> Adicionar investimento';
+            botao.innerHTML = modoEdicao ? '<i class="fa-solid fa-check"></i> Salvar alterações' : '<i class="fa-solid fa-check"></i> Adicionar investimento';
         }
     }
 }
@@ -1866,7 +1926,7 @@ async function carregarInvestimentos() {
     const tickers = [
         ...new Set(
             investimentos
-                .filter(item => CATEGORIAS_MERCADO.has(normalizarCategoria(item)))
+                .filter(item => CATEGORIAS_BRAPI.has(normalizarCategoria(item)))
                 .map(item => String(item.ticker || "").trim().toUpperCase())
                 .filter(Boolean)
         )
@@ -2002,6 +2062,9 @@ function obterIconeCategoria(categoria) {
         return "fa-layer-group";
     }
 
+    if (["stocks", "fundos em dólar"].includes(tipo)) return "fa-dollar-sign";
+    if (tipo === "etfs internacionais") return "fa-earth-americas";
+    if (tipo === "reits") return "fa-building-columns";
 
     return "fa-chart-pie";
 
@@ -2057,7 +2120,7 @@ function obterLogoAtivo(itemOuTicker, categoriaInformada = null) {
 
     // 2. Ativos negociados no mercado brasileiro.
     // A BRAPI disponibiliza as logos oficiais neste padrão.
-    if (CATEGORIAS_MERCADO.has(categoria)) {
+    if (CATEGORIAS_BRAPI.has(categoria)) {
         return `https://icons.brapi.dev/icons/${encodeURIComponent(ticker)}.svg`;
     }
 
@@ -2137,6 +2200,31 @@ function renderizarLogoAtivo(item, categoria, nome) {
 }
 
 
+function calcularTotaisCarteira() {
+    return investimentos.reduce((soma, item) => {
+        const categoria = normalizarCategoria(item);
+        return soma + (ehRendaFixa(categoria) ? obterValorAtualRendaFixa(item) : (Number(item.preco_atual || item.preco_medio || 0) * Number(item.quantidade || 0)));
+    }, 0);
+}
+
+function abrirModalParaComprar(id) {
+    const item = investimentos.find(i => String(i.id) === String(id));
+    if (!item) return;
+    configurarModalAdicao();
+    const categoria = normalizarCategoria(item);
+    const categoriaInput = document.getElementById("categoriaInvestimento");
+    if (categoriaInput) categoriaInput.value = categoria;
+    atualizarCamposPorCategoria();
+    const ticker = document.getElementById("ticker");
+    if (ticker) ticker.value = String(item.ticker || "").startsWith("RF-") ? "" : String(item.ticker || "").toUpperCase();
+    const ideal = document.getElementById("percentualIdeal");
+    if (ideal) ideal.value = item.percentual_ideal ?? "";
+    const data = document.getElementById("dataCompra");
+    if (data) data.value = new Date().toISOString().slice(0,10);
+    investimentoModal?.classList.add("active");
+    setTimeout(() => ticker?.focus(), 80);
+}
+
 // ============================================================
 // RENDERIZAR TABELA
 // ============================================================
@@ -2183,7 +2271,12 @@ function renderizarInvestimentos() {
         "Tesouro Direto",
         "ETFs",
         "BDRs",
+        "Stocks",
+        "ETFs Internacionais",
+        "REITs",
+        "Fundos em Dólar",
         "Cripto",
+        "Criptomoedas",
         "Fundos"
     ];
 
@@ -2234,7 +2327,7 @@ function renderizarInvestimentos() {
 
         categoriaRow.innerHTML = `
 
-            <td colspan="8">
+            <td colspan="10">
 
                 <div class="investment-category-header">
 
@@ -2254,7 +2347,13 @@ function renderizarInvestimentos() {
                             ${grupo.length}
                             ${grupo.length === 1 ? "ativo" : "ativos"}
                         </span>
-
+                    </div>
+                    <div class="investment-category-summary">
+                        <span>Saldo <strong>${formatarMoeda(grupo.reduce((soma, item) => {
+                            const cat = normalizarCategoria(item);
+                            return soma + (ehRendaFixa(cat) ? obterValorAtualRendaFixa(item) : Number(item.preco_atual || item.preco_medio || 0) * Number(item.quantidade || 0));
+                        }, 0))}</strong></span>
+                        <button type="button" class="investment-category-toggle" aria-label="Recolher categoria" title="Recolher categoria"><i class="fa-solid fa-chevron-up"></i></button>
                     </div>
 
                 </div>
@@ -2530,31 +2629,30 @@ function renderizarInvestimentos() {
 
                 <td>
 
-                    <strong>
-
-                        ${formatarMoeda(
-                            valorAtual
-                        )}
-
-                    </strong>
-
-                </td>
-
-
-                <td>
-
-                    <span class="${classeRentabilidade}">
-
-                        ${textoRentabilidade}
-
+                    <span class="investment-variation ${valorAtual - valorInvestido >= 0 ? "profit" : "loss"}">
+                        ${valorAtual - valorInvestido >= 0 ? "+" : ""}${formatarMoeda(valorAtual - valorInvestido)}
                     </span>
 
                 </td>
 
+                <td>
+                    <span class="${classeRentabilidade}">${textoRentabilidade}</span>
+                </td>
+
+                <td><strong>${formatarMoeda(valorAtual)}</strong></td>
+
+                <td>${(() => {
+                    const totalCarteira = calcularTotaisCarteira();
+                    const percentualAtual = totalCarteira > 0 ? (valorAtual / totalCarteira) * 100 : 0;
+                    return formatarPercentual(percentualAtual);
+                })()}</td>
 
                 <td>
-
                     <div class="investment-actions">
+                        <button type="button" class="buy-investment" data-id="${investimento.id}" title="Comprar / adicionar posição" aria-label="Comprar / adicionar posição">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Comprar</span>
+                        </button>
 
                         <button
                             type="button"
@@ -2590,6 +2688,32 @@ function renderizarInvestimentos() {
 
             lista.appendChild(tr);
 
+        });
+
+        const toggle = categoriaRow.querySelector(".investment-category-toggle");
+        const chave = `fintrackCategoriaAberta:${categoria}`;
+        const estadoSalvo = localStorage.getItem(chave);
+        const aberto = estadoSalvo === null ? true : estadoSalvo === "1";
+        const linhasGrupo = [];
+        let proxima = categoriaRow.nextElementSibling;
+        while (proxima && !proxima.classList.contains("investment-category-row")) {
+            linhasGrupo.push(proxima);
+            proxima = proxima.nextElementSibling;
+        }
+        const aplicarEstado = (mostrar) => {
+            linhasGrupo.forEach(linha => linha.style.display = mostrar ? "" : "none");
+            if (toggle) {
+                toggle.classList.toggle("collapsed", !mostrar);
+                toggle.innerHTML = `<i class="fa-solid fa-chevron-${mostrar ? "up" : "down"}"></i>`;
+                toggle.setAttribute("aria-label", mostrar ? "Recolher categoria" : "Expandir categoria");
+            }
+        };
+        aplicarEstado(aberto);
+        toggle?.addEventListener("click", (evento) => {
+            evento.stopPropagation();
+            const agoraAberto = toggle.classList.contains("collapsed");
+            localStorage.setItem(chave, agoraAberto ? "1" : "0");
+            aplicarEstado(agoraAberto);
         });
 
     });
@@ -2774,6 +2898,12 @@ if (cancelarExclusaoInvestimento) {
 }
 
 document.addEventListener("click", event => {
+    const comprar = event.target.closest(".buy-investment");
+    if (comprar?.dataset.id) {
+        abrirModalParaComprar(comprar.dataset.id);
+        return;
+    }
+
     const editar = event.target.closest(".edit-investment");
     if (editar?.dataset.id) {
         abrirModalEdicao(editar.dataset.id);
@@ -2833,6 +2963,11 @@ function configurarModalAdicao() {
     if (tipo) tipo.value = "auto";
     if (categoria) categoria.value = "Ações";
     if (quantidade) quantidade.value = "1";
+    const dataCompra = document.getElementById("dataCompra");
+    if (dataCompra) dataCompra.value = new Date().toISOString().slice(0, 10);
+    ["percentualIdeal", "observacaoInvestimento", "precoCompraMoeda", "precoAtualMoeda", "cambioCompra", "cambioAtual", "quantidadeTesouro", "puCompraTesouro", "puAtualTesouro", "taxaTesouro"].forEach(id => { const el=document.getElementById(id); if(el) el.value=""; });
+    const moeda = document.getElementById("moedaInvestimento"); if (moeda) moeda.value="USD";
+    const qtdTesouro = document.getElementById("quantidadeTesouro"); if (qtdTesouro) qtdTesouro.value="0.01";
     if (precoGroup) precoGroup.style.display = "none";
     if (precoEdicao) precoEdicao.value = "";
     if (botao) botao.innerHTML = '<i class="fa-solid fa-check"></i> Adicionar investimento';
@@ -2842,9 +2977,39 @@ function configurarModalAdicao() {
     atualizarCamposPorCategoria();
 }
 
+function selecionarCategoriaInvestimento(categoria) {
+    const categoriaInput = document.getElementById("categoriaInvestimento");
+    const etapa = document.getElementById("etapaCategoriaInvestimento");
+    const form = document.getElementById("formInvestimento");
+    if (categoriaInput) categoriaInput.value = categoria;
+    const label = document.getElementById("categoriaSelecionadaLabel");
+    if (label) label.textContent = categoria;
+    atualizarCamposPorCategoria();
+    if (etapa) etapa.style.display = "none";
+    if (form) form.style.display = "block";
+}
+
+function abrirSeletorCategoriaInvestimento() {
+    const etapa = document.getElementById("etapaCategoriaInvestimento");
+    const form = document.getElementById("formInvestimento");
+    if (etapa) etapa.style.display = "block";
+    if (form) form.style.display = "none";
+}
+
+function configurarSeletorTipoInvestimento() {
+    document.querySelectorAll(".investment-category-card").forEach(card => {
+        card.addEventListener("click", () => selecionarCategoriaInvestimento(card.dataset.categoria));
+    });
+    document.getElementById("voltarCategoriaInvestimento")?.addEventListener("click", fecharModalInvestimento);
+    document.getElementById("trocarCategoriaInvestimento")?.addEventListener("click", abrirSeletorCategoriaInvestimento);
+}
+
+configurarSeletorTipoInvestimento();
+
 function abrirModalInvestimento() {
     if (!investimentoModal) return;
     configurarModalAdicao();
+    abrirSeletorCategoriaInvestimento();
     investimentoModal.classList.add("active");
     setTimeout(() => document.getElementById("ticker")?.focus(), 80);
 }
@@ -2857,7 +3022,9 @@ async function abrirModalEdicao(id) {
     ativoSelecionado = null;
 
     const categoria = normalizarCategoria(investimento);
-    const rendaFixa = ehRendaFixa(categoria);
+    const rendaFixa = ["Renda Fixa", "CDB", "LCI/LCA", "Fundos"].includes(categoria);
+    const ehTesouro = categoria === "Tesouro Direto";
+    const ehInternacional = ["Stocks", "ETFs Internacionais", "REITs", "Fundos em Dólar"].includes(categoria);
     const titulo = document.getElementById("tituloModalInvestimento");
     const subtitulo = document.getElementById("subtituloModalInvestimento");
     const ticker = document.getElementById("ticker");
@@ -2870,13 +3037,24 @@ async function abrirModalEdicao(id) {
 
     if (titulo) titulo.textContent = `Editar ${investimento.nome || String(investimento.ticker || "investimento").toUpperCase()}`;
     if (categoriaInput) categoriaInput.value = categoria;
-    if (ticker) { ticker.value = String(investimento.ticker || "").toUpperCase(); ticker.readOnly = true; }
+    if (ticker) { ticker.value = ehInternacional || CATEGORIAS_BRAPI.has(categoria) ? String(investimento.ticker || "").toUpperCase() : ""; ticker.readOnly = CATEGORIAS_BRAPI.has(categoria) || ehInternacional; }
     if (tipo) tipo.value = investimento.tipo || "auto";
     if (quantidade) quantidade.value = Number(investimento.quantidade) || 1;
     if (precoGroup) precoGroup.style.display = rendaFixa ? "none" : "block";
     if (precoEdicao) precoEdicao.value = Number(investimento.preco_compra || investimento.preco_medio) || "";
 
-    if (rendaFixa) {
+    if (ehTesouro) {
+        document.getElementById("nomeInvestimento").value = investimento.nome || "";
+        document.getElementById("vencimento").value = investimento.vencimento || "";
+        if (subtitulo) subtitulo.textContent = "Altere o título, a quantidade, o PU e a taxa contratada.";
+    } else if (ehInternacional) {
+        document.getElementById("moedaInvestimento").value = investimento.moeda || "USD";
+        document.getElementById("precoCompraMoeda").value = investimento.preco_compra_usd ?? "";
+        document.getElementById("precoAtualMoeda").value = investimento.preco_atual_usd ?? "";
+        document.getElementById("cambioCompra").value = investimento.cambio_compra ?? "";
+        document.getElementById("cambioAtual").value = investimento.cambio_atual ?? "";
+        if (subtitulo) subtitulo.textContent = "Altere quantidade, preço em moeda e câmbio.";
+    } else if (rendaFixa) {
         document.getElementById("nomeInvestimento").value = investimento.nome || "";
         document.getElementById("emissor").value = investimento.emissor || "";
         document.getElementById("indexador").value = investimento.indexador || investimento.tipo_rentabilidade || "CDI";
@@ -2892,9 +3070,27 @@ async function abrirModalEdicao(id) {
 
     if (botao) botao.innerHTML = '<i class="fa-solid fa-check"></i> Salvar alterações';
     atualizarCamposPorCategoria();
+    const etapaEdicao = document.getElementById("etapaCategoriaInvestimento");
+    const formEdicao = document.getElementById("formInvestimento");
+    if (etapaEdicao) etapaEdicao.style.display = "none";
+    if (formEdicao) formEdicao.style.display = "block";
+    document.getElementById("categoriaSelecionadaLabel") && (document.getElementById("categoriaSelecionadaLabel").textContent = categoria);
+    document.getElementById("dataCompra") && (document.getElementById("dataCompra").value = investimento.data_compra || "");
+    document.getElementById("percentualIdeal") && (document.getElementById("percentualIdeal").value = investimento.percentual_ideal ?? "");
+    document.getElementById("observacaoInvestimento") && (document.getElementById("observacaoInvestimento").value = investimento.observacao || "");
+    document.getElementById("tipoTesouro") && (document.getElementById("tipoTesouro").value = investimento.tipo_tesouro || "Selic");
+    document.getElementById("quantidadeTesouro") && (document.getElementById("quantidadeTesouro").value = investimento.quantidade || "0.01");
+    document.getElementById("puCompraTesouro") && (document.getElementById("puCompraTesouro").value = investimento.preco_compra || "");
+    document.getElementById("puAtualTesouro") && (document.getElementById("puAtualTesouro").value = investimento.preco_atual || "");
+    document.getElementById("taxaTesouro") && (document.getElementById("taxaTesouro").value = investimento.taxa_tesouro ?? "");
+    document.getElementById("moedaInvestimento") && (document.getElementById("moedaInvestimento").value = investimento.moeda || "USD");
+    document.getElementById("precoCompraMoeda") && (document.getElementById("precoCompraMoeda").value = investimento.preco_compra_usd ?? "");
+    document.getElementById("precoAtualMoeda") && (document.getElementById("precoAtualMoeda").value = investimento.preco_atual_usd ?? "");
+    document.getElementById("cambioCompra") && (document.getElementById("cambioCompra").value = investimento.cambio_compra ?? "");
+    document.getElementById("cambioAtual") && (document.getElementById("cambioAtual").value = investimento.cambio_atual ?? "");
     investimentoModal.classList.add("active");
 
-    if (!rendaFixa) {
+    if (CATEGORIAS_BRAPI.has(categoria)) {
         try { await atualizarPreviewCotacao(); } catch (erro) { console.error("Erro ao carregar cotação para edição:", erro); }
     }
 }
@@ -2931,6 +3127,7 @@ function fecharModalInvestimento() {
     if (botao) botao.innerHTML = '<i class="fa-solid fa-check"></i> Adicionar investimento';
     if (preview) preview.innerHTML = '<div class="quote-loading"><i class="fa-solid fa-chart-line"></i> Digite o código ou nome do ativo para consultar a cotação.</div>';
     atualizarCamposPorCategoria();
+    abrirSeletorCategoriaInvestimento();
     esconderAutocomplete();
 }
 
@@ -3104,6 +3301,46 @@ const atualizarCotacoes =
     document.getElementById(
         "atualizarCotacoes"
     );
+
+
+// ============================================================
+// BOTÃO ADICIONAR INVESTIMENTO — CABEÇALHO DA LISTA
+// ============================================================
+
+function criarBotaoAdicionarNoCabecalho() {
+
+    const refresh = document.getElementById("atualizarCotacoes");
+
+    if (!refresh || document.getElementById("adicionarInvestimentoCabecalho")) {
+        return;
+    }
+
+    const botao = document.createElement("button");
+
+    botao.type = "button";
+    botao.id = "adicionarInvestimentoCabecalho";
+    botao.className = "btn-add-investment-header";
+    botao.title = "Adicionar investimento";
+    botao.setAttribute("aria-label", "Adicionar investimento");
+    botao.innerHTML = `
+        <i class="fa-solid fa-plus"></i>
+        <span>Adicionar investimento</span>
+    `;
+
+    botao.addEventListener("click", () => {
+        abrirModalInvestimento();
+    });
+
+    const pai = refresh.parentElement;
+
+    if (!pai) return;
+
+    // Mantém o botão de atualizar ao lado do novo botão.
+    pai.classList.add("investment-header-actions");
+    pai.insertBefore(botao, refresh);
+}
+
+criarBotaoAdicionarNoCabecalho();
 
 
 if (atualizarCotacoes) {
