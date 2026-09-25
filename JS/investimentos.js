@@ -601,16 +601,16 @@ async function atualizarPreviewCotacao() {
                     <div class="quote-symbol">
 
                         ${escaparHTML(
-                            cotacao.ticker
-                        )}
+            cotacao.ticker
+        )}
 
                     </div>
 
                     <div class="quote-name">
 
                         ${escaparHTML(
-                            cotacao.nome
-                        )}
+            cotacao.nome
+        )}
 
                     </div>
 
@@ -621,18 +621,17 @@ async function atualizarPreviewCotacao() {
                     <div class="quote-price">
 
                         ${formatarMoeda(
-                            cotacao.preco
-                        )}
+            cotacao.preco
+        )}
 
                     </div>
 
                     <div class="quote-total">
 
-                        ${
-                            quantidade > 0
-                                ? `Valor: ${formatarMoeda(total)}`
-                                : "Informe a quantidade"
-                        }
+                        ${quantidade > 0
+                ? `Valor: ${formatarMoeda(total)}`
+                : "Informe a quantidade"
+            }
 
                     </div>
 
@@ -658,9 +657,9 @@ async function atualizarPreviewCotacao() {
                 <i class="fa-solid fa-circle-exclamation"></i>
 
                 ${escaparHTML(
-                    erro.message ||
-                    "Não foi possível consultar o ativo."
-                )}
+            erro.message ||
+            "Não foi possível consultar o ativo."
+        )}
 
             </div>
 
@@ -776,16 +775,16 @@ if (quantidadeInput) {
                             <div class="quote-symbol">
 
                                 ${escaparHTML(
-                                    cotacao.ticker
-                                )}
+                    cotacao.ticker
+                )}
 
                             </div>
 
                             <div class="quote-name">
 
                                 ${escaparHTML(
-                                    cotacao.nome
-                                )}
+                    cotacao.nome
+                )}
 
                             </div>
 
@@ -796,18 +795,17 @@ if (quantidadeInput) {
                             <div class="quote-price">
 
                                 ${formatarMoeda(
-                                    cotacao.preco
-                                )}
+                    cotacao.preco
+                )}
 
                             </div>
 
                             <div class="quote-total">
 
-                                ${
-                                    quantidade > 0
-                                        ? `Valor: ${formatarMoeda(total)}`
-                                        : "Informe a quantidade"
-                                }
+                                ${quantidade > 0
+                        ? `Valor: ${formatarMoeda(total)}`
+                        : "Informe a quantidade"
+                    }
 
                             </div>
 
@@ -1000,6 +998,456 @@ function obterValorAtualRendaFixa(item) {
     const aplicado = Number(item?.valor_aplicado);
     if (Number.isFinite(atual) && atual >= 0 && atual > 0) return atual;
     return Number.isFinite(aplicado) && aplicado >= 0 ? aplicado : 0;
+}
+
+// ============================================================
+// GRÁFICOS DA CARTEIRA
+// ============================================================
+
+let graficoEvolucaoPatrimonio = null;
+let graficoAtivosCarteira = null;
+let historicoPatrimonio = [];
+let historicoDisponivel = true;
+
+const CORES_GRAFICO = {
+    aplicado: "#2dbb79",
+    ganho: "#91e4bf",
+    texto: "#8f9aaa",
+    grade: "rgba(143,154,170,.16)",
+    donut: [
+        "#3fa1d5",
+        "#35b9dc",
+        "#58d0d2",
+        "#8fdcb8",
+        "#f6cc50",
+        "#ff9279",
+        "#a98cff",
+        "#9aa6b2"
+    ]
+};
+
+function categoriaParaGrafico(itemOuCategoria) {
+    const categoria = typeof itemOuCategoria === "string"
+        ? itemOuCategoria
+        : normalizarCategoria(itemOuCategoria);
+
+    if (categoria === "Ações") return "Ações";
+    if (categoria === "FIIs") return "FIIs";
+    if (categoria === "ETFs") return "ETFs";
+    if (categoria === "Tesouro Direto") return "Tesouro Direto";
+    if (["CDB", "LCI/LCA", "Renda Fixa"].includes(categoria)) return "Renda Fixa";
+    if (categoria === "Criptomoedas") return "Criptomoedas";
+    if (categoria === "Fundos") return "Fundos";
+    return "Outros";
+}
+
+function calcularCarteiraPorCategoria(lista, filtro = "todos") {
+    const grupos = new Map();
+
+    (lista || []).forEach(investimento => {
+        const categoria = categoriaParaGrafico(investimento);
+
+        if (filtro !== "todos" && categoria !== filtro) return;
+
+        const categoriaOriginal = normalizarCategoria(investimento);
+        let aplicado = 0;
+        let atual = 0;
+
+        if (ehRendaFixa(categoriaOriginal)) {
+            aplicado = Number(investimento.valor_aplicado) || Number(investimento.preco_compra) || 0;
+            atual = obterValorAtualRendaFixa(investimento);
+        } else {
+            const ticker = String(investimento.ticker || "").trim().toUpperCase();
+            const cotacao = cotacoes[ticker];
+            const quantidade = Number(investimento.quantidade) || 0;
+            const precoCompra = Number(investimento.preco_compra || investimento.preco_medio) || 0;
+            const precoAtual = cotacao ? Number(cotacao.preco) : Number(investimento.preco_atual) || 0;
+
+            aplicado = precoCompra * quantidade;
+            atual = precoAtual > 0 ? precoAtual * quantidade : aplicado;
+        }
+
+        const anterior = grupos.get(categoria) || { aplicado: 0, atual: 0 };
+        anterior.aplicado += aplicado;
+        anterior.atual += atual;
+        grupos.set(categoria, anterior);
+    });
+
+    return Array.from(grupos.entries())
+        .map(([categoria, valores]) => ({
+            categoria,
+            aplicado: valores.aplicado,
+            atual: valores.atual,
+            ganho: valores.atual - valores.aplicado
+        }))
+        .filter(item => item.atual > 0 || item.aplicado > 0)
+        .sort((a, b) => b.atual - a.atual);
+}
+
+function dataLocalISO() {
+    const agora = new Date();
+    const offset = agora.getTimezoneOffset() * 60000;
+    return new Date(agora.getTime() - offset).toISOString().slice(0, 10);
+}
+
+async function salvarSnapshotPatrimonio(lista) {
+    if (typeof db === "undefined") return;
+
+    const user = await obterUsuario();
+    if (!user) return;
+
+    const grupos = calcularCarteiraPorCategoria(lista);
+    const dataReferencia = dataLocalISO();
+
+    if (!grupos.length) return;
+
+    const registros = grupos.map(item => ({
+        user_id: user.id,
+        data_referencia: dataReferencia,
+        categoria: item.categoria,
+        valor_aplicado: Number(item.aplicado.toFixed(2)),
+        valor_atual: Number(item.atual.toFixed(2))
+    }));
+
+    try {
+        const { error } = await db
+            .from("investimentos_historico")
+            .upsert(registros, {
+                onConflict: "user_id,data_referencia,categoria"
+            });
+
+        if (error) {
+            historicoDisponivel = false;
+            console.warn("Histórico de investimentos ainda não configurado:", error.message);
+        }
+    } catch (erro) {
+        historicoDisponivel = false;
+        console.warn("Não foi possível salvar o histórico da carteira:", erro);
+    }
+}
+
+async function buscarHistoricoPatrimonio(meses = 12) {
+    if (typeof db === "undefined" || !historicoDisponivel) return [];
+
+    const user = await obterUsuario();
+    if (!user) return [];
+
+    const inicio = new Date();
+    inicio.setMonth(inicio.getMonth() - Number(meses || 12));
+    const inicioISO = inicio.toISOString().slice(0, 10);
+
+    try {
+        const { data, error } = await db
+            .from("investimentos_historico")
+            .select("data_referencia,categoria,valor_aplicado,valor_atual")
+            .eq("user_id", user.id)
+            .gte("data_referencia", inicioISO)
+            .order("data_referencia", { ascending: true });
+
+        if (error) {
+            historicoDisponivel = false;
+            console.warn("Não foi possível carregar o histórico:", error.message);
+            return [];
+        }
+
+        return data || [];
+    } catch (erro) {
+        historicoDisponivel = false;
+        console.warn("Erro ao carregar histórico:", erro);
+        return [];
+    }
+}
+
+function agruparHistorico(rows, filtro = "todos") {
+    const porData = new Map();
+
+    (rows || []).forEach(row => {
+        const categoria = String(row.categoria || "Outros");
+        if (filtro !== "todos" && categoria !== filtro) return;
+
+        const data = row.data_referencia;
+        if (!data) return;
+
+        const atual = porData.get(data) || { aplicado: 0, atual: 0 };
+        atual.aplicado += Number(row.valor_aplicado) || 0;
+        atual.atual += Number(row.valor_atual) || 0;
+        porData.set(data, atual);
+    });
+
+    return Array.from(porData.entries()).map(([data, valores]) => ({
+        data,
+        aplicado: valores.aplicado,
+        atual: valores.atual,
+        ganho: valores.atual - valores.aplicado
+    }));
+}
+
+function formatarDataGrafico(data) {
+    const [ano, mes, dia] = String(data).split("-").map(Number);
+    if (!ano || !mes) return data;
+    return new Intl.DateTimeFormat("pt-BR", {
+        month: "2-digit",
+        year: "2-digit"
+    }).format(new Date(ano, mes - 1, dia || 1));
+}
+
+function atualizarGraficoEvolucao(rows, filtro = "todos") {
+    const canvas = document.getElementById("graficoEvolucaoPatrimonio");
+    const empty = document.getElementById("patrimonioChartEmpty");
+    const subtitulo = document.getElementById("patrimonioChartSubtitulo");
+
+    if (!canvas || typeof Chart === "undefined") return;
+
+    const dados = agruparHistorico(rows, filtro);
+
+    if (graficoEvolucaoPatrimonio) {
+        graficoEvolucaoPatrimonio.destroy();
+        graficoEvolucaoPatrimonio = null;
+    }
+
+    const contexto = canvas.getContext("2d");
+
+    /*
+ * Com apenas um registro ainda não existe uma evolução.
+ * O primeiro registro representa somente o ponto inicial
+ * da carteira.
+ */
+    if (!dados.length) {
+        canvas.style.display = "none";
+
+        if (empty) {
+            empty.hidden = false;
+
+            const titulo = empty.querySelector("strong");
+            const texto = empty.querySelector("span");
+
+            if (titulo) {
+                titulo.textContent = "Histórico começando agora";
+            }
+
+            if (texto) {
+                texto.textContent =
+                    "O FinTrack começará a registrar a evolução da sua carteira a partir de agora.";
+            }
+        }
+
+        return;
+    }
+
+    canvas.style.display = "block";
+
+    if (empty) {
+        empty.hidden = true;
+    }
+
+    canvas.style.display = "block";
+    if (empty) empty.hidden = true;
+
+    if (subtitulo) {
+        subtitulo.textContent = historicoDisponivel
+            ? "Valor aplicado e ganho de capital registrados ao longo do tempo."
+            : "O histórico completo será registrado após configurar a tabela no Supabase.";
+    }
+
+    graficoEvolucaoPatrimonio = new Chart(contexto, {
+        type: "bar",
+        data: {
+            labels: dados.map(item => formatarDataGrafico(item.data)),
+            datasets: [
+                {
+                    label: "Valor aplicado",
+                    data: dados.map(item => Number(item.aplicado.toFixed(2))),
+                    backgroundColor: CORES_GRAFICO.aplicado,
+                    borderRadius: 5,
+                    borderSkipped: false,
+                    stack: "patrimonio"
+                },
+                {
+                    label: "Ganho de Capital",
+                    data: dados.map(item => Number(item.ganho.toFixed(2))),
+                    backgroundColor: CORES_GRAFICO.ganho,
+                    borderRadius: 5,
+                    borderSkipped: false,
+                    stack: "patrimonio"
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label(context) {
+                            return `${context.dataset.label}: ${formatarMoeda(context.raw)}`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    stacked: true,
+                    grid: { display: false },
+                    ticks: { color: CORES_GRAFICO.texto, font: { family: "Poppins", size: 10 } }
+                },
+                y: {
+                    stacked: true,
+                    beginAtZero: true,
+                    grid: { color: CORES_GRAFICO.grade },
+                    ticks: {
+                        color: CORES_GRAFICO.texto,
+                        font: { family: "Poppins", size: 10 },
+                        callback: value => formatarMoeda(value)
+                    }
+                }
+            }
+        }
+    });
+}
+
+function atualizarGraficoAtivos(lista, filtro = "todos") {
+    const canvas = document.getElementById("graficoAtivosCarteira");
+    const legenda = document.getElementById("legendaAtivosCarteira");
+    const centro = document.getElementById("donutCentro");
+
+    if (!canvas || typeof Chart === "undefined") return;
+
+    const grupos = calcularCarteiraPorCategoria(lista, filtro);
+    const total = grupos.reduce((soma, item) => soma + item.atual, 0);
+
+    if (graficoAtivosCarteira) {
+        graficoAtivosCarteira.destroy();
+        graficoAtivosCarteira = null;
+    }
+
+    if (centro) {
+        centro.querySelector("strong").textContent = formatarMoeda(total);
+        centro.querySelector("span").textContent = filtro === "todos" ? "Patrimônio" : filtro;
+    }
+
+    if (!grupos.length || total <= 0) {
+        canvas.style.display = "none";
+        if (legenda) legenda.innerHTML = '<div class="chart-empty-small">Nenhum investimento neste filtro.</div>';
+        return;
+    }
+
+    canvas.style.display = "block";
+
+    const cores = grupos.map((_, index) => CORES_GRAFICO.donut[index % CORES_GRAFICO.donut.length]);
+
+    graficoAtivosCarteira = new Chart(canvas.getContext("2d"), {
+        type: "doughnut",
+        data: {
+            labels: grupos.map(item => item.categoria),
+            datasets: [{
+                data: grupos.map(item => Number(item.atual.toFixed(2))),
+                backgroundColor: cores,
+                borderWidth: 0,
+                hoverOffset: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "58%",
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label(context) {
+                            const valor = Number(context.raw) || 0;
+                            const percentual = total > 0 ? (valor / total) * 100 : 0;
+                            return `${context.label}: ${formatarMoeda(valor)} (${percentual.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%)`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    if (legenda) {
+        legenda.innerHTML = grupos.map((item, index) => {
+            const percentual = total > 0 ? (item.atual / total) * 100 : 0;
+            return `
+                <div class="ativo-legenda-item">
+                    <span class="ativo-legenda-cor" style="background:${cores[index]}"></span>
+                    <span class="ativo-legenda-nome">${escaparHTML(item.categoria)}</span>
+                    <span class="ativo-legenda-percentual">${percentual.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
+                </div>
+            `;
+        }).join("");
+    }
+}
+
+async function atualizarGraficos(lista) {
+    if (typeof Chart === "undefined") {
+        console.warn("Chart.js não foi carregado.");
+        return;
+    }
+
+    atualizarGraficoAtivos(lista, document.getElementById("filtroTipoAtivos")?.value || "todos");
+
+    if (!lista.length) {
+        atualizarGraficoEvolucao([], "todos");
+        return;
+    }
+
+    await salvarSnapshotPatrimonio(lista);
+
+    const meses = Number(document.getElementById("filtroPeriodoPatrimonio")?.value || 12);
+    historicoPatrimonio = await buscarHistoricoPatrimonio(meses);
+
+    if (!historicoPatrimonio.length) {
+        const atual = calcularCarteiraPorCategoria(lista);
+        const hoje = dataLocalISO();
+        historicoPatrimonio = atual.length
+            ? atual.map(item => ({
+                data_referencia: hoje,
+                categoria: item.categoria,
+                valor_aplicado: item.aplicado,
+                valor_atual: item.atual
+            }))
+            : [];
+    }
+
+    atualizarGraficoEvolucao(
+        historicoPatrimonio,
+        document.getElementById("filtroTipoPatrimonio")?.value || "todos"
+    );
+}
+
+function configurarGraficos() {
+    const periodo = document.getElementById("filtroPeriodoPatrimonio");
+    const tipoPatrimonio = document.getElementById("filtroTipoPatrimonio");
+    const tipoAtivos = document.getElementById("filtroTipoAtivos");
+
+    periodo?.addEventListener("change", async () => {
+        const meses = Number(periodo.value || 12);
+        historicoPatrimonio = await buscarHistoricoPatrimonio(meses);
+
+        if (!historicoPatrimonio.length && investimentos.length) {
+            const atual = calcularCarteiraPorCategoria(investimentos);
+            const hoje = dataLocalISO();
+            historicoPatrimonio = atual.map(item => ({
+                data_referencia: hoje,
+                categoria: item.categoria,
+                valor_aplicado: item.aplicado,
+                valor_atual: item.atual
+            }));
+        }
+
+        atualizarGraficoEvolucao(historicoPatrimonio, tipoPatrimonio?.value || "todos");
+    });
+
+    tipoPatrimonio?.addEventListener("change", () => {
+        atualizarGraficoEvolucao(historicoPatrimonio, tipoPatrimonio.value);
+    });
+
+    tipoAtivos?.addEventListener("change", () => {
+        atualizarGraficoAtivos(investimentos, tipoAtivos.value);
+    });
 }
 
 // ============================================================
@@ -1321,6 +1769,7 @@ async function carregarInvestimentos() {
             []
         );
 
+        await atualizarGraficos([]);
 
         return;
 
@@ -1353,11 +1802,10 @@ async function carregarInvestimentos() {
         }
     }
 
-    // ========================================================
-    // RENDERIZAR
-    // ========================================================
+
 
     renderizarInvestimentos();
+
 
 
     if (loading) {
@@ -1388,91 +1836,565 @@ async function carregarInvestimentos() {
         investimentos
     );
 
+    await atualizarGraficos(investimentos);
+
 }
 
+
+// ============================================================
+// ÍCONE DA CATEGORIA
+// ============================================================
+
+function obterIconeCategoria(categoria) {
+
+    const tipo =
+        String(categoria || "")
+            .trim()
+            .toLowerCase();
+
+
+    if (
+        tipo === "ações" ||
+        tipo === "ação" ||
+        tipo === "acoes" ||
+        tipo === "acao"
+    ) {
+        return "fa-chart-line";
+    }
+
+
+    if (
+        tipo === "fiis" ||
+        tipo === "fii"
+    ) {
+        return "fa-building";
+    }
+
+
+    if (
+        tipo === "renda fixa" ||
+        tipo === "renda_fixa" ||
+        tipo === "renda-fixa"
+    ) {
+        return "fa-shield-halved";
+    }
+
+
+    if (
+        tipo === "tesouro direto" ||
+        tipo === "tesouro"
+    ) {
+        return "fa-landmark";
+    }
+
+
+    if (
+        tipo === "etfs" ||
+        tipo === "etf"
+    ) {
+        return "fa-chart-pie";
+    }
+
+
+    if (
+        tipo === "bdr" ||
+        tipo === "bdrs"
+    ) {
+        return "fa-globe";
+    }
+
+
+    if (
+        tipo === "cripto" ||
+        tipo === "criptomoeda"
+    ) {
+        return "fa-bitcoin";
+    }
+
+
+    if (
+        tipo === "fundos" ||
+        tipo === "fundo"
+    ) {
+        return "fa-layer-group";
+    }
+
+
+    return "fa-chart-pie";
+
+}
+
+
+
+// ========================================================
+// RENDERIZAR
+// ========================================================
 
 // ============================================================
 // RENDERIZAR TABELA
 // ============================================================
 
 function renderizarInvestimentos() {
+
     const lista = document.getElementById("listaInvestimentos");
+
     if (!lista) return;
+
+
+    // Limpa a tabela antes de renderizar novamente
 
     lista.innerHTML = "";
 
+
+    // ========================================================
+    // AGRUPAR POR CATEGORIA
+    // ========================================================
+
+    const grupos = {};
+
     investimentos.forEach(investimento => {
+
         const categoria = normalizarCategoria(investimento);
-        const rendaFixa = ehRendaFixa(categoria);
-        const ticker = String(investimento.ticker || "").trim().toUpperCase();
-        const quantidade = Number(investimento.quantidade) || 0;
-        const nome = investimento.nome || (rendaFixa ? "Investimento" : ticker);
 
-        let valorInvestido;
-        let patrimonio;
-        let rentabilidade;
-        let quantidadeTexto;
-        let precoMedioTexto;
-        let precoAtualTexto;
-
-        if (rendaFixa) {
-            valorInvestido = Number(investimento.valor_aplicado) || Number(investimento.preco_compra) || 0;
-            patrimonio = obterValorAtualRendaFixa(investimento);
-            rentabilidade = valorInvestido > 0 ? ((patrimonio - valorInvestido) / valorInvestido) * 100 : 0;
-            quantidadeTexto = "—";
-            precoMedioTexto = formatarMoeda(valorInvestido);
-            precoAtualTexto = formatarMoeda(patrimonio);
-        } else {
-            const cotacao = cotacoes[ticker];
-            const precoCompra = Number(investimento.preco_compra || investimento.preco_medio) || 0;
-            const precoAtual = cotacao ? Number(cotacao.preco) : Number(investimento.preco_atual) || 0;
-            valorInvestido = precoCompra * quantidade;
-            patrimonio = precoAtual > 0 ? precoAtual * quantidade : valorInvestido;
-            rentabilidade = valorInvestido > 0 && precoAtual > 0 ? ((patrimonio - valorInvestido) / valorInvestido) * 100 : 0;
-            quantidadeTexto = formatarQuantidade(quantidade);
-            precoMedioTexto = formatarMoeda(precoCompra);
-            precoAtualTexto = precoAtual > 0 ? formatarMoeda(precoAtual) : "Indisponível";
+        if (!grupos[categoria]) {
+            grupos[categoria] = [];
         }
 
-        const classe = rentabilidade >= 0 ? "profit" : "loss";
-        const sinal = rentabilidade >= 0 ? "+" : "";
-        const icone = rendaFixa ? "fa-shield-halved" : "fa-chart-line";
-        const identificador = rendaFixa ? categoria.substring(0, 3).toUpperCase() : ticker.substring(0, 3);
-        const detalhe = rendaFixa
-            ? [investimento.indexador, investimento.emissor].filter(Boolean).join(" • ")
-            : nome;
+        grupos[categoria].push(investimento);
 
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-            <td>
-                <div class="asset-cell">
-                    <div class="asset-icon investment-icon-fixed">
-                        <i class="fa-solid ${icone}"></i>
-                    </div>
-                    <div class="asset-info">
-                        <strong>${escaparHTML(rendaFixa ? nome : ticker)}</strong>
-                        <span>${escaparHTML(detalhe || nome)}</span>
-                    </div>
-                </div>
-            </td>
-            <td><span class="asset-type">${escaparHTML(categoria)}</span></td>
-            <td>${quantidadeTexto}</td>
-            <td><span class="price">${precoMedioTexto}</span></td>
-            <td><span class="current-price">${precoAtualTexto}</span></td>
-            <td><strong>${formatarMoeda(patrimonio)}</strong></td>
-            <td><span class="${classe}">${sinal}${formatarPercentual(rentabilidade)}</span></td>
-            <td>
-                <div class="investment-actions">
-                    <button type="button" class="edit-investment" data-id="${escaparHTML(investimento.id)}" title="Editar investimento" aria-label="Editar investimento"><i class="fa-solid fa-pen"></i></button>
-                    <button type="button" class="delete-investment" data-id="${escaparHTML(investimento.id)}" title="Excluir investimento" aria-label="Excluir investimento"><i class="fa-solid fa-trash-can"></i></button>
-                </div>
-            </td>
-        `;
-        lista.appendChild(tr);
     });
-}
 
-// ============================================================
+
+    // ========================================================
+    // ORDEM DAS CATEGORIAS
+    // ========================================================
+
+    const ordemCategorias = [
+        "Ações",
+        "FIIs",
+        "Renda Fixa",
+        "Tesouro Direto",
+        "ETFs",
+        "BDRs",
+        "Cripto",
+        "Fundos"
+    ];
+
+
+    const categorias = Object.keys(grupos).sort((a, b) => {
+
+        const indiceA = ordemCategorias.indexOf(a);
+        const indiceB = ordemCategorias.indexOf(b);
+
+        const ordemA =
+            indiceA === -1
+                ? 999
+                : indiceA;
+
+        const ordemB =
+            indiceB === -1
+                ? 999
+                : indiceB;
+
+        return ordemA - ordemB;
+
+    });
+
+
+    // ========================================================
+    // RENDERIZAR CADA CATEGORIA
+    // ========================================================
+
+    categorias.forEach(categoria => {
+
+        const grupo = grupos[categoria];
+
+
+        // ====================================================
+        // CABEÇALHO DA CATEGORIA
+        // ====================================================
+
+        const categoriaRow =
+            document.createElement("tr");
+
+        categoriaRow.className =
+            "investment-category-row";
+
+
+        const iconeCategoria =
+            obterIconeCategoria(categoria);
+
+
+        categoriaRow.innerHTML = `
+
+            <td colspan="8">
+
+                <div class="investment-category-header">
+
+                    <div class="investment-category-title">
+
+                        <div class="investment-category-icon">
+
+                            <i class="fa-solid ${iconeCategoria}"></i>
+
+                        </div>
+
+                        <strong>
+                            ${escaparHTML(categoria)}
+                        </strong>
+
+                        <span>
+                            ${grupo.length}
+                            ${grupo.length === 1 ? "ativo" : "ativos"}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </td>
+
+        `;
+
+
+        lista.appendChild(categoriaRow);
+
+
+        // ====================================================
+        // INVESTIMENTOS DO GRUPO
+        // ====================================================
+
+        grupo.forEach(investimento => {
+
+            const categoriaAtual =
+                normalizarCategoria(investimento);
+
+
+            const rendaFixa =
+                ehRendaFixa(categoriaAtual);
+
+
+            const ticker =
+                String(
+                    investimento.ticker || ""
+                )
+                    .trim()
+                    .toUpperCase();
+
+
+            const nome =
+                investimento.nome ||
+                ticker ||
+                "Investimento";
+
+
+            const quantidade =
+                Number(
+                    investimento.quantidade
+                ) || 0;
+
+
+            // =================================================
+            // PREÇO MÉDIO
+            // =================================================
+
+            const precoMedio =
+                Number(
+                    investimento.preco_compra ||
+                    investimento.preco_medio
+                ) || 0;
+
+
+            // =================================================
+            // PREÇO / VALOR ATUAL
+            // =================================================
+
+            let precoAtual = 0;
+
+            let valorAtual = 0;
+
+
+            if (rendaFixa) {
+
+                valorAtual =
+                    obterValorAtualRendaFixa(
+                        investimento
+                    );
+
+                precoAtual =
+                    valorAtual;
+
+            } else {
+
+                const cotacao =
+                    cotacoes[ticker];
+
+
+                precoAtual =
+                    cotacao
+                        ? Number(cotacao.preco)
+                        : Number(
+                            investimento.preco_atual
+                        ) || precoMedio;
+
+
+                valorAtual =
+                    precoAtual * quantidade;
+
+            }
+
+
+            // =================================================
+            // VALOR INVESTIDO
+            // =================================================
+
+            let valorInvestido = 0;
+
+
+            if (rendaFixa) {
+
+                valorInvestido =
+                    Number(
+                        investimento.valor_aplicado
+                    ) ||
+                    precoMedio ||
+                    0;
+
+            } else {
+
+                valorInvestido =
+                    precoMedio * quantidade;
+
+            }
+
+
+            // =================================================
+            // RENTABILIDADE
+            // =================================================
+
+            let rentabilidade = 0;
+
+
+            if (valorInvestido > 0) {
+
+                rentabilidade =
+                    (
+                        (valorAtual - valorInvestido) /
+                        valorInvestido
+                    ) * 100;
+
+            }
+
+
+            const classeRentabilidade =
+                rentabilidade >= 0
+                    ? "profit"
+                    : "loss";
+
+
+            const textoRentabilidade =
+                `${rentabilidade >= 0
+                    ? "+"
+                    : ""
+                }${formatarPercentual(
+                    rentabilidade
+                )}`;
+
+
+            // =================================================
+            // TIPO
+            // =================================================
+
+            const tipo =
+                obterNomeTipo(
+                    investimento.tipo ||
+                    categoriaAtual
+                );
+
+
+            // =================================================
+            // QUANTIDADE
+            // =================================================
+
+            const quantidadeTexto =
+                rendaFixa
+                    ? "—"
+                    : formatarQuantidade(
+                        quantidade
+                    );
+
+
+            // =================================================
+            // NOME EXIBIDO
+            // =================================================
+
+            const identificador =
+                rendaFixa
+                    ? nome
+                    : ticker || nome;
+
+
+            // =================================================
+            // ÍCONE DO INVESTIMENTO
+            // =================================================
+
+            const icone =
+                obterIconeCategoria(
+                    categoriaAtual
+                );
+
+
+            // =================================================
+            // LINHA
+            // =================================================
+
+            const tr =
+                document.createElement("tr");
+
+
+            tr.className =
+                "investment-row";
+
+
+            tr.innerHTML = `
+
+                <td>
+
+                    <div class="investment-asset">
+
+                        <div class="investment-asset-icon">
+
+                            <i class="fa-solid ${icone}"></i>
+
+                        </div>
+
+
+                        <div class="investment-asset-info">
+
+                            <strong>
+                                ${escaparHTML(
+                identificador
+            )}
+                            </strong>
+
+                            <span>
+                                ${escaparHTML(
+                nome
+            )}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+
+                <td>
+
+                    <span class="investment-type">
+
+                        ${escaparHTML(
+                tipo
+            )}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    ${quantidadeTexto}
+
+                </td>
+
+
+                <td>
+
+                    ${formatarMoeda(
+                precoMedio
+            )}
+
+                </td>
+
+
+                <td>
+
+                    ${formatarMoeda(
+                precoAtual
+            )}
+
+                </td>
+
+
+                <td>
+
+                    <strong>
+
+                        ${formatarMoeda(
+                valorAtual
+            )}
+
+                    </strong>
+
+                </td>
+
+
+                <td>
+
+                    <span class="${classeRentabilidade}">
+
+                        ${textoRentabilidade}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <div class="investment-actions">
+
+                        <button
+                            type="button"
+                            class="edit-investment"
+                            data-id="${investimento.id}"
+                            title="Editar investimento"
+                            aria-label="Editar investimento"
+                        >
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="delete-investment"
+                            data-id="${investimento.id}"
+                            title="Excluir investimento"
+                            aria-label="Excluir investimento"
+                        >
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </button>
+
+                    </div>
+
+                </td>
+
+            `;
+
+
+            lista.appendChild(tr);
+
+        });
+
+    });
+
+}// ============================================================
 // TIPO DO ATIVO
 // ============================================================
 
@@ -2573,6 +3495,7 @@ async function iniciarInvestimentos() {
 
     await carregarUsuario();
 
+    configurarGraficos();
 
     await carregarInvestimentos();
 
@@ -2635,26 +3558,26 @@ function escaparHTML(valor) {
     return String(
         valor || ""
     )
-    .replace(
-        /&/g,
-        "&amp;"
-    )
-    .replace(
-        /</g,
-        "&lt;"
-    )
-    .replace(
-        />/g,
-        "&gt;"
-    )
-    .replace(
-        /"/g,
-        "&quot;"
-    )
-    .replace(
-        /'/g,
-        "&#039;"
-    );
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
 
 }
 
@@ -3003,7 +3926,7 @@ function obterTipoAutocomplete(
             ativo.subType ||
             ""
         )
-        .toLowerCase();
+            .toLowerCase();
 
 
     if (

@@ -18,7 +18,7 @@
 
     <!-- Mantenha seu common.css existente -->
     <link rel="stylesheet" href="./css/ai-assistente.css">
-    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="./css/investimentos.css">
     <link rel="stylesheet" href="./css/theme.css">
     <link rel="stylesheet" href="./css/animacoes.css">
@@ -186,6 +186,91 @@
                     </article>
 
                 </div>
+
+                <!-- =========================================================
+                     GRÁFICOS DA CARTEIRA
+                ========================================================= -->
+                <section class="investments-charts" aria-label="Análise da carteira">
+
+                    <article class="chart-card patrimonio-chart-card">
+
+                        <div class="chart-card-header">
+                            <div>
+                                <h3>Evolução do Patrimônio</h3>
+                                <p id="patrimonioChartSubtitulo">Histórico registrado pela sua carteira.</p>
+                            </div>
+
+                            <div class="chart-filters">
+                                <label class="sr-only" for="filtroPeriodoPatrimonio">Período</label>
+                                <select id="filtroPeriodoPatrimonio">
+                                    <option value="12">Últimos 12 Meses</option>
+                                    <option value="6">Últimos 6 Meses</option>
+                                    <option value="3">Últimos 3 Meses</option>
+                                </select>
+
+                                <label class="sr-only" for="filtroTipoPatrimonio">Tipo</label>
+                                <select id="filtroTipoPatrimonio">
+                                    <option value="todos">Todos os tipos</option>
+                                    <option value="Ações">Ações</option>
+                                    <option value="FIIs">FIIs</option>
+                                    <option value="Renda Fixa">Renda Fixa</option>
+                                    <option value="Tesouro Direto">Tesouro Direto</option>
+                                    <option value="ETFs">ETFs</option>
+                                    <option value="Criptomoedas">Criptomoedas</option>
+                                    <option value="Fundos">Fundos</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="chart-legend">
+                            <span><i class="legend-dot aplicado"></i>Valor aplicado</span>
+                            <span><i class="legend-dot ganho"></i>Ganho de Capital</span>
+                        </div>
+
+                        <div class="patrimonio-chart-wrapper">
+                            <canvas id="graficoEvolucaoPatrimonio"></canvas>
+                            <div id="patrimonioChartEmpty" class="chart-empty" hidden>
+                                <i class="fa-solid fa-chart-line"></i>
+                                <strong>Histórico começando agora</strong>
+                                <span>O FinTrack vai registrar sua carteira automaticamente a partir de hoje.</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="chart-card ativos-chart-card">
+
+                        <div class="chart-card-header">
+                            <div>
+                                <h3>Ativos na Carteira</h3>
+                                <p>Distribuição atual por tipo de investimento.</p>
+                            </div>
+
+                            <label class="sr-only" for="filtroTipoAtivos">Tipo</label>
+                            <select id="filtroTipoAtivos">
+                                <option value="todos">Todos os tipos</option>
+                                <option value="Ações">Ações</option>
+                                <option value="FIIs">FIIs</option>
+                                <option value="Renda Fixa">Renda Fixa</option>
+                                <option value="Tesouro Direto">Tesouro Direto</option>
+                                <option value="ETFs">ETFs</option>
+                                <option value="Criptomoedas">Criptomoedas</option>
+                                <option value="Fundos">Fundos</option>
+                            </select>
+                        </div>
+
+                        <div class="ativos-chart-content">
+                            <div class="ativos-donut-wrapper">
+                                <canvas id="graficoAtivosCarteira"></canvas>
+                                <div id="donutCentro" class="donut-center">
+                                    <strong>R$ 0,00</strong>
+                                    <span>Patrimônio</span>
+                                </div>
+                            </div>
+                            <div id="legendaAtivosCarteira" class="ativos-legenda"></div>
+                        </div>
+                    </article>
+
+                </section>
 
                 <section class="investments-panel">
 
@@ -483,6 +568,7 @@
     </div>
 
     <!-- Supabase primeiro -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./JS/supabase.js"></script>
     <script src="./JS/notificacoes.js"></script>

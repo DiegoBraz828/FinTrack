@@ -178,6 +178,429 @@
 
 
 /* =========================================================
+   GRÁFICOS DA CARTEIRA
+   ========================================================= */
+
+.investments-charts {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.chart-card {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.chart-card-header {
+    min-height: 76px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.chart-card-header h3 {
+    margin: 0;
+    color: var(--white);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.chart-card-header p {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.chart-filters {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.chart-filters select,
+.chart-card-header > select {
+    min-width: 150px;
+    height: 40px;
+    padding: 0 34px 0 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 11px;
+    outline: none;
+    cursor: pointer;
+}
+
+.chart-filters select:focus,
+.chart-card-header > select:focus {
+    border-color: rgba(0, 210, 106, .35);
+}
+
+.chart-legend {
+    display: flex;
+    gap: 22px;
+    padding: 18px 22px 0;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    border-radius: 3px;
+}
+
+.legend-dot.aplicado { background: #2dbb79; }
+.legend-dot.ganho { background: #91e4bf; }
+
+.patrimonio-chart-wrapper {
+    position: relative;
+    height: 330px;
+    padding: 16px 22px 22px;
+}
+
+.chart-empty {
+    position: absolute;
+    inset: 16px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.chart-empty i {
+    margin-bottom: 5px;
+    color: var(--green);
+    font-size: 28px;
+}
+
+.chart-empty strong {
+    color: var(--white);
+    font-size: 13px;
+}
+
+.chart-empty span {
+    max-width: 290px;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* O atributo hidden precisa realmente esconder o estado vazio */
+.chart-empty[hidden] {
+    display: none !important;
+}
+.ativos-chart-content {
+    min-height: 330px;
+    padding: 18px 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 175px;
+    align-items: center;
+    gap: 12px;
+}
+
+.ativos-donut-wrapper {
+    position: relative;
+    width: 100%;
+    height: 275px;
+}
+
+.ativos-donut-wrapper canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.patrimonio-chart-wrapper canvas,
+.ativos-donut-wrapper canvas {
+    display: block;
+    max-width: 100% !important;
+}
+
+.donut-center {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    pointer-events: none;
+}
+
+.donut-center strong {
+    font-size: 15px;
+    line-height: 1.15;
+}
+
+.donut-center span {
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+.ativos-legenda {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.ativo-legenda-item {
+    display: grid;
+    grid-template-columns: 11px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+}
+
+.ativo-legenda-cor {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.ativo-legenda-nome {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ativo-legenda-percentual {
+    color: var(--white);
+    font-weight: 500;
+}
+
+.chart-empty-small {
+    padding: 20px 0;
+    color: var(--text-muted);
+    font-size: 10px;
+    text-align: center;
+}
+
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* =========================================================
+   RESPONSIVO DOS GRÁFICOS
+========================================================= */
+
+/* Notebook / tablet */
+@media (max-width: 1100px) {
+
+    .investments-charts {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
+
+
+/* Tablet */
+@media (max-width: 900px) {
+
+    .investments-page {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .chart-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .chart-filters {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .chart-filters select,
+    .chart-card-header > select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .patrimonio-chart-wrapper {
+        height: 300px;
+    }
+
+}
+
+
+/* Celular */
+@media (max-width: 600px) {
+
+    .investments-page {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 15px 30px;
+        box-sizing: border-box;
+    }
+
+    .investments-charts {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .chart-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .chart-card-header {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .chart-card-header h3 {
+        font-size: 15px;
+    }
+
+    .chart-card-header p {
+        max-width: 100%;
+        line-height: 1.45;
+    }
+
+    .chart-filters {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .chart-filters select,
+    .chart-card-header > select {
+        width: 100%;
+        height: 42px;
+        box-sizing: border-box;
+    }
+
+    .chart-legend {
+        padding: 15px 16px 0;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 10px;
+    }
+
+    .patrimonio-chart-wrapper {
+        width: 100%;
+        height: 260px;
+        padding: 12px 10px 16px;
+        box-sizing: border-box;
+    }
+
+    .chart-empty {
+        inset: 12px 10px 16px;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .chart-empty strong {
+        font-size: 13px;
+    }
+
+    .chart-empty span {
+        max-width: 260px;
+        font-size: 10px;
+    }
+
+    .ativos-chart-content {
+        width: 100%;
+        min-height: auto;
+        padding: 12px 16px 18px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+
+        box-sizing: border-box;
+    }
+
+    .ativos-donut-wrapper {
+        width: 100%;
+        height: 250px;
+    }
+
+    .ativos-legenda {
+        width: 100%;
+        padding: 0;
+        gap: 10px;
+    }
+
+    .ativo-legenda-item {
+        grid-template-columns: 10px minmax(0, 1fr) auto;
+        font-size: 11px;
+    }
+
+}
+
+
+/* Celular pequeno */
+@media (max-width: 400px) {
+
+    .investments-page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .chart-card-header {
+        padding: 14px;
+    }
+
+    .chart-legend {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .patrimonio-chart-wrapper {
+        height: 230px;
+    }
+
+    .ativos-donut-wrapper {
+        height: 220px;
+    }
+
+    .donut-center strong {
+        font-size: 15px;
+    }
+
+}
+
+/* =========================================================
    PAINEL DE INVESTIMENTOS
    ========================================================= */
 
@@ -258,9 +681,15 @@
 
 .table-wrapper {
     width: 100%;
+    max-width: 100%;
     overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
 }
 
+.investments-table {
+    min-width: 850px;
+}
 .investments-table {
     width: 100%;
     border-collapse: collapse;
@@ -1088,5 +1517,457 @@
 @media (max-width: 600px) {
     .investment-extra-fields .form-row {
         grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   CABEÇALHO RESPONSIVO
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .page-heading {
+        width: 100%;
+        gap: 14px;
+    }
+
+    .page-heading > div {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .page-heading h2 {
+        font-size: 19px;
+    }
+
+    .page-heading p {
+        line-height: 1.5;
+    }
+
+    .page-heading .btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .summary-grid {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .summary-card {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+}
+
+/* =========================================================
+   SEPARAÇÃO DOS INVESTIMENTOS POR CATEGORIA
+========================================================= */
+
+.investment-category-row td {
+    padding: 0 !important;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    background: rgba(255, 255, 255, 0.018);
+}
+
+
+.investment-category-header {
+    width: 100%;
+
+    padding: 13px 18px;
+
+    box-sizing: border-box;
+}
+
+
+.investment-category-title {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.investment-category-icon {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: rgba(0, 210, 106, 0.10);
+    color: #00d26a;
+
+    font-size: 12px;
+}
+
+
+.investment-category-title strong {
+    color: var(--white);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+.investment-category-title span {
+    color: var(--text-muted);
+
+    font-size: 11px;
+}
+
+.investment-category-row td {
+    position: relative;
+}
+
+.investment-category-row td::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 3px;
+
+    background: #00d26a;
+}
+
+/* =========================================================
+   GRUPOS DE INVESTIMENTOS
+========================================================= */
+
+.investment-category-row td {
+    padding: 0 !important;
+
+    background: rgba(255, 255, 255, 0.018);
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    position: relative;
+}
+
+
+.investment-category-row td::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 3px;
+
+    background: #00d26a;
+}
+
+
+.investment-category-header {
+    width: 100%;
+
+    padding: 13px 18px;
+
+    box-sizing: border-box;
+}
+
+
+.investment-category-title {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.investment-category-icon {
+    width: 30px;
+    height: 30px;
+
+    flex: 0 0 30px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: rgba(0, 210, 106, 0.10);
+
+    color: #00d26a;
+
+    font-size: 12px;
+}
+
+
+.investment-category-title strong {
+    color: var(--white);
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+.investment-category-title span {
+    color: var(--text-muted);
+
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+
+    .investment-category-header {
+        padding: 11px 14px;
+    }
+
+    .investment-category-title {
+        gap: 8px;
+    }
+
+    .investment-category-icon {
+        width: 28px;
+        height: 28px;
+
+        flex-basis: 28px;
+    }
+
+    .investment-category-title strong {
+        font-size: 12px;
+    }
+
+    .investment-category-title span {
+        font-size: 10px;
+    }
+
+}
+
+/* =========================================================
+   CORREÇÃO FINAL — TABELA E GRUPOS DE INVESTIMENTOS
+   ========================================================= */
+
+/* A tabela continua com rolagem horizontal em telas pequenas. */
+.table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.investments-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+/* Linhas criadas pelo investimentos.js */
+.investments-table .investment-row td {
+    padding: 18px 16px;
+    color: var(--white);
+    font-size: 12px;
+    border-bottom: 1px solid rgba(120, 144, 173, .08);
+    white-space: nowrap;
+}
+
+.investments-table .investment-row:hover {
+    background: rgba(255, 255, 255, .015);
+}
+
+.investment-asset {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 280px;
+}
+
+.investment-asset-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: rgba(0, 210, 106, .10);
+    color: var(--green);
+    font-size: 13px;
+}
+
+.investment-asset-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.investment-asset-info strong {
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.investment-asset-info span {
+    max-width: 330px;
+    overflow: hidden;
+    color: var(--text-muted);
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.investment-type {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: var(--card-hover);
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+.profit {
+    color: var(--green) !important;
+    font-weight: 600;
+}
+
+.loss {
+    color: var(--danger) !important;
+    font-weight: 600;
+}
+
+/* Cabeçalho de cada categoria */
+.investments-table .investment-category-row td {
+    padding: 0 !important;
+    position: relative;
+    background: rgba(255, 255, 255, .018);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.investments-table .investment-category-row td::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--green);
+}
+
+.investment-category-header {
+    width: 100%;
+    padding: 12px 18px;
+    box-sizing: border-box;
+}
+
+.investment-category-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.investment-category-icon {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(0, 210, 106, .10);
+    color: var(--green);
+    font-size: 12px;
+}
+
+.investment-category-title strong {
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.investment-category-title span {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.investment-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.edit-investment,
+.delete-investment {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.edit-investment {
+    background: rgba(73, 194, 255, .08);
+    color: var(--blue);
+}
+
+.edit-investment:hover {
+    background: rgba(73, 194, 255, .15);
+    border-color: rgba(73, 194, 255, .18);
+}
+
+.delete-investment {
+    background: rgba(255, 77, 103, .08);
+    color: var(--danger);
+}
+
+.delete-investment:hover {
+    background: rgba(255, 77, 103, .15);
+    border-color: rgba(255, 77, 103, .18);
+}
+
+@media (max-width: 700px) {
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .investments-table {
+        min-width: 900px;
+    }
+
+    .investment-category-header {
+        padding: 11px 14px;
+    }
+
+    .investment-category-title {
+        gap: 8px;
+    }
+
+    .investment-category-icon {
+        width: 28px;
+        height: 28px;
+        flex-basis: 28px;
     }
 }
