@@ -2169,3 +2169,1536 @@
 @media(max-width:700px){.investment-category-grid{grid-template-columns:1fr}.investment-form-stepbar{align-items:flex-start}.investment-category-summary{display:none}.buy-investment span{display:none}.buy-investment{padding:6px 7px}}
 
 .investment-category-toggle{width:28px;height:28px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.025);color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.investment-category-toggle:hover{color:var(--green);border-color:rgba(0,210,106,.35)}.investment-category-toggle.collapsed{background:rgba(0,210,106,.06);color:var(--green)}
+
+/* =========================================================
+   BLOCOS DE CARTEIRA — ESTILO POR CATEGORIA
+   ========================================================= */
+
+/* O cabeçalho geral deixa de ser necessário porque cada bloco
+   possui seu próprio cabeçalho de colunas. */
+.investments-table > thead {
+    display: none;
+}
+
+.investments-table .investment-category-row {
+    cursor: pointer;
+}
+
+.investments-table .investment-category-row td {
+    padding: 0 !important;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background .18s ease, box-shadow .18s ease;
+}
+
+.investments-table .investment-category-row:hover td {
+    background: var(--card-hover);
+}
+
+.investments-table .investment-category-row.is-collapsed td {
+    border-bottom-color: var(--border);
+}
+
+.investments-table .investment-category-header {
+    min-height: 64px;
+    padding: 11px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.investment-category-title {
+    min-width: 0;
+}
+
+.investment-category-title > div {
+    flex: 0 0 auto;
+}
+
+.investment-category-summary {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-left: auto;
+}
+
+.investment-category-summary span {
+    color: var(--text-muted);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.investment-category-summary strong {
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.investment-category-toggle {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--background-secondary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.investment-category-toggle:hover {
+    color: var(--green);
+    border-color: rgba(0, 210, 106, .35);
+    background: rgba(0, 210, 106, .06);
+}
+
+.investment-category-toggle.collapsed {
+    color: var(--green);
+    background: rgba(0, 210, 106, .06);
+}
+
+/* Linha de títulos dentro de cada bloco. */
+.investments-table .investment-category-columns {
+    background: rgba(255, 255, 255, .018);
+}
+
+.investments-table .investment-category-columns th {
+    padding: 10px 16px;
+    color: var(--text-muted);
+    background: transparent;
+    border-bottom: 1px solid rgba(120, 144, 173, .10);
+    font-size: 10px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.investments-table .investment-category-columns th:first-child {
+    padding-left: 18px;
+}
+
+.investments-table .investment-category-columns th:last-child {
+    text-align: right;
+    padding-right: 18px;
+}
+
+.investments-table .investment-row td:last-child {
+    text-align: right;
+}
+
+.investments-table .investment-row {
+    background: var(--card);
+}
+
+.investments-table .investment-row:hover {
+    background: rgba(0, 210, 106, .025);
+}
+
+@media (max-width: 700px) {
+    .investments-table .investment-category-header {
+        min-height: 58px;
+        padding: 10px 14px;
+    }
+
+    .investment-category-summary {
+        gap: 8px;
+    }
+
+    .investment-category-summary span {
+        display: none;
+    }
+
+    .investment-category-toggle {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+    }
+}
+
+/* =========================================================
+   LANÇAMENTO — COMPRA / VENDA
+   ========================================================= */
+
+.investment-operation-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(148, 163, 184, .10);
+}
+
+.investment-operation {
+    min-height: 42px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.investment-operation i {
+    font-size: 12px;
+}
+
+.investment-operation.active {
+    background: var(--card);
+    color: var(--white);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
+}
+
+.investment-operation.active i {
+    color: var(--green);
+}
+
+.investment-operation.disabled {
+    cursor: not-allowed;
+    opacity: .62;
+}
+
+.investment-operation.disabled i {
+    color: #ff8fa3;
+}
+
+@media (max-width: 700px) {
+    .investment-operation-switch {
+        margin-bottom: 14px;
+    }
+}
+
+/* =========================================================
+   LANÇAMENTO — VISUAL DO MODELO ENVIADO PELO USUÁRIO
+   Mantém o restante da página intacto.
+========================================================= */
+.investment-launch-modal{
+    width:min(650px,calc(100vw - 28px));
+    max-height:calc(100vh - 28px);
+    padding:0;
+    overflow:auto;
+    background:#fff;
+    color:#34363d;
+    border:1px solid #dfe3e9;
+    border-radius:9px;
+    box-shadow:0 22px 60px rgba(20,30,45,.28);
+}
+.investment-launch-modal .launch-modal-header{
+    position:relative;
+    min-height:64px;
+    display:flex;
+    align-items:center;
+    padding:0 54px 0 24px;
+    border-bottom:1px solid #e4e7eb;
+}
+.investment-launch-modal .launch-modal-header h2{
+    margin:0;
+    color:#34363d;
+    font-size:21px;
+    line-height:1.2;
+    font-weight:500;
+}
+.investment-launch-modal .modal-close{
+    top:50%;right:17px;transform:translateY(-50%);
+    width:34px;height:34px;
+    border:0;background:transparent;color:#71839b;
+    font-size:22px;border-radius:7px;
+}
+.investment-launch-modal .modal-close:hover{background:#f3f5f7;color:#52657c}
+.investment-launch-modal .investment-add-form{display:block;padding:22px 24px 18px}
+.investment-launch-modal .launch-modal-subtitle{display:none}
+.investment-launch-modal .investment-operation-switch{
+    height:47px;margin:0 0 28px;padding:4px;
+    gap:0;border-radius:12px;background:#eef0f2;
+}
+.investment-launch-modal .investment-operation{
+    min-width:0;border:0;border-radius:9px;background:transparent;color:#8a97a9;
+    font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.investment-launch-modal .investment-operation.active{
+    background:#fff;color:#34435b;box-shadow:0 3px 9px rgba(28,39,54,.10)
+}
+.investment-launch-modal .investment-operation i{color:#00cfa0;font-size:13px}
+.investment-launch-modal .investment-operation.disabled i{color:#ff91ae}
+.investment-launch-modal .launch-form-grid,
+.investment-launch-modal .launch-special-row{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.investment-launch-modal .form-group{margin-bottom:18px}
+.investment-launch-modal .form-group label{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:7px;color:#7387a1;font-size:13px;font-weight:500;
+}
+.investment-launch-modal .form-group label small{margin:0;color:#7387a1;font-size:11px;font-weight:400}
+.investment-launch-modal .form-group input,
+.investment-launch-modal .form-group select{
+    width:100%;height:42px;box-sizing:border-box;
+    padding:0 13px;border:1px solid #d6dde6;border-radius:8px;
+    background:#fff;color:#3d4149;font-family:inherit;font-size:14px;
+    outline:none;box-shadow:none;
+}
+.investment-launch-modal .form-group input:focus,
+.investment-launch-modal .form-group select:focus{
+    border-color:#b9c7d8;box-shadow:0 0 0 2px rgba(79,125,176,.08)
+}
+.investment-launch-modal .launch-select-like{position:relative}
+.investment-launch-modal .launch-select-like input{padding-right:38px}
+.investment-launch-modal .launch-field-arrow{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#8c929a;font-size:10px;pointer-events:none}
+.investment-launch-modal .ticker-suggestions{
+    background:#fff;border-color:#d7dee7;box-shadow:0 12px 25px rgba(30,45,65,.15);border-radius:8px
+}
+.investment-launch-modal .ticker-suggestion{color:#34363d}
+.investment-launch-modal .ticker-suggestion strong{color:#34363d}
+.investment-launch-modal .ticker-suggestion span{color:#8290a2}
+.investment-launch-modal .ticker-suggestion:hover,.investment-launch-modal .ticker-suggestion.selected{background:#f3f6f8}
+.investment-launch-modal .money-input,.investment-launch-modal .input-unit{display:flex;height:42px}
+.investment-launch-modal .money-input span,.investment-launch-modal .input-unit span{
+    min-width:55px;display:flex;align-items:center;justify-content:center;
+    background:#e5e7ea;color:#34363d;border-radius:8px 0 0 8px;font-size:13px
+}
+.investment-launch-modal .input-unit span{min-width:55px;border-radius:0 8px 8px 0}
+.investment-launch-modal .money-input input,.investment-launch-modal .input-unit input{border-radius:0 8px 8px 0}
+.investment-launch-modal .input-unit input{border-radius:8px 0 0 8px}
+.investment-launch-modal .launch-total-row{
+    min-height:41px;margin:8px 0 24px;padding:0 13px;box-sizing:border-box;
+    display:flex;align-items:center;justify-content:space-between;
+    border-radius:8px;background:#e4e6e9;color:#34363d;font-size:16px
+}
+.investment-launch-modal .launch-total-row strong:last-child{font-weight:600}
+.investment-launch-modal .launch-modal-actions{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:0
+}
+.investment-launch-modal .launch-modal-actions .btn-cancel{
+    min-height:40px;padding:0 16px;border:1px solid #edf0f2;border-radius:9px;background:#fff;color:#41444a;font-size:13px
+}
+.investment-launch-modal .launch-modal-actions .btn-primary{
+    min-height:40px;padding:0 18px;border:0;border-radius:9px;background:#303138;color:#fff;font-size:13px;font-weight:600
+}
+.investment-launch-modal .launch-modal-actions .btn-primary:hover{background:#25262c}
+.investment-launch-modal .category-select-hidden{display:none!important}
+.investment-launch-modal .compat-hidden-select{display:none!important}
+.investment-launch-modal .launch-renda-extra,
+.investment-launch-modal .launch-tesouro-fields,
+.investment-launch-modal .launch-international-fields{margin-top:0}
+.investment-launch-modal .launch-advanced-row{margin-top:0}
+.investment-launch-modal .liquidity-switch-group{position:relative}
+.investment-launch-modal .mini-switch{display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:8px;cursor:pointer}
+.investment-launch-modal .mini-switch input{display:none}
+.investment-launch-modal .mini-switch span{width:31px;height:17px;border-radius:20px;background:#dce1e7;position:relative;display:block}
+.investment-launch-modal .mini-switch span:after{content:"";position:absolute;top:3px;left:3px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:.18s}
+.investment-launch-modal .mini-switch input:checked + span{background:#2f343b}
+.investment-launch-modal .mini-switch input:checked + span:after{left:17px}
+.investment-launch-modal #tickerGroup,.investment-launch-modal #tipoAtivoGroup{min-width:0}
+
+@media(max-width:700px){
+    .investment-launch-modal{width:calc(100vw - 20px);max-height:calc(100vh - 20px);border-radius:9px}
+    .investment-launch-modal .launch-modal-header{min-height:57px;padding-left:18px}
+    .investment-launch-modal .launch-modal-header h2{font-size:18px}
+    .investment-launch-modal .investment-add-form{padding:18px 14px 14px}
+    .investment-launch-modal .launch-form-grid,.investment-launch-modal .launch-special-row{grid-template-columns:1fr;gap:0}
+    .investment-launch-modal .investment-operation-switch{margin-bottom:22px}
+    .investment-launch-modal .launch-modal-actions{flex-direction:row}
+    .investment-launch-modal .launch-modal-actions .btn-primary{flex:1}
+}
+
+/* =========================================================
+   FINTRACK — IDENTIDADE VISUAL DOS INVESTIMENTOS
+   Mantém a estrutura e a funcionalidade atuais, apenas
+   substituindo o acabamento genérico pelo visual do FinTrack.
+   ========================================================= */
+
+/* Blocos das categorias */
+.investments-table .investment-category-row > td {
+    padding: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+}
+
+.investments-table .investment-category-header {
+    min-height: 70px;
+    padding: 12px 18px;
+    background: var(--card);
+    border: 0;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease;
+}
+
+.investments-table .investment-category-header:hover {
+    background: var(--card-hover);
+}
+
+.investment-category-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.investment-category-title > strong {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.investment-category-title > span {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.investment-category-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: rgba(0, 210, 106, .10);
+    color: var(--green);
+    border: 1px solid rgba(0, 210, 106, .10);
+}
+
+.investment-category-summary {
+    gap: 22px;
+}
+
+.investment-category-summary span {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.investment-category-summary strong {
+    color: var(--white);
+    font-size: 12px;
+}
+
+.investment-category-toggle {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--background-secondary);
+    color: var(--text-secondary);
+}
+
+.investment-category-toggle:hover,
+.investment-category-toggle.collapsed {
+    color: var(--green);
+    border-color: rgba(0, 210, 106, .28);
+    background: rgba(0, 210, 106, .07);
+}
+
+.investments-table .investment-category-columns {
+    background: var(--background-secondary);
+}
+
+.investments-table .investment-category-columns th {
+    padding: 11px 16px;
+    color: var(--text-muted);
+    background: var(--background-secondary);
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .01em;
+}
+
+.investments-table .investment-row {
+    background: var(--card);
+    border-bottom: 1px solid rgba(120, 144, 173, .08);
+}
+
+.investments-table .investment-row:hover {
+    background: rgba(0, 210, 106, .035);
+}
+
+/* Modal de lançamento com a identidade FinTrack */
+.investment-launch-modal {
+    width: min(650px, calc(100vw - 28px));
+    max-height: calc(100vh - 28px);
+    background: var(--card);
+    color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .48);
+}
+
+.investment-launch-modal .launch-modal-header {
+    min-height: 68px;
+    padding: 0 58px 0 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+}
+
+.investment-launch-modal .launch-modal-header h2 {
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.investment-launch-modal .modal-close {
+    color: var(--text-muted);
+}
+
+.investment-launch-modal .modal-close:hover {
+    background: var(--card-hover);
+    color: var(--white);
+}
+
+.investment-launch-modal .investment-add-form {
+    padding: 22px 24px 20px;
+}
+
+.investment-launch-modal .investment-operation-switch {
+    background: var(--background-secondary);
+    border: 1px solid var(--border);
+}
+
+.investment-launch-modal .investment-operation {
+    color: var(--text-muted);
+}
+
+.investment-launch-modal .investment-operation.active {
+    background: var(--card-hover);
+    color: var(--white);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .18);
+}
+
+.investment-launch-modal .investment-operation.active i {
+    color: var(--green);
+}
+
+.investment-launch-modal .investment-operation.disabled i {
+    color: var(--danger, #ff6570);
+}
+
+.investment-launch-modal .form-group label {
+    color: var(--text-muted);
+}
+
+.investment-launch-modal .form-group label small {
+    color: var(--text-muted);
+}
+
+.investment-launch-modal .form-group input,
+.investment-launch-modal .form-group select,
+.investment-launch-modal .launch-select-like input {
+    border: 1px solid var(--border);
+    background: var(--background-secondary);
+    color: var(--white);
+}
+
+.investment-launch-modal .form-group input::placeholder {
+    color: var(--text-muted);
+    opacity: .72;
+}
+
+.investment-launch-modal .form-group input:focus,
+.investment-launch-modal .form-group select:focus {
+    border-color: rgba(0, 210, 106, .48);
+    box-shadow: 0 0 0 3px rgba(0, 210, 106, .08);
+}
+
+.investment-launch-modal .launch-field-arrow {
+    color: var(--text-muted);
+}
+
+.investment-launch-modal .ticker-suggestions {
+    background: var(--card);
+    border-color: var(--border);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .38);
+}
+
+.investment-launch-modal .ticker-suggestion,
+.investment-launch-modal .ticker-suggestion strong {
+    color: var(--white);
+}
+
+.investment-launch-modal .ticker-suggestion span {
+    color: var(--text-muted);
+}
+
+.investment-launch-modal .ticker-suggestion:hover,
+.investment-launch-modal .ticker-suggestion.selected {
+    background: var(--card-hover);
+}
+
+.investment-launch-modal .money-input span,
+.investment-launch-modal .input-unit span {
+    background: var(--card-hover);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+
+.investment-launch-modal .money-input input,
+.investment-launch-modal .input-unit input {
+    border-left: 0;
+}
+
+.investment-launch-modal .launch-total-row {
+    min-height: 48px;
+    margin: 10px 0 24px;
+    padding: 0 15px;
+    background: var(--background-secondary);
+    border: 1px solid var(--border);
+    color: var(--white);
+    border-radius: 10px;
+}
+
+.investment-launch-modal .launch-total-row strong:last-child {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.investment-launch-modal .launch-modal-actions .btn-cancel {
+    border: 1px solid var(--border);
+    background: var(--card-hover);
+    color: var(--text-secondary);
+}
+
+.investment-launch-modal .launch-modal-actions .btn-cancel:hover {
+    color: var(--white);
+    border-color: rgba(255,255,255,.16);
+}
+
+.investment-launch-modal .launch-modal-actions .btn-primary {
+    background: var(--green);
+    color: #04120b;
+    border: 0;
+}
+
+.investment-launch-modal .launch-modal-actions .btn-primary:hover {
+    background: #08df76;
+}
+
+.investment-launch-modal .mini-switch span {
+    background: var(--card-hover);
+    border: 1px solid var(--border);
+}
+
+.investment-launch-modal .mini-switch input:checked + span {
+    background: var(--green);
+}
+
+@media (max-width: 700px) {
+    .investments-table .investment-category-header {
+        min-height: 62px;
+        padding: 10px 14px;
+    }
+
+    .investment-category-icon {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+    .investment-category-summary {
+        gap: 8px;
+    }
+
+    .investment-launch-modal .investment-add-form {
+        padding: 18px 16px 16px;
+    }
+}
+
+/* =========================================================
+   FINTRACK — ACABAMENTO VISUAL FINAL
+   Mantém a estrutura funcional e aplica a identidade visual
+   escura, verde e arredondada do FinTrack.
+   ========================================================= */
+
+.investments-page {
+    max-width: 1600px;
+    padding: 28px 34px 42px;
+}
+
+.page-heading h2,
+.card-heading h3,
+.chart-card-header h3,
+.summary-value,
+.investment-category-title strong {
+    color: var(--white);
+}
+
+.page-heading p,
+.card-heading p,
+.chart-card-header p,
+.investments-notice,
+.investment-category-title span {
+    color: var(--text-muted);
+}
+
+.btn-primary {
+    background: var(--green);
+    color: #06140d;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 210, 106, .12);
+}
+
+.btn-primary:hover {
+    background: #10e783;
+    box-shadow: 0 10px 24px rgba(0, 210, 106, .18);
+}
+
+.summary-card,
+.chart-card,
+.investments-panel,
+.investments-notice {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.summary-card {
+    min-height: 108px;
+    padding: 19px 20px;
+}
+
+.summary-card:hover {
+    border-color: rgba(0, 210, 106, .28);
+    transform: translateY(-2px);
+}
+
+.investments-charts {
+    gap: 18px;
+}
+
+.chart-card {
+    box-shadow: none;
+}
+
+.chart-card-header {
+    padding: 22px 22px 0;
+}
+
+.chart-card-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.chart-card-header p {
+    font-size: 11px;
+}
+
+.chart-filters select,
+.chart-card-header select {
+    background: var(--input-bg);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.investments-panel {
+    overflow: hidden;
+    padding: 0;
+}
+
+.card-heading {
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.refresh-button,
+.icon-button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--input-bg);
+    color: var(--text-secondary);
+}
+
+.refresh-button:hover,
+.icon-button:hover {
+    color: var(--green);
+    border-color: rgba(0, 210, 106, .35);
+    background: rgba(0, 210, 106, .08);
+}
+
+.table-wrapper {
+    background: transparent;
+}
+
+.investments-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.investments-table thead th,
+.investment-category-columns th {
+    background: var(--background-secondary);
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+}
+
+.investments-table tbody td {
+    background: var(--card);
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(148, 163, 184, .08);
+}
+
+.investments-table tbody tr:not(.investment-category-row):hover td {
+    background: var(--card-hover);
+}
+
+.investment-category-row {
+    cursor: pointer;
+}
+
+.investment-category-row td {
+    background: var(--background-secondary) !important;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.investment-category-header {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 13px 22px;
+    transition: background .18s ease;
+}
+
+.investment-category-row:hover .investment-category-header {
+    background: rgba(0, 210, 106, .045);
+}
+
+.investment-category-title {
+    min-width: 0;
+    gap: 12px;
+}
+
+.investment-category-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    border: 1px solid rgba(0, 210, 106, .18);
+    border-radius: 10px;
+    background: rgba(0, 210, 106, .09);
+    color: var(--green);
+    font-size: 13px;
+}
+
+.investment-category-title strong {
+    font-size: 13px;
+}
+
+.investment-category-title span {
+    font-size: 11px;
+}
+
+.investment-category-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.investment-category-summary strong {
+    margin-left: 4px;
+    color: var(--white);
+    font-weight: 600;
+}
+
+.investment-category-toggle {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.investment-category-toggle:hover {
+    color: var(--green);
+    border-color: rgba(0, 210, 106, .35);
+}
+
+.investment-category-columns th {
+    padding: 12px 14px;
+    background: var(--card);
+}
+
+.investment-category-row + .investment-category-columns th {
+    border-bottom: 1px solid var(--border);
+}
+
+.investments-table .investment-category-row td::before {
+    width: 3px;
+    background: var(--green);
+}
+
+.investments-table .investment-logo,
+.investments-table .investment-logo-initials {
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+}
+
+.investments-table .btn-edit,
+.investments-table .btn-delete,
+.investments-table .btn-buy {
+    border-radius: 8px;
+}
+
+.empty-investments {
+    padding: 55px 24px;
+    background: var(--card);
+}
+
+.investments-notice {
+    margin-top: 18px;
+    padding: 14px 17px;
+    background: rgba(0, 210, 106, .045);
+    border-color: rgba(0, 210, 106, .14);
+}
+
+/* Modal de lançamento com a identidade FinTrack */
+.investment-launch-modal {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .42) !important;
+    color: var(--white);
+}
+
+.investment-launch-modal .launch-modal-header {
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.investment-launch-modal .launch-modal-header h2,
+.investment-launch-modal .modal-title h2,
+.investment-launch-modal .investment-step-head strong,
+.investment-launch-modal .investment-form-stepbar strong {
+    color: var(--white) !important;
+}
+
+.investment-launch-modal .modal-close {
+    color: var(--text-muted) !important;
+}
+
+.investment-launch-modal .modal-close:hover {
+    background: rgba(0, 210, 106, .08) !important;
+    color: var(--green) !important;
+}
+
+.investment-launch-modal .investment-operation-switch {
+    background: var(--background-secondary) !important;
+    border: 1px solid var(--border);
+}
+
+.investment-launch-modal .investment-operation.active {
+    background: var(--card-hover) !important;
+    color: var(--white) !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .18) !important;
+}
+
+.investment-launch-modal .investment-operation:not(.active) {
+    color: var(--text-muted) !important;
+}
+
+.investment-launch-modal .form-group label,
+.investment-launch-modal .investment-form-stepbar span,
+.investment-launch-modal .investment-step-head small,
+.investment-launch-modal small {
+    color: var(--text-muted) !important;
+}
+
+.investment-launch-modal .form-group input,
+.investment-launch-modal .form-group select,
+.investment-launch-modal .form-group textarea {
+    background: var(--input-bg) !important;
+    color: var(--white) !important;
+    border-color: var(--border) !important;
+}
+
+.investment-launch-modal .form-group input::placeholder,
+.investment-launch-modal .form-group textarea::placeholder {
+    color: var(--text-muted) !important;
+}
+
+.investment-launch-modal .form-group input:focus,
+.investment-launch-modal .form-group select:focus,
+.investment-launch-modal .form-group textarea:focus {
+    border-color: rgba(0, 210, 106, .5) !important;
+    box-shadow: 0 0 0 3px rgba(0, 210, 106, .09) !important;
+}
+
+.investment-launch-modal .launch-total-row {
+    background: var(--background-secondary) !important;
+    color: var(--white) !important;
+    border: 1px solid var(--border);
+}
+
+.investment-launch-modal .launch-modal-actions .btn-cancel {
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+    border-color: var(--border) !important;
+}
+
+.investment-launch-modal .launch-modal-actions .btn-cancel:hover {
+    background: var(--card-hover) !important;
+    color: var(--white) !important;
+}
+
+.investment-launch-modal .launch-modal-actions .btn-primary {
+    background: var(--green) !important;
+    color: #06140d !important;
+}
+
+.investment-launch-modal .investment-category-card {
+    background: var(--input-bg);
+    border-color: var(--border);
+    color: var(--white);
+}
+
+.investment-launch-modal .investment-category-card:hover,
+.investment-launch-modal .investment-category-card.selected {
+    background: rgba(0, 210, 106, .08);
+    border-color: rgba(0, 210, 106, .45);
+}
+
+.investment-launch-modal .investment-category-icon {
+    background: rgba(0, 210, 106, .09);
+    color: var(--green);
+}
+
+@media (max-width: 900px) {
+    .investments-page {
+        padding: 24px 18px 32px;
+    }
+
+    .investment-category-header {
+        padding: 12px 15px;
+    }
+
+    .investment-category-summary {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-heading .btn-primary {
+        width: 100%;
+    }
+
+    .card-heading {
+        padding: 18px 15px;
+    }
+
+    .investment-category-header {
+        min-height: 58px;
+        gap: 10px;
+    }
+
+    .investment-category-title {
+        gap: 8px;
+    }
+
+    .investment-category-icon {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+    }
+
+    .investment-category-summary > span {
+        display: none;
+    }
+
+    .investment-category-toggle {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+
+/* =========================================================
+   CORREÇÕES FINAIS DO MODAL — FINTRACK
+   Mantém o visual original escuro do FinTrack.
+========================================================= */
+.investment-launch-modal .investment-operation-switch {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 4px !important;
+    margin: 0 0 22px !important;
+    box-sizing: border-box !important;
+    gap: 4px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    background: var(--background-secondary) !important;
+}
+
+.investment-launch-modal .investment-operation {
+    width: 100% !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    border: 0 !important;
+    border-radius: 7px !important;
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+}
+
+.investment-launch-modal .investment-operation.active {
+    background: var(--card-hover) !important;
+    color: var(--white) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.18) !important;
+}
+
+.investment-launch-modal .investment-operation.active i {
+    color: var(--green) !important;
+}
+
+.investment-launch-modal .investment-operation.disabled {
+    opacity: .58 !important;
+    cursor: not-allowed !important;
+}
+
+/* Campo compatibilidade usado pelo JS: nunca deve aparecer */
+.investment-launch-modal select#tipoAtivo,
+.investment-launch-modal .compat-hidden-select {
+    display: none !important;
+    visibility: hidden !important;
+    position: absolute !important;
+    width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.investment-launch-modal #launchMarketBasicFields,
+.investment-launch-modal #launchDateQuantity,
+.investment-launch-modal #launchPriceCosts {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 16px !important;
+}
+
+.investment-launch-modal .form-group {
+    min-width: 0 !important;
+}
+
+.investment-launch-modal .form-group input,
+.investment-launch-modal .form-group select {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+}
+
+.investment-launch-modal .launch-total-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+}
+
+.investment-launch-modal .launch-total-row strong {
+    display: block !important;
+    margin: 0 !important;
+}
+
+.investment-launch-modal .launch-total-row strong:last-child {
+    margin-left: auto !important;
+    text-align: right !important;
+}
+
+.investment-launch-modal .money-input {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.investment-launch-modal .money-input span {
+    flex: 0 0 48px !important;
+    min-width: 48px !important;
+    box-sizing: border-box !important;
+}
+
+.investment-launch-modal .money-input input {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+.investment-launch-modal .launch-modal-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.investment-launch-modal .launch-modal-actions > button {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 700px) {
+    .investment-launch-modal #launchMarketBasicFields,
+    .investment-launch-modal #launchDateQuantity,
+    .investment-launch-modal #launchPriceCosts {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+    }
+}
+
+/* =========================================================
+   NOVO MODAL FINTRACK — VISUAL NOVO
+   Apenas o modal de investimento é alterado.
+   ========================================================= */
+#investimentoModal {
+    background: rgba(2, 8, 18, .78) !important;
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    padding: 22px !important;
+}
+
+#investimentoModal .investment-launch-modal {
+    width: min(820px, calc(100vw - 36px)) !important;
+    max-height: min(900px, calc(100vh - 44px)) !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    background: linear-gradient(145deg, #0d1a2b 0%, #091321 100%) !important;
+    border: 1px solid rgba(148, 163, 184, .16) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 32px 100px rgba(0, 0, 0, .58), 0 0 0 1px rgba(0, 210, 106, .025) inset !important;
+}
+
+#investimentoModal .investment-launch-modal::before {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, var(--green) 22%, #21e6a0 50%, var(--green) 78%, transparent 100%);
+    opacity: .9;
+    z-index: 3;
+}
+
+#investimentoModal .launch-modal-header {
+    min-height: 86px !important;
+    padding: 18px 62px 17px 28px !important;
+    border-bottom: 1px solid rgba(148, 163, 184, .11) !important;
+    background: rgba(255,255,255,.018) !important;
+}
+
+#investimentoModal .launch-modal-header::before {
+    content: "↗";
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    margin-right: 13px;
+    border-radius: 12px;
+    background: rgba(0, 210, 106, .10);
+    border: 1px solid rgba(0, 210, 106, .18);
+    color: var(--green);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+#investimentoModal .launch-modal-header h2 {
+    font-size: 20px !important;
+    font-weight: 750 !important;
+    letter-spacing: -.3px;
+    color: var(--white) !important;
+}
+
+#investimentoModal .modal-close {
+    top: 22px !important;
+    right: 22px !important;
+    transform: none !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+    background: rgba(255,255,255,.035) !important;
+    border: 1px solid rgba(148,163,184,.12) !important;
+    color: var(--text-muted) !important;
+}
+
+#investimentoModal .modal-close:hover {
+    background: rgba(255,77,103,.08) !important;
+    border-color: rgba(255,77,103,.22) !important;
+    color: var(--danger) !important;
+}
+
+#investimentoModal .investment-add-form {
+    max-height: calc(min(900px, 100vh - 44px) - 86px);
+    overflow-y: auto;
+    padding: 24px 28px 25px !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148,163,184,.22) transparent;
+}
+
+#investimentoModal .investment-add-form::-webkit-scrollbar { width: 6px; }
+#investimentoModal .investment-add-form::-webkit-scrollbar-thumb {
+    background: rgba(148,163,184,.22);
+    border-radius: 99px;
+}
+
+#investimentoModal .investment-operation-switch {
+    height: 52px !important;
+    min-height: 52px !important;
+    margin: 0 0 20px !important;
+    padding: 4px !important;
+    border-radius: 14px !important;
+    background: #08111e !important;
+    border: 1px solid rgba(148,163,184,.13) !important;
+    gap: 4px !important;
+}
+
+#investimentoModal .investment-operation {
+    height: 42px !important;
+    min-height: 42px !important;
+    border-radius: 10px !important;
+    color: #71839b !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    transition: .2s ease !important;
+}
+
+#investimentoModal .investment-operation.active {
+    background: linear-gradient(135deg, rgba(0,210,106,.17), rgba(0,210,106,.07)) !important;
+    border: 1px solid rgba(0,210,106,.28) !important;
+    color: #ecfff6 !important;
+    box-shadow: 0 5px 18px rgba(0,210,106,.07) !important;
+}
+
+#investimentoModal .investment-operation.active i { color: var(--green) !important; }
+#investimentoModal .investment-operation.disabled { opacity: .45 !important; }
+
+#investimentoModal .launch-modal-subtitle {
+    display: block !important;
+    margin: 0 0 20px !important;
+    padding: 11px 13px;
+    border-left: 2px solid rgba(0,210,106,.55);
+    border-radius: 0 9px 9px 0;
+    background: rgba(0,210,106,.035);
+    color: var(--text-muted) !important;
+    font-size: 10.5px !important;
+    line-height: 1.55 !important;
+}
+
+#investimentoModal #launchMarketBasicFields,
+#investimentoModal #launchDateQuantity,
+#investimentoModal #launchPriceCosts {
+    gap: 18px !important;
+    margin-bottom: 0 !important;
+}
+
+#investimentoModal .form-group {
+    margin-bottom: 17px !important;
+}
+
+#investimentoModal .form-group label {
+    margin-bottom: 7px !important;
+    color: #a8b6c8 !important;
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: .1px;
+}
+
+#investimentoModal .form-group input,
+#investimentoModal .form-group select,
+#investimentoModal .launch-select-like input {
+    height: 44px !important;
+    border-radius: 11px !important;
+    background: #08111e !important;
+    border: 1px solid rgba(148,163,184,.14) !important;
+    color: var(--white) !important;
+    font-size: 12px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.015) !important;
+}
+
+#investimentoModal .form-group input:hover,
+#investimentoModal .form-group select:hover,
+#investimentoModal .launch-select-like input:hover {
+    border-color: rgba(148,163,184,.25) !important;
+}
+
+#investimentoModal .form-group input:focus,
+#investimentoModal .form-group select:focus,
+#investimentoModal .form-group textarea:focus {
+    border-color: rgba(0,210,106,.55) !important;
+    box-shadow: 0 0 0 3px rgba(0,210,106,.07) !important;
+}
+
+#investimentoModal .money-input,
+#investimentoModal .input-unit {
+    height: 44px !important;
+}
+
+#investimentoModal .money-input span,
+#investimentoModal .input-unit span {
+    min-width: 48px !important;
+    background: #101e30 !important;
+    color: #8fa2b8 !important;
+    border: 1px solid rgba(148,163,184,.14) !important;
+    border-right: 0 !important;
+}
+
+#investimentoModal .launch-field-arrow { color: #6e8198 !important; }
+
+#investimentoModal .ticker-suggestions {
+    background: #0d1a2b !important;
+    border: 1px solid rgba(148,163,184,.16) !important;
+    box-shadow: 0 20px 45px rgba(0,0,0,.45) !important;
+}
+
+#investimentoModal .ticker-suggestion { color: var(--white) !important; }
+#investimentoModal .ticker-suggestion strong { color: var(--white) !important; }
+#investimentoModal .ticker-suggestion span { color: var(--text-muted) !important; }
+#investimentoModal .ticker-suggestion:hover,
+#investimentoModal .ticker-suggestion.selected { background: rgba(0,210,106,.07) !important; }
+
+#investimentoModal .quote-preview {
+    margin: -2px 0 18px !important;
+    min-height: 68px;
+    padding: 13px 15px !important;
+    background: linear-gradient(135deg, rgba(0,210,106,.07), rgba(0,210,106,.025)) !important;
+    border: 1px solid rgba(0,210,106,.17) !important;
+    border-radius: 13px !important;
+}
+
+#investimentoModal .launch-total-row {
+    min-height: 66px !important;
+    margin: 2px 0 21px !important;
+    padding: 0 16px !important;
+    border-radius: 13px !important;
+    background: #08111e !important;
+    border: 1px solid rgba(0,210,106,.17) !important;
+    color: var(--text-secondary) !important;
+}
+
+#investimentoModal .launch-total-row strong:first-child {
+    color: #91a3b8 !important;
+    font-size: 10px !important;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+#investimentoModal .launch-total-row strong:last-child {
+    color: var(--green) !important;
+    font-size: 17px !important;
+    font-weight: 750 !important;
+}
+
+#investimentoModal .launch-modal-actions {
+    position: sticky;
+    bottom: -25px;
+    margin: 0 -28px -25px !important;
+    padding: 16px 28px 25px !important;
+    background: linear-gradient(180deg, rgba(9,19,33,0), #091321 30%);
+    border-top: 1px solid rgba(148,163,184,.07);
+}
+
+#investimentoModal .launch-modal-actions > button {
+    min-height: 46px !important;
+    border-radius: 11px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+
+#investimentoModal .launch-modal-actions .btn-cancel {
+    background: #0c1827 !important;
+    color: #9badc1 !important;
+    border: 1px solid rgba(148,163,184,.15) !important;
+}
+
+#investimentoModal .launch-modal-actions .btn-cancel:hover {
+    background: #122235 !important;
+    color: var(--white) !important;
+}
+
+#investimentoModal .launch-modal-actions .btn-primary {
+    background: linear-gradient(135deg, #00d26a, #00c85f) !important;
+    color: #03130b !important;
+    box-shadow: 0 8px 22px rgba(0,210,106,.14) !important;
+}
+
+#investimentoModal .launch-modal-actions .btn-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+#investimentoModal .compat-hidden-select,
+#investimentoModal select#tipoAtivo {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    position: absolute !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+@media (max-width: 700px) {
+    #investimentoModal { padding: 10px !important; }
+    #investimentoModal .investment-launch-modal {
+        width: calc(100vw - 20px) !important;
+        max-height: calc(100vh - 20px) !important;
+        border-radius: 17px !important;
+    }
+    #investimentoModal .launch-modal-header {
+        min-height: 72px !important;
+        padding: 15px 52px 15px 18px !important;
+    }
+    #investimentoModal .launch-modal-header::before {
+        width: 34px; height: 34px; flex-basis: 34px; margin-right: 9px;
+    }
+    #investimentoModal .launch-modal-header h2 { font-size: 17px !important; }
+    #investimentoModal .investment-add-form { padding: 18px !important; }
+    #investimentoModal .launch-modal-actions {
+        bottom: -18px;
+        margin: 0 -18px -18px !important;
+        padding: 14px 18px 18px !important;
+    }
+}
+
+/* FinTrack — seção internacional em dólar */
+#mercadoInternacionalGroup .form-group small { display:block; margin-top:6px; font-size:.72rem; opacity:.72; }
+#mercadoInternacionalGroup .international-total-input input { color: var(--text-primary, #f4f7fb); font-weight:700; }
