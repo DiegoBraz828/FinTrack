@@ -338,114 +338,140 @@
         </main>
     </div>
 
-    <!-- MODAL INVESTIMENTO -->
-    <div class="modal-overlay" id="investimentoModal">
-        <div class="investment-modal investment-launch-modal">
-            <div class="launch-modal-header">
-                <h2 id="tituloModalInvestimento">Adicionar Lançamento</h2>
-                <button type="button" class="modal-close" id="fecharModalInvestimento" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+    <!-- MODAL INVESTIMENTO — VISUAL ORIGINAL SOLICITADO -->
+    <div class="modal-overlay" id="investimentoModal" aria-hidden="true">
+        <div class="investment-modal investment-reference-modal" role="dialog" aria-modal="true" aria-labelledby="tituloModalInvestimento">
+            <div class="reference-modal-header">
+                <div class="reference-title-wrap">
+                    <div class="reference-title-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <div>
+                        <h2 id="tituloModalInvestimento">Adicionar Lançamento</h2>
+                        <p id="subtituloModalInvestimento">Preencha os dados do seu investimento para acompanhar o seu portfólio.</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close reference-close" id="fecharModalInvestimento" aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
-            <form id="formInvestimento" autocomplete="off" class="investment-add-form">
-                <div class="investment-operation-switch" role="group" aria-label="Tipo de lançamento">
-                    <button type="button" class="investment-operation active" data-operation="compra" aria-pressed="true"><i class="fa-solid fa-arrow-down-to-bracket"></i><span>Compra</span></button>
-                    <button type="button" class="investment-operation disabled" data-operation="venda" aria-pressed="false" title="Registro de venda será liberado em breve"><i class="fa-solid fa-arrow-up-from-bracket"></i><span>Venda</span></button>
-                </div>
-                <p id="subtituloModalInvestimento" class="launch-modal-subtitle"></p>
-                <div class="launch-form-grid" id="launchMarketBasicFields">
-                    <div class="form-group" id="categoriaVisibleGroup">
-                        <label for="categoriaInvestimento">Tipo de ativo</label>
-                        <select id="categoriaInvestimento">
-                            <option value="Ações">Ações</option><option value="FIIs">FIIs</option><option value="ETFs">ETFs</option><option value="BDRs">BDRs</option><option value="Stocks">Stocks</option><option value="ETFs Internacionais">ETFs Internacionais</option><option value="REITs">REITs</option><option value="Fundos em Dólar">Fundos em Dólar</option><option value="Tesouro Direto">Tesouro Direto</option><option value="Renda Fixa">Renda Fixa</option><option value="Criptomoedas">Criptomoedas</option><option value="Fundos">Fundos</option><option value="Outros">Outros</option>
+
+            <form id="formInvestimento" autocomplete="off" class="reference-investment-form">
+                <div class="reference-modal-grid">
+                    <div class="reference-form-column">
+                        <div class="reference-category-tabs" role="tablist" aria-label="Tipo de investimento">
+                            <button type="button" class="reference-category-tab active" data-category="Ações" aria-selected="true">
+                                <i class="fa-solid fa-chart-line"></i><span>Ações</span>
+                            </button>
+                            <button type="button" class="reference-category-tab" data-category="FIIs" aria-selected="false">
+                                <i class="fa-solid fa-building"></i><span>FIIs</span>
+                            </button>
+                        </div>
+
+                        <!-- Campo de compatibilidade usado pelo JS atual -->
+                        <select id="categoriaInvestimento" class="reference-hidden-category" aria-hidden="true" tabindex="-1">
+                            <option value="Ações">Ações</option>
+                            <option value="FIIs">FIIs</option>
+                            <option value="ETFs">ETFs</option>
+                            <option value="BDRs">BDRs</option>
+                            <option value="Stocks">Stocks</option>
+                            <option value="ETFs Internacionais">ETFs Internacionais</option>
+                            <option value="REITs">REITs</option>
+                            <option value="Fundos em Dólar">Fundos em Dólar</option>
+                            <option value="Tesouro Direto">Tesouro Direto</option>
+                            <option value="Renda Fixa">Renda Fixa</option>
+                            <option value="Criptomoedas">Criptomoedas</option>
+                            <option value="Fundos">Fundos</option>
+                            <option value="Outros">Outros</option>
                         </select>
-                    </div>
-                    <div class="form-group market-only-field" id="tickerGroup">
-                        <label for="ticker">Ativo</label>
-                        <div class="ticker-autocomplete launch-select-like">
-                            <input type="text" id="ticker" name="ticker" placeholder="Selecionar" autocomplete="off">
-                            <i class="fa-solid fa-chevron-down launch-field-arrow"></i>
-                            <div id="tickerSuggestions" class="ticker-suggestions"></div>
+                        <select id="tipoAtivo" class="compat-hidden-select" aria-hidden="true">
+                            <option value="auto">Automático</option><option value="acao">Ação</option><option value="fii">FII</option><option value="etf">ETF</option><option value="bdr">BDR</option><option value="unit">Unit</option><option value="fi-infra">FI-Infra</option><option value="fi-agro">FI-Agro</option><option value="fip">FIP</option><option value="fidc">FIDC</option>
+                        </select>
+
+                        <div class="reference-field reference-asset-field">
+                            <label for="ticker">ATIVO</label>
+                            <div class="reference-asset-input ticker-autocomplete">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="ticker" name="ticker" placeholder="Digite o ticker ou nome do ativo" autocomplete="off">
+                                <i class="fa-solid fa-chevron-down reference-field-chevron"></i>
+                                <div id="tickerSuggestions" class="ticker-suggestions"></div>
+                            </div>
+                            <div id="resultadosAtivos" class="asset-results"></div>
                         </div>
-                        <div id="resultadosAtivos" class="asset-results"></div>
-                    </div>
-                </div>
-                <select id="tipoAtivo" class="compat-hidden-select" aria-hidden="true">
-                    <option value="auto">Automático</option><option value="acao">Ação</option><option value="fii">FII</option><option value="etf">ETF</option><option value="bdr">BDR</option><option value="unit">Unit</option><option value="fi-infra">FI-Infra</option><option value="fi-agro">FI-Agro</option><option value="fip">FIP</option><option value="fidc">FIDC</option>
-                </select>
 
-                <div id="tipoRendaFixaGroup" class="launch-special-row" style="display:none;">
-                    <div class="form-group"><label for="emissor">Emissor</label><input type="text" id="emissor" placeholder=""></div>
-                    <div class="form-group"><label for="tipoRendaFixa">Tipo de título</label><select id="tipoRendaFixa"><option value="CDB">CDB</option><option value="LCI/LCA">LCI / LCA</option><option value="CRI/CRA">CRI / CRA</option><option value="Debênture">Debênture</option><option value="Conta remunerada">Conta remunerada</option><option value="Poupança">Poupança</option><option value="Outro">Outro</option></select></div>
-                </div>
-
-                <div id="rendaFixaFields" class="launch-renda-extra" style="display:none;">
-                    <div class="launch-special-row">
-                        <div class="form-group"><label for="indexador">Indexador</label><select id="indexador"><option value="CDI">CDI</option><option value="Selic">Selic</option><option value="IPCA">IPCA</option><option value="Prefixado">Prefixado</option><option value="IGP-M">IGP-M</option><option value="TR">TR</option><option value="Outro">Outro</option></select></div>
-                        <div class="form-group"><label for="rentabilidadeInvestimento">Taxa do CDI</label><div class="input-unit"><input type="number" id="rentabilidadeInvestimento" min="0" step="0.01" placeholder="0,00"><span>%</span></div></div>
-                    </div>
-                    <div class="launch-special-row">
-                        <div class="form-group"><label for="liquidez">Forma <small>(Opcional)</small></label><select id="liquidez"><option value="Pós-fixado">Pós-fixado</option><option value="Pré-fixado">Pré-fixado</option><option value="Híbrido">Híbrido</option></select></div>
-                        <div class="form-group"><label for="valorAplicado">Valor <small>(Opcional)</small></label><div class="money-input"><span>R$</span><input type="number" id="valorAplicado" min="0" step="0.01" placeholder="0,00"></div></div>
-                    </div>
-                    <div class="launch-special-row">
-                        <div class="form-group liquidity-switch-group"><label>Liquidez diária</label><label class="mini-switch"><input type="checkbox" id="liquidezDiaria"><span></span></label></div>
-                        <div class="form-group"><label for="vencimento">Data de vencimento</label><input type="date" id="vencimento"></div>
-                    </div>
-                    <div class="form-group" id="valorAtualRendaFixaGroup" style="display:none;"><label for="valorAtualRendaFixa">Valor atual</label><input type="number" id="valorAtualRendaFixa" min="0" step="0.01" placeholder="0,00"></div>
-                </div>
-
-                <div id="tipoTesouroGroup" class="launch-tesouro-row" style="display:none;">
-                    <div class="form-group"><label for="tipoTesouro">Título</label><select id="tipoTesouro"><option value="Selic">Tesouro Selic</option><option value="IPCA+">Tesouro IPCA+</option><option value="IPCA+ Semestral">Tesouro IPCA+ com Juros Semestrais</option><option value="Prefixado">Tesouro Prefixado</option><option value="Prefixado Semestral">Tesouro Prefixado com Juros Semestrais</option><option value="Renda+">Tesouro RendA+</option><option value="Educa+">Tesouro Educa+</option></select></div>
-                    <div class="form-group"><label for="vencimentoTesouro">Vencimento</label><select id="vencimentoTesouro"><option value="">Selecione o vencimento</option></select></div>
-                    <div class="form-group"><label for="nomeInvestimento">Ativo</label><input type="text" id="nomeInvestimento" placeholder="Selecionar"></div>
-                </div>
-                <div id="tesouroQuantidadeGroup" class="launch-tesouro-fields" style="display:none;">
-                    <div class="launch-special-row"><div class="form-group"><label for="quantidadeTesouro">Quantidade</label><input type="number" id="quantidadeTesouro" min="0.01" step="0.01" value="0.01" placeholder="0,01"></div><div class="form-group"><label for="puCompraTesouro">Preço</label><div class="money-input"><span>R$</span><input type="number" id="puCompraTesouro" min="0.000001" step="0.000001" placeholder="0,00"></div></div></div>
-                    <div class="launch-special-row launch-advanced-row"><div class="form-group"><label for="puAtualTesouro">PU atual</label><div class="money-input"><span>R$</span><input type="number" id="puAtualTesouro" min="0.000001" step="0.000001" placeholder="0,00"></div></div><div class="form-group"><label for="taxaTesouro">Taxa contratada</label><div class="input-unit"><input type="number" id="taxaTesouro" step="0.0001" placeholder="0,00"><span>%</span></div></div></div>
-                </div>
-
-                <div id="mercadoInternacionalGroup" class="launch-international-fields" style="display:none;">
-                    <div class="launch-special-row">
-                        <div class="form-group">
-                            <label for="precoCompraMoeda">Preço de compra</label>
-                            <div class="money-input"><span id="moedaCompraLabel">US$</span><input type="number" id="precoCompraMoeda" min="0.000001" step="0.000001" placeholder="Automático"></div>
-                            <small>Valor da cota na moeda do ativo.</small>
+                        <div class="reference-two-columns">
+                            <div class="reference-field">
+                                <label for="dataCompra">DATA DA COMPRA</label>
+                                <div class="reference-input-wrap">
+                                    <input type="date" id="dataCompra">
+                                    <i class="fa-regular fa-calendar"></i>
+                                </div>
+                            </div>
+                            <div class="reference-field">
+                                <label for="quantidade">QUANTIDADE DE COTAS</label>
+                                <input type="number" id="quantidade" min="1" max="999999999" step="1" value="1" inputmode="numeric" required>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="precoAtualMoeda">Preço atual</label>
-                            <div class="money-input"><span id="moedaAtualLabel">US$</span><input type="number" id="precoAtualMoeda" min="0" step="0.000001" placeholder="Automático"></div>
-                            <small>Atualizado pela cotação.</small>
+
+                        <div class="reference-two-columns">
+                            <div class="reference-field">
+                                <label for="precoCompraEdicao">PREÇO PAGO POR COTA (R$)</label>
+                                <div class="reference-money-input">
+                                    <span>R$</span>
+                                    <input type="number" id="precoCompraEdicao" min="0" step="0.000001" placeholder="Ex: 32,50">
+                                </div>
+                            </div>
+                            <div class="reference-field">
+                                <label for="custosOperacao">OUTROS CUSTOS <small>(Opcional)</small></label>
+                                <div class="reference-money-input">
+                                    <span>R$</span>
+                                    <input type="number" id="custosOperacao" min="0" step="0.01" value="0" placeholder="0">
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="launch-special-row">
-                        <div class="form-group">
-                            <label>Valor investido</label>
-                            <div class="money-input international-total-input"><span id="moedaTotalLabel">US$</span><input type="text" id="valorInternacional" readonly value="0,00"></div>
+
+                        <div class="reference-invested-total" id="launchTotalRow">
+                            <span>Valor investido</span>
+                            <strong id="launchTotalValue">R$ 0,00</strong>
                         </div>
-                        <div class="form-group">
-                            <label for="moedaInvestimento">Moeda</label>
-                            <select id="moedaInvestimento"><option value="USD">Dólar (USD)</option><option value="EUR">Euro (EUR)</option></select>
+
+                        <!-- Campos avançados continuam no DOM para preservar as funcionalidades existentes. -->
+                        <div class="reference-advanced-fields">
+                            <div id="tipoRendaFixaGroup" class="launch-special-row" style="display:none;">
+                                <div class="form-group"><label for="emissor">Emissor</label><input type="text" id="emissor"></div>
+                                <div class="form-group"><label for="tipoRendaFixa">Tipo de título</label><select id="tipoRendaFixa"><option value="CDB">CDB</option><option value="LCI/LCA">LCI / LCA</option><option value="CRI/CRA">CRI / CRA</option><option value="Debênture">Debênture</option><option value="Conta remunerada">Conta remunerada</option><option value="Poupança">Poupança</option><option value="Outro">Outro</option></select></div>
+                            </div>
+                            <div id="rendaFixaFields" class="launch-renda-extra" style="display:none;"><div class="launch-special-row"><div class="form-group"><label for="indexador">Indexador</label><select id="indexador"><option value="CDI">CDI</option><option value="Selic">Selic</option><option value="IPCA">IPCA</option><option value="Prefixado">Prefixado</option><option value="IGP-M">IGP-M</option><option value="TR">TR</option><option value="Outro">Outro</option></select></div><div class="form-group"><label for="rentabilidadeInvestimento">Taxa do CDI</label><input type="number" id="rentabilidadeInvestimento" min="0" step="0.01"></div></div><div class="launch-special-row"><div class="form-group"><label for="liquidez">Forma</label><select id="liquidez"><option value="Pós-fixado">Pós-fixado</option><option value="Pré-fixado">Pré-fixado</option><option value="Híbrido">Híbrido</option></select></div><div class="form-group"><label for="valorAplicado">Valor</label><input type="number" id="valorAplicado" min="0" step="0.01"></div></div><div class="launch-special-row"><div class="form-group"><label>Liquidez diária</label><label class="mini-switch"><input type="checkbox" id="liquidezDiaria"><span></span></label></div><div class="form-group"><label for="vencimento">Data de vencimento</label><input type="date" id="vencimento"></div></div><div class="form-group" id="valorAtualRendaFixaGroup" style="display:none;"><label for="valorAtualRendaFixa">Valor atual</label><input type="number" id="valorAtualRendaFixa" min="0" step="0.01"></div></div>
+                            <div id="tipoTesouroGroup" class="launch-tesouro-row" style="display:none;"><div class="form-group"><label for="tipoTesouro">Título</label><select id="tipoTesouro"><option value="Selic">Tesouro Selic</option><option value="IPCA+">Tesouro IPCA+</option><option value="Prefixado">Tesouro Prefixado</option><option value="Renda+">Tesouro RendA+</option><option value="Educa+">Tesouro Educa+</option></select></div><div class="form-group"><label for="nomeInvestimento">Ativo</label><input type="text" id="nomeInvestimento"></div></div>
+                            <div id="tesouroQuantidadeGroup" class="launch-tesouro-fields" style="display:none;"><div class="launch-special-row"><div class="form-group"><label for="quantidadeTesouro">Quantidade</label><input type="number" id="quantidadeTesouro" min="0.01" step="0.01" value="0.01"></div><div class="form-group"><label for="puCompraTesouro">Preço</label><input type="number" id="puCompraTesouro" min="0" step="0.000001"></div></div><div class="launch-special-row"><div class="form-group"><label for="puAtualTesouro">PU atual</label><input type="number" id="puAtualTesouro" min="0" step="0.000001"></div><div class="form-group"><label for="taxaTesouro">Taxa contratada</label><input type="number" id="taxaTesouro" step="0.0001"></div></div></div>
+                            <div id="mercadoInternacionalGroup" class="launch-international-fields" style="display:none;"><div class="launch-special-row"><div class="form-group"><label for="moedaInvestimento">Moeda</label><select id="moedaInvestimento"><option value="USD">Dólar (USD)</option><option value="EUR">Euro (EUR)</option></select></div><div class="form-group"><label for="precoCompraMoeda">Preço</label><input type="number" id="precoCompraMoeda" min="0" step="0.000001"></div></div><div class="launch-special-row"><div class="form-group"><label for="precoAtualMoeda">Preço atual</label><input type="number" id="precoAtualMoeda" min="0" step="0.000001"></div><div class="form-group"><label for="cambioCompra">Câmbio na compra</label><input type="number" id="cambioCompra" min="0" step="0.000001"></div></div><div class="form-group"><label for="cambioAtual">Câmbio atual</label><input type="number" id="cambioAtual" min="0" step="0.000001"></div></div>
+                            <div class="launch-form-grid launch-market-price" id="launchPriceCosts"><div class="form-group"><label for="precoMoedaLabel">Preço</label></div></div>
+                        </div>
+
+                        <div class="reference-actions">
+                            <button type="button" id="cancelarInvestimento" class="reference-cancel">Cancelar</button>
+                            <button type="submit" id="salvarInvestimento" class="reference-submit"><i class="fa-solid fa-plus"></i> Adicionar Lançamento</button>
                         </div>
                     </div>
-                    <!-- O câmbio é calculado automaticamente e não é exibido ao usuário. -->
-                    <input type="hidden" id="cambioCompra">
-                    <input type="hidden" id="cambioAtual">
-                </div>
 
-                <div class="launch-form-grid launch-common-fields" id="launchDateQuantity">
-                    <div class="form-group"><label for="dataCompra">Data da transação</label><input type="date" id="dataCompra"></div>
-                    <div class="form-group" id="marketQuantityGroup"><label for="quantidade">Quantidade</label><input type="number" id="quantidade" min="0.00000001" step="0.00000001" value="1" required></div>
-                </div>
-
-                <div class="launch-form-grid launch-market-price" id="launchPriceCosts">
-                    <div class="form-group"><label for="precoCompraEdicao">Preço</label><div class="money-input"><span id="precoMoedaLabel">R$</span><input type="number" id="precoCompraEdicao" min="0" step="0.000001" placeholder="0,00"></div></div>
-                    <div class="form-group"><label for="custosOperacao">Outros custos <small>(Opcional)</small></label><div class="money-input"><span id="custosMoedaLabel">R$</span><input type="number" id="custosOperacao" min="0" step="0.01" value="0" placeholder="0,00"></div></div>
-                </div>
-
-                <div class="launch-total-row" id="launchTotalRow"><strong>Valor total</strong><strong id="launchTotalValue">R$ 0,00</strong></div>
-
-                <div class="modal-actions launch-modal-actions">
-                    <button type="button" id="cancelarInvestimento" class="btn-cancel">Cancelar</button>
-                    <button type="submit" id="salvarInvestimento" class="btn-primary"><i class="fa-solid fa-plus"></i> Adicionar Lançamento</button>
+                    <aside class="reference-preview-card" id="referenceAssetPreview">
+                        <div class="reference-preview-heading">
+                            <div class="reference-preview-icon"><i class="fa-solid fa-chart-line"></i></div>
+                            <div><strong id="previewAssetName">Seu ativo</strong><span id="previewAssetSub">Selecione um ativo</span></div>
+                        </div>
+                        <div class="reference-preview-price"><strong id="previewCurrentPrice">R$ 0,00</strong><span id="previewTodayChange">— <em>(hoje)</em></span></div>
+                        <div class="reference-preview-stats">
+                            <div><span>Preço atual</span><strong id="previewPriceStat">R$ 0,00</strong></div>
+                            <div><span>Variação (hoje)</span><strong id="previewVariationStat">—</strong></div>
+                            <div><span>Dividend yield</span><strong id="previewDividendStat">—</strong></div>
+                        </div>
+                        <div class="reference-preview-divider"></div>
+                        <h3>Resumo do investimento</h3>
+                        <div class="reference-summary-row"><span>Quantidade</span><strong id="previewQuantity">1 cota</strong></div>
+                        <div class="reference-summary-row"><span>Preço médio</span><strong id="previewAveragePrice">R$ 0,00</strong></div>
+                        <div class="reference-summary-row"><span>Valor investido</span><strong id="previewInvested">R$ 0,00</strong></div>
+                        <div class="reference-summary-row"><span>Valor atual (aprox.)</span><strong id="previewCurrentValue">R$ 0,00</strong></div>
+                        <div class="reference-live-note"><i class="fa-solid fa-arrows-rotate"></i><span>Os valores são atualizados em tempo real com base na cotação do ativo.</span></div>
+                        <div id="quotePreview" class="reference-hidden-quote" aria-hidden="true"></div>
+                    </aside>
                 </div>
             </form>
         </div>
@@ -493,6 +519,44 @@
     <script src="./JS/notificacoes.js"></script>
     <script src="./JS/preferencias.js"></script>
     <script src="./JS/investimentos.js"></script>
+    <script>
+    (function(){
+        const modal=document.getElementById('investimentoModal');
+        const categoria=document.getElementById('categoriaInvestimento');
+        const tabs=[...document.querySelectorAll('.reference-category-tab')];
+        const ticker=document.getElementById('ticker');
+        const qtd=document.getElementById('quantidade');
+        const preco=document.getElementById('precoCompraEdicao');
+        const custos=document.getElementById('custosOperacao');
+        const data=document.getElementById('dataCompra');
+        const money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+        const today=()=>{const d=new Date(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${d.getFullYear()}-${m}-${day}`};
+        function syncTabs(){const cat=categoria?.value||'Ações';tabs.forEach(t=>{const on=t.dataset.category===cat;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false')});}
+        function updatePreview(){
+            const selectedTicker=(typeof ativoSelecionado!=='undefined'&&ativoSelecionado?.ticker)?String(ativoSelecionado.ticker).trim().toUpperCase():''; const t=selectedTicker || (ticker?.value||'').trim().toUpperCase(); const selectedName=(typeof ativoSelecionado!=='undefined'&&ativoSelecionado?.ticker===t)?(ativoSelecionado?.nome||t):t; const q=Math.max(Math.floor(Number(qtd?.value)||0),0); const p=Math.max(Number(preco?.value)||0,0); const c=Math.max(Number(custos?.value)||0,0); const invested=p*q+c;
+            let current=p; let variation='—';
+            try{const quote=(typeof cotacoes!=='undefined'&&t)?cotacoes[t]:null;if(quote){current=Number(quote.preco)||p; const v=Number(quote.variacao||quote.changePercent||quote.regularMarketChangePercent); if(Number.isFinite(v)) variation=`${v>=0?'+':''}${v.toFixed(2).replace('.',',')}%`;}}catch(e){}
+            document.getElementById('previewAssetName').textContent=t||'Seu ativo';
+            document.getElementById('previewAssetSub').textContent=t?'Ativo selecionado':'Selecione um ativo';
+            document.getElementById('previewCurrentPrice').textContent=money(current);
+            document.getElementById('previewTodayChange').innerHTML=`${variation} <em>(hoje)</em>`;
+            document.getElementById('previewPriceStat').textContent=money(current);
+            document.getElementById('previewVariationStat').textContent=variation;
+            document.getElementById('previewQuantity').textContent=`${q.toLocaleString('pt-BR')} ${q===1?'cota':'cotas'}`;
+            document.getElementById('previewAveragePrice').textContent=money(p);
+            document.getElementById('previewInvested').textContent=money(invested);
+            document.getElementById('previewCurrentValue').textContent=money(current*q);
+            document.getElementById('launchTotalValue').textContent=money(invested);
+        }
+        tabs.forEach(tab=>tab.addEventListener('click',()=>{if(!categoria)return;categoria.value=tab.dataset.category;syncTabs();categoria.dispatchEvent(new Event('change',{bubbles:true}));updatePreview()}));
+        [ticker,qtd,preco,custos].forEach(el=>el?.addEventListener('input',updatePreview));
+        data?.addEventListener('change',updatePreview);
+        document.getElementById('abrirModalInvestimento')?.addEventListener('click',()=>{setTimeout(()=>{if(data&&!data.value)data.value=today();syncTabs();updatePreview()},30)});
+        document.getElementById('abrirModalVazio')?.addEventListener('click',()=>{setTimeout(()=>{if(data&&!data.value)data.value=today();syncTabs();updatePreview()},30)});
+        modal?.addEventListener('transitionend',updatePreview);
+        syncTabs(); if(data&&!data.value)data.value=today(); updatePreview();
+    })();
+    </script>
 
 
     <script src="./JS/assinatura.js"></script>

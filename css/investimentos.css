@@ -3242,463 +3242,450 @@
     }
 }
 
-
-/* =========================================================
-   CORREÇÕES FINAIS DO MODAL — FINTRACK
-   Mantém o visual original escuro do FinTrack.
-========================================================= */
-.investment-launch-modal .investment-operation-switch {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    align-items: stretch !important;
-    width: 100% !important;
-    min-height: 44px !important;
-    height: 44px !important;
-    padding: 4px !important;
-    margin: 0 0 22px !important;
-    box-sizing: border-box !important;
-    gap: 4px !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 10px !important;
-    background: var(--background-secondary) !important;
+/* ============================================================
+   MODAL DE LANÇAMENTO — VISUAL EXATO DA REFERÊNCIA
+   ============================================================ */
+.investment-reference-modal{
+    width:min(1040px,calc(100vw - 32px)) !important;
+    max-height:calc(100vh - 48px) !important;
+    overflow:auto;
+    padding:0!important;
+    background:#0d1724!important;
+    border:1px solid #243449!important;
+    border-radius:19px!important;
+    box-shadow:0 28px 90px rgba(0,0,0,.58)!important;
+    color:#eef4fb!important;
 }
+.investment-reference-modal *{box-sizing:border-box}
+.reference-modal-header{min-height:78px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #243449}
+.reference-title-wrap{display:flex;align-items:center;gap:10px}
+.reference-title-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(0,210,145,.13);border:1px solid rgba(0,210,145,.35);color:#19d49b;font-size:20px}
+.reference-title-wrap h2{margin:0;font-size:20px;line-height:1.1;color:#f4f7fb;font-weight:700}
+.reference-title-wrap p{margin:3px 0 0;color:#91a3b8;font-size:14px}
+.reference-close{width:34px!important;height:34px!important;background:transparent!important;color:#8fa2b8!important;font-size:20px!important}
+.reference-close:hover{color:#dbe8f5!important;background:rgba(255,255,255,.04)!important}
+.reference-investment-form{padding:16px 24px 18px!important}
+.reference-modal-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+.reference-form-column{min-width:0;padding:4px 0 0}
+.reference-category-tabs{display:flex;gap:10px;margin:0 0 18px}
+.reference-category-tab{height:46px;padding:0 20px;display:flex;align-items:center;gap:9px;border-radius:14px;border:1px solid #26384e;background:#111d2b;color:#91a4b9;font:600 14px Poppins,sans-serif;cursor:pointer;transition:.18s}
+.reference-category-tab i{font-size:16px}
+.reference-category-tab.active{background:rgba(0,210,145,.08);border-color:#00d79b;color:#21d7a2;box-shadow:inset 0 0 0 1px rgba(0,215,155,.08)}
+.reference-category-tab:hover:not(.active){border-color:#3a506b;color:#c5d2df}
+.reference-hidden-category,.reference-investment-form .compat-hidden-select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.reference-field{min-width:0;margin-bottom:16px}
+.reference-field label{display:block;margin:0 0 10px;color:#a8b8ca;font-size:12px;font-weight:600;letter-spacing:.02em}
+.reference-field label small{float:right;color:#8294aa;font-size:11px;font-weight:500;text-transform:none;letter-spacing:0}
+.reference-asset-input,.reference-input-wrap,.reference-money-input{position:relative;display:flex;align-items:center;height:50px;background:#111d2b;border:1px solid #293c53;border-radius:12px;overflow:visible}
+.reference-asset-input>i:first-child{margin-left:16px;color:#89a0b8;font-size:17px}
+.reference-asset-input input,.reference-input-wrap input,.reference-money-input input{height:100%;width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#e9f0f7!important;padding:0 15px;font:500 14px Poppins,sans-serif}
+.reference-asset-input input::placeholder,.reference-money-input input::placeholder{color:#63768d!important}
+.reference-field-chevron{margin-right:15px;color:#8195aa;font-size:12px}
+.reference-input-wrap input{padding-right:40px}
+.reference-input-wrap>i{position:absolute;right:17px;color:#b8c7d6;font-size:13px}
+.reference-money-input>span{height:100%;min-width:58px;display:grid;place-items:center;border-right:1px solid #293c53;color:#8da0b5;font-size:12px;font-weight:600}
+.reference-two-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reference-invested-total{height:62px;margin:2px 0 16px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border:1px solid #293c53;border-radius:13px;background:#101c2a;color:#aab9c9;font-size:13px;font-weight:600}
+.reference-invested-total strong{color:#f2f6fb;font-size:18px}
+.reference-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reference-cancel,.reference-submit{height:50px;border-radius:12px;font:600 14px Poppins,sans-serif;cursor:pointer}
+.reference-cancel{border:1px solid #38506a;background:transparent;color:#d5dee8}
+.reference-cancel:hover{background:#132233;border-color:#4a617b}
+.reference-submit{border:0;background:#20c79b;color:#06130f}
+.reference-submit:hover{background:#2bd3a7}
+.reference-preview-card{min-width:0;margin-top:0;padding:20px 18px 18px;border:1px solid #2a3d55;border-radius:16px;background:#0e1927}
+.reference-preview-heading{display:flex;align-items:center;gap:14px}
+.reference-preview-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:11px;background:#079866;color:#fff;font-size:22px}
+.reference-preview-heading strong{display:block;color:#edf3f8;font-size:17px;font-weight:700}
+.reference-preview-heading span{display:block;margin-top:2px;color:#8da0b5;font-size:13px}
+.reference-preview-price{display:flex;align-items:baseline;gap:8px;margin:18px 0 18px}
+.reference-preview-price strong{font-size:26px;color:#f2f6fb;line-height:1}
+.reference-preview-price span{color:#16d79c;font-size:13px}
+.reference-preview-price em{font-style:normal;color:#0ed39a}
+.reference-preview-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.reference-preview-stats span{display:block;color:#8093a8;font-size:11px;margin-bottom:8px}
+.reference-preview-stats strong{display:block;color:#dbe5ee;font-size:13px}
+.reference-preview-stats strong:nth-child(2){color:#13d79d}
+.reference-preview-divider{height:1px;background:#293b51;margin:20px 0}
+.reference-preview-card h3{margin:0 0 12px;color:#e6edf4;font-size:14px}
+.reference-summary-row{min-height:39px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26384d;color:#8498ae;font-size:12px}
+.reference-summary-row strong{color:#dce5ed;font-size:12px}
+.reference-live-note{margin-top:16px;padding:13px 14px;display:flex;gap:10px;align-items:flex-start;border:1px solid #2a4a69;border-radius:11px;background:#102136;color:#aab9c9;font-size:11px;line-height:1.4}
+.reference-live-note i{color:#28b9f2;font-size:15px;margin-top:1px}
+.reference-hidden-quote{display:none!important}
+.reference-advanced-fields{display:none}
+.reference-investment-form .ticker-suggestions{top:calc(100% + 7px);left:0;right:0;z-index:1000;border-radius:12px;overflow:hidden}
 
-.investment-launch-modal .investment-operation {
-    width: 100% !important;
-    min-height: 34px !important;
-    height: 34px !important;
-    margin: 0 !important;
-    padding: 0 12px !important;
-    border: 0 !important;
-    border-radius: 7px !important;
-    background: transparent !important;
-    color: var(--text-muted) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 7px !important;
-    font-family: inherit !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    line-height: 1 !important;
+.reference-preview-card{align-self:start}
+.reference-investment-form .reference-two-columns .reference-field{min-width:0}
+
+@media(max-width:900px){
+ .investment-reference-modal{width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+ .reference-modal-header{padding:22px 24px}
+ .reference-investment-form{padding:18px 24px 24px!important}
+ .reference-modal-grid{grid-template-columns:1fr;gap:18px}
+ .reference-preview-card{order:2}
 }
-
-.investment-launch-modal .investment-operation.active {
-    background: var(--card-hover) !important;
-    color: var(--white) !important;
-    box-shadow: 0 2px 8px rgba(0,0,0,.18) !important;
-}
-
-.investment-launch-modal .investment-operation.active i {
-    color: var(--green) !important;
-}
-
-.investment-launch-modal .investment-operation.disabled {
-    opacity: .58 !important;
-    cursor: not-allowed !important;
-}
-
-/* Campo compatibilidade usado pelo JS: nunca deve aparecer */
-.investment-launch-modal select#tipoAtivo,
-.investment-launch-modal .compat-hidden-select {
-    display: none !important;
-    visibility: hidden !important;
-    position: absolute !important;
-    width: 0 !important;
-    height: 0 !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-}
-
-.investment-launch-modal #launchMarketBasicFields,
-.investment-launch-modal #launchDateQuantity,
-.investment-launch-modal #launchPriceCosts {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-    gap: 16px !important;
-}
-
-.investment-launch-modal .form-group {
-    min-width: 0 !important;
-}
-
-.investment-launch-modal .form-group input,
-.investment-launch-modal .form-group select {
-    box-sizing: border-box !important;
-    min-width: 0 !important;
-}
-
-.investment-launch-modal .launch-total-row {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 20px !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    white-space: nowrap !important;
-}
-
-.investment-launch-modal .launch-total-row strong {
-    display: block !important;
-    margin: 0 !important;
-}
-
-.investment-launch-modal .launch-total-row strong:last-child {
-    margin-left: auto !important;
-    text-align: right !important;
-}
-
-.investment-launch-modal .money-input {
-    display: flex !important;
-    width: 100% !important;
-    min-width: 0 !important;
-}
-
-.investment-launch-modal .money-input span {
-    flex: 0 0 48px !important;
-    min-width: 48px !important;
-    box-sizing: border-box !important;
-}
-
-.investment-launch-modal .money-input input {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-}
-
-.investment-launch-modal .launch-modal-actions {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px !important;
-}
-
-.investment-launch-modal .launch-modal-actions > button {
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-}
-
-@media (max-width: 700px) {
-    .investment-launch-modal #launchMarketBasicFields,
-    .investment-launch-modal #launchDateQuantity,
-    .investment-launch-modal #launchPriceCosts {
-        grid-template-columns: 1fr !important;
-        gap: 0 !important;
-    }
+@media(max-width:600px){
+ .investment-reference-modal{width:calc(100vw - 16px);border-radius:14px!important}
+ .reference-modal-header{min-height:88px;padding:18px}
+ .reference-title-icon{width:40px;height:40px;font-size:17px}
+ .reference-title-wrap h2{font-size:18px}
+ .reference-title-wrap p{font-size:11px}
+ .reference-investment-form{padding:16px!important}
+ .reference-category-tabs{margin-bottom:20px}
+ .reference-category-tab{height:46px;padding:0 15px}
+ .reference-two-columns{grid-template-columns:1fr;gap:0}
+ .reference-actions{grid-template-columns:1fr;gap:10px}
+ .reference-preview-card{padding:20px}
+ .reference-preview-stats{gap:8px}
+ .reference-preview-price strong{font-size:26px}
 }
 
 /* =========================================================
-   NOVO MODAL FINTRACK — VISUAL NOVO
-   Apenas o modal de investimento é alterado.
+   CORREÇÃO FINAL — MODAL DE LANÇAMENTO FINTRACK
    ========================================================= */
-#investimentoModal {
-    background: rgba(2, 8, 18, .78) !important;
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
-    padding: 22px !important;
+.investment-reference-modal {
+    width: min(900px, calc(100vw - 32px)) !important;
+    max-height: calc(100vh - 32px) !important;
 }
 
-#investimentoModal .investment-launch-modal {
-    width: min(820px, calc(100vw - 36px)) !important;
-    max-height: min(900px, calc(100vh - 44px)) !important;
-    overflow: hidden !important;
-    padding: 0 !important;
-    background: linear-gradient(145deg, #0d1a2b 0%, #091321 100%) !important;
-    border: 1px solid rgba(148, 163, 184, .16) !important;
-    border-radius: 22px !important;
-    box-shadow: 0 32px 100px rgba(0, 0, 0, .58), 0 0 0 1px rgba(0, 210, 106, .025) inset !important;
+.investment-reference-modal .reference-modal-header {
+    min-height: 68px;
+    padding: 14px 20px;
 }
 
-#investimentoModal .investment-launch-modal::before {
-    content: "";
-    display: block;
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: linear-gradient(90deg, transparent 0%, var(--green) 22%, #21e6a0 50%, var(--green) 78%, transparent 100%);
-    opacity: .9;
-    z-index: 3;
-}
-
-#investimentoModal .launch-modal-header {
-    min-height: 86px !important;
-    padding: 18px 62px 17px 28px !important;
-    border-bottom: 1px solid rgba(148, 163, 184, .11) !important;
-    background: rgba(255,255,255,.018) !important;
-}
-
-#investimentoModal .launch-modal-header::before {
-    content: "↗";
+.investment-reference-modal .reference-title-icon {
     width: 38px;
     height: 38px;
-    flex: 0 0 38px;
-    display: grid;
-    place-items: center;
-    margin-right: 13px;
-    border-radius: 12px;
+    border-color: rgba(0, 210, 106, .30);
     background: rgba(0, 210, 106, .10);
-    border: 1px solid rgba(0, 210, 106, .18);
     color: var(--green);
-    font-size: 20px;
-    font-weight: 800;
 }
 
-#investimentoModal .launch-modal-header h2 {
-    font-size: 20px !important;
-    font-weight: 750 !important;
-    letter-spacing: -.3px;
-    color: var(--white) !important;
+.investment-reference-modal .reference-title-wrap h2 {
+    font-size: 19px;
 }
 
-#investimentoModal .modal-close {
-    top: 22px !important;
-    right: 22px !important;
-    transform: none !important;
-    width: 34px !important;
-    height: 34px !important;
-    border-radius: 10px !important;
-    background: rgba(255,255,255,.035) !important;
-    border: 1px solid rgba(148,163,184,.12) !important;
-    color: var(--text-muted) !important;
+.investment-reference-modal .reference-title-wrap p {
+    font-size: 12px;
 }
 
-#investimentoModal .modal-close:hover {
-    background: rgba(255,77,103,.08) !important;
-    border-color: rgba(255,77,103,.22) !important;
-    color: var(--danger) !important;
+.investment-reference-modal .reference-investment-form {
+    padding: 14px 20px 16px !important;
 }
 
-#investimentoModal .investment-add-form {
-    max-height: calc(min(900px, 100vh - 44px) - 86px);
-    overflow-y: auto;
-    padding: 24px 28px 25px !important;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(148,163,184,.22) transparent;
+.investment-reference-modal .reference-modal-grid {
+    grid-template-columns: minmax(0, 1fr) 285px;
+    gap: 18px;
 }
 
-#investimentoModal .investment-add-form::-webkit-scrollbar { width: 6px; }
-#investimentoModal .investment-add-form::-webkit-scrollbar-thumb {
-    background: rgba(148,163,184,.22);
-    border-radius: 99px;
+.investment-reference-modal .reference-category-tabs {
+    margin-bottom: 14px;
 }
 
-#investimentoModal .investment-operation-switch {
-    height: 52px !important;
-    min-height: 52px !important;
-    margin: 0 0 20px !important;
-    padding: 4px !important;
-    border-radius: 14px !important;
-    background: #08111e !important;
-    border: 1px solid rgba(148,163,184,.13) !important;
-    gap: 4px !important;
+.investment-reference-modal .reference-category-tab {
+    height: 42px;
+    padding: 0 17px;
+    border-radius: 12px;
 }
 
-#investimentoModal .investment-operation {
-    height: 42px !important;
-    min-height: 42px !important;
-    border-radius: 10px !important;
-    color: #71839b !important;
-    font-size: 12px !important;
-    font-weight: 650 !important;
-    transition: .2s ease !important;
+.investment-reference-modal .reference-field {
+    margin-bottom: 12px;
 }
 
-#investimentoModal .investment-operation.active {
-    background: linear-gradient(135deg, rgba(0,210,106,.17), rgba(0,210,106,.07)) !important;
-    border: 1px solid rgba(0,210,106,.28) !important;
-    color: #ecfff6 !important;
-    box-shadow: 0 5px 18px rgba(0,210,106,.07) !important;
+.investment-reference-modal .reference-field label {
+    margin-bottom: 7px;
+    font-size: 11px;
 }
 
-#investimentoModal .investment-operation.active i { color: var(--green) !important; }
-#investimentoModal .investment-operation.disabled { opacity: .45 !important; }
-
-#investimentoModal .launch-modal-subtitle {
-    display: block !important;
-    margin: 0 0 20px !important;
-    padding: 11px 13px;
-    border-left: 2px solid rgba(0,210,106,.55);
-    border-radius: 0 9px 9px 0;
-    background: rgba(0,210,106,.035);
-    color: var(--text-muted) !important;
-    font-size: 10.5px !important;
-    line-height: 1.55 !important;
+/* Corrige especificamente a quantidade, que estava recebendo o estilo
+   padrão do input[type=number] do navegador. */
+.investment-reference-modal .reference-field > input,
+.investment-reference-modal .reference-two-columns .reference-field > input {
+    width: 100%;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border: 1px solid #293c53 !important;
+    border-radius: 12px !important;
+    outline: none !important;
+    background: #111d2b !important;
+    color: #e9f0f7 !important;
+    font: 500 14px Poppins, sans-serif !important;
+    appearance: textfield;
+    -moz-appearance: textfield;
 }
 
-#investimentoModal #launchMarketBasicFields,
-#investimentoModal #launchDateQuantity,
-#investimentoModal #launchPriceCosts {
-    gap: 18px !important;
-    margin-bottom: 0 !important;
+.investment-reference-modal .reference-field > input:focus,
+.investment-reference-modal .reference-two-columns .reference-field > input:focus {
+    border-color: rgba(0, 210, 106, .55) !important;
+    box-shadow: 0 0 0 3px rgba(0, 210, 106, .08) !important;
 }
 
-#investimentoModal .form-group {
-    margin-bottom: 17px !important;
+.investment-reference-modal #quantidade::-webkit-inner-spin-button,
+.investment-reference-modal #quantidade::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
-#investimentoModal .form-group label {
-    margin-bottom: 7px !important;
-    color: #a8b6c8 !important;
-    font-size: 10.5px !important;
-    font-weight: 600 !important;
-    letter-spacing: .1px;
+.investment-reference-modal .reference-asset-input,
+.investment-reference-modal .reference-input-wrap,
+.investment-reference-modal .reference-money-input {
+    height: 46px;
 }
 
-#investimentoModal .form-group input,
-#investimentoModal .form-group select,
-#investimentoModal .launch-select-like input {
-    height: 44px !important;
-    border-radius: 11px !important;
-    background: #08111e !important;
-    border: 1px solid rgba(148,163,184,.14) !important;
-    color: var(--white) !important;
-    font-size: 12px !important;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.015) !important;
+.investment-reference-modal .reference-invested-total {
+    height: 54px;
+    margin: 4px 0 12px;
+    padding: 0 16px;
+    border-color: #293c53;
+    background: #101c2a;
 }
 
-#investimentoModal .form-group input:hover,
-#investimentoModal .form-group select:hover,
-#investimentoModal .launch-select-like input:hover {
-    border-color: rgba(148,163,184,.25) !important;
+.investment-reference-modal .reference-invested-total strong {
+    color: var(--green);
+    font-size: 17px;
 }
 
-#investimentoModal .form-group input:focus,
-#investimentoModal .form-group select:focus,
-#investimentoModal .form-group textarea:focus {
-    border-color: rgba(0,210,106,.55) !important;
-    box-shadow: 0 0 0 3px rgba(0,210,106,.07) !important;
+.investment-reference-modal .reference-actions {
+    gap: 12px;
 }
 
-#investimentoModal .money-input,
-#investimentoModal .input-unit {
-    height: 44px !important;
+.investment-reference-modal .reference-cancel,
+.investment-reference-modal .reference-submit {
+    height: 44px;
 }
 
-#investimentoModal .money-input span,
-#investimentoModal .input-unit span {
-    min-width: 48px !important;
-    background: #101e30 !important;
-    color: #8fa2b8 !important;
-    border: 1px solid rgba(148,163,184,.14) !important;
-    border-right: 0 !important;
+.investment-reference-modal .reference-submit {
+    background: var(--green);
+    color: #04120b;
+    box-shadow: 0 7px 18px rgba(0, 210, 106, .12);
 }
 
-#investimentoModal .launch-field-arrow { color: #6e8198 !important; }
-
-#investimentoModal .ticker-suggestions {
-    background: #0d1a2b !important;
-    border: 1px solid rgba(148,163,184,.16) !important;
-    box-shadow: 0 20px 45px rgba(0,0,0,.45) !important;
+.investment-reference-modal .reference-submit:hover {
+    background: #10e783;
 }
 
-#investimentoModal .ticker-suggestion { color: var(--white) !important; }
-#investimentoModal .ticker-suggestion strong { color: var(--white) !important; }
-#investimentoModal .ticker-suggestion span { color: var(--text-muted) !important; }
-#investimentoModal .ticker-suggestion:hover,
-#investimentoModal .ticker-suggestion.selected { background: rgba(0,210,106,.07) !important; }
-
-#investimentoModal .quote-preview {
-    margin: -2px 0 18px !important;
-    min-height: 68px;
-    padding: 13px 15px !important;
-    background: linear-gradient(135deg, rgba(0,210,106,.07), rgba(0,210,106,.025)) !important;
-    border: 1px solid rgba(0,210,106,.17) !important;
-    border-radius: 13px !important;
+.investment-reference-modal .reference-preview-card {
+    padding: 16px;
+    border-color: #2a3d55;
 }
 
-#investimentoModal .launch-total-row {
-    min-height: 66px !important;
-    margin: 2px 0 21px !important;
-    padding: 0 16px !important;
-    border-radius: 13px !important;
-    background: #08111e !important;
-    border: 1px solid rgba(0,210,106,.17) !important;
-    color: var(--text-secondary) !important;
+.investment-reference-modal .reference-preview-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    background: var(--green);
+    font-size: 19px;
 }
 
-#investimentoModal .launch-total-row strong:first-child {
-    color: #91a3b8 !important;
-    font-size: 10px !important;
-    text-transform: uppercase;
-    letter-spacing: .5px;
+.investment-reference-modal .reference-preview-price {
+    margin: 14px 0 14px;
 }
 
-#investimentoModal .launch-total-row strong:last-child {
-    color: var(--green) !important;
-    font-size: 17px !important;
-    font-weight: 750 !important;
+.investment-reference-modal .reference-preview-price strong {
+    font-size: 24px;
 }
 
-#investimentoModal .launch-modal-actions {
-    position: sticky;
-    bottom: -25px;
-    margin: 0 -28px -25px !important;
-    padding: 16px 28px 25px !important;
-    background: linear-gradient(180deg, rgba(9,19,33,0), #091321 30%);
-    border-top: 1px solid rgba(148,163,184,.07);
+.investment-reference-modal .reference-preview-divider {
+    margin: 14px 0;
 }
 
-#investimentoModal .launch-modal-actions > button {
-    min-height: 46px !important;
-    border-radius: 11px !important;
-    font-size: 11px !important;
-    font-weight: 700 !important;
+.investment-reference-modal .reference-summary-row {
+    min-height: 36px;
 }
 
-#investimentoModal .launch-modal-actions .btn-cancel {
-    background: #0c1827 !important;
-    color: #9badc1 !important;
-    border: 1px solid rgba(148,163,184,.15) !important;
+.investment-reference-modal .reference-live-note {
+    margin-top: 12px;
+    padding: 10px 12px;
 }
 
-#investimentoModal .launch-modal-actions .btn-cancel:hover {
-    background: #122235 !important;
-    color: var(--white) !important;
-}
-
-#investimentoModal .launch-modal-actions .btn-primary {
-    background: linear-gradient(135deg, #00d26a, #00c85f) !important;
-    color: #03130b !important;
-    box-shadow: 0 8px 22px rgba(0,210,106,.14) !important;
-}
-
-#investimentoModal .launch-modal-actions .btn-primary:hover {
-    filter: brightness(1.06);
-    transform: translateY(-1px);
-}
-
-#investimentoModal .compat-hidden-select,
-#investimentoModal select#tipoAtivo {
-    display: none !important;
-    visibility: hidden !important;
-    width: 0 !important;
-    height: 0 !important;
-    position: absolute !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-}
-
-@media (max-width: 700px) {
-    #investimentoModal { padding: 10px !important; }
-    #investimentoModal .investment-launch-modal {
-        width: calc(100vw - 20px) !important;
+@media (max-width: 900px) {
+    .investment-reference-modal {
         max-height: calc(100vh - 20px) !important;
-        border-radius: 17px !important;
     }
-    #investimentoModal .launch-modal-header {
-        min-height: 72px !important;
-        padding: 15px 52px 15px 18px !important;
+
+    .investment-reference-modal .reference-modal-grid {
+        grid-template-columns: 1fr;
     }
-    #investimentoModal .launch-modal-header::before {
-        width: 34px; height: 34px; flex-basis: 34px; margin-right: 9px;
-    }
-    #investimentoModal .launch-modal-header h2 { font-size: 17px !important; }
-    #investimentoModal .investment-add-form { padding: 18px !important; }
-    #investimentoModal .launch-modal-actions {
-        bottom: -18px;
-        margin: 0 -18px -18px !important;
-        padding: 14px 18px 18px !important;
+
+    .investment-reference-modal .reference-preview-card {
+        order: 2;
     }
 }
 
-/* FinTrack — seção internacional em dólar */
-#mercadoInternacionalGroup .form-group small { display:block; margin-top:6px; font-size:.72rem; opacity:.72; }
-#mercadoInternacionalGroup .international-total-input input { color: var(--text-primary, #f4f7fb); font-weight:700; }
+@media (max-width: 600px) {
+    .investment-reference-modal {
+        width: calc(100vw - 16px) !important;
+    }
+
+    .investment-reference-modal .reference-modal-header {
+        padding: 12px 14px;
+    }
+
+    .investment-reference-modal .reference-investment-form {
+        padding: 12px 14px 14px !important;
+    }
+}
+
+/* =========================================================
+   FINTRACK — MODAL DE LANÇAMENTO NO MODO CLARO
+   Remove os fundos/cores escuras fixadas na versão anterior.
+========================================================= */
+html[data-theme="light"] .investment-reference-modal {
+    background: #ffffff !important;
+    color: #172235 !important;
+    border-color: #d9e2ec !important;
+    box-shadow: 0 24px 70px rgba(23, 34, 53, .18) !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-modal-header {
+    background: #ffffff !important;
+    border-bottom-color: #d9e2ec !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-title-wrap h2 {
+    color: #172235 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-title-wrap p,
+html[data-theme="light"] .investment-reference-modal .reference-field label,
+html[data-theme="light"] .investment-reference-modal .reference-field label small {
+    color: #718198 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-title-icon {
+    background: rgba(0, 210, 106, .10) !important;
+    border-color: rgba(0, 210, 106, .28) !important;
+    color: #00b864 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-close {
+    background: #f5f8fb !important;
+    border-color: #d9e2ec !important;
+    color: #60738b !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-category-tab {
+    background: #f4f7fa !important;
+    border-color: #d9e2ec !important;
+    color: #667990 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-category-tab.active {
+    background: rgba(0, 210, 106, .08) !important;
+    border-color: #00d26a !important;
+    color: #00ad5c !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-field > input,
+html[data-theme="light"] .investment-reference-modal .reference-two-columns .reference-field > input {
+    background: #f7f9fc !important;
+    color: #172235 !important;
+    border-color: #d3deea !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-field > input::placeholder {
+    color: #91a0b3 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-field > input:focus,
+html[data-theme="light"] .investment-reference-modal .reference-two-columns .reference-field > input:focus {
+    border-color: #00c968 !important;
+    box-shadow: 0 0 0 3px rgba(0, 210, 106, .10) !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-asset-input,
+html[data-theme="light"] .investment-reference-modal .reference-input-wrap,
+html[data-theme="light"] .investment-reference-modal .reference-money-input {
+    background: #f7f9fc !important;
+    border-color: #d3deea !important;
+    color: #172235 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-asset-input > input,
+html[data-theme="light"] .investment-reference-modal .reference-input-wrap > input,
+html[data-theme="light"] .investment-reference-modal .reference-money-input > input {
+    background: transparent !important;
+    color: #172235 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-asset-input > i,
+html[data-theme="light"] .investment-reference-modal .reference-field-chevron,
+html[data-theme="light"] .investment-reference-modal .reference-input-wrap > i,
+html[data-theme="light"] .investment-reference-modal .reference-money-input > span {
+    color: #718198 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-invested-total {
+    background: #f4f8fb !important;
+    border-color: #d3deea !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-invested-total span {
+    color: #5f7289 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-invested-total strong {
+    color: #00b864 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-cancel {
+    background: #ffffff !important;
+    color: #34465d !important;
+    border-color: #c9d5e2 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-cancel:hover {
+    background: #f4f7fa !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-submit {
+    background: #00d26a !important;
+    color: #062015 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-preview-card {
+    background: #f7f9fc !important;
+    border-color: #d3deea !important;
+    color: #172235 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-preview-icon {
+    background: #00b864 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-preview-heading strong,
+html[data-theme="light"] .investment-reference-modal .reference-preview-card h3,
+html[data-theme="light"] .investment-reference-modal .reference-preview-price strong,
+html[data-theme="light"] .investment-reference-modal .reference-summary-row strong {
+    color: #172235 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-preview-heading span,
+html[data-theme="light"] .investment-reference-modal .reference-summary-row span,
+html[data-theme="light"] .investment-reference-modal .reference-preview-stats > div > span {
+    color: #718198 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-preview-price span,
+html[data-theme="light"] .investment-reference-modal .reference-preview-stats strong {
+    color: #00b864 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-preview-divider,
+html[data-theme="light"] .investment-reference-modal .reference-summary-row {
+    border-color: #d7e0e9 !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-live-note {
+    background: #eef7f3 !important;
+    border-color: #c8e6d8 !important;
+    color: #52677c !important;
+}
+
+html[data-theme="light"] .investment-reference-modal .reference-live-note i {
+    color: #00b864 !important;
+}

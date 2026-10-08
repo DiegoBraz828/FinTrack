@@ -46,6 +46,7 @@ let cotacoes = {};
 let tickerTimeout = null;
 
 let carregandoCotacao = false;
+let cotacaoRequestId = 0;
 
 // Estado do modal
 let modoEdicaoInvestimentoId = null;
@@ -515,7 +516,11 @@ async function atualizarPreviewCotacao() {
     }
 
 
-    const ticker =
+    const selectedTicker = (typeof ativoSelecionado !== "undefined" && ativoSelecionado?.ticker)
+        ? String(ativoSelecionado.ticker).trim().toUpperCase()
+        : "";
+
+    const ticker = selectedTicker ||
         input.value
             .trim()
             .toUpperCase();
@@ -547,16 +552,11 @@ async function atualizarPreviewCotacao() {
     }
 
 
-    // Evita chamadas simultâneas
-    if (carregandoCotacao) {
-
-        return;
-
-    }
-
-
-    carregandoCotacao =
-        true;
+    // Cada seleção recebe um ID próprio.
+    // Isso impede que uma consulta antiga (ex.: VALE) sobrescreva
+    // uma seleção mais recente (ex.: VALE3).
+    const requestId = ++cotacaoRequestId;
+    carregandoCotacao = true;
 
 
     preview.innerHTML = `
@@ -579,6 +579,15 @@ async function atualizarPreviewCotacao() {
                 ticker
             );
 
+        // Se o usuário já escolheu outro ativo enquanto esta consulta
+        // estava acontecendo, ignora completamente esta resposta antiga.
+        const tickerSelecionadoAgora = (typeof ativoSelecionado !== "undefined" && ativoSelecionado?.ticker)
+            ? String(ativoSelecionado.ticker).trim().toUpperCase()
+            : String(input.value || "").trim().toUpperCase();
+
+        if (requestId !== cotacaoRequestId || tickerSelecionadoAgora !== ticker) {
+            return;
+        }
 
         if (!cotacao) {
 
@@ -594,31 +603,19 @@ async function atualizarPreviewCotacao() {
         ] =
             cotacao;
 
-        // A cotação encontrada vira imediatamente o preço de compra.
-        // Se o usuário ainda não informou a quantidade, começa em 1.
-        const categoriaAtual = document.getElementById("categoriaInvestimento")?.value || "";
-        const ehInternacional = ["Stocks", "ETFs Internacionais", "REITs", "Fundos em Dólar"].includes(categoriaAtual);
-        const quantidadeLancamento = document.getElementById("quantidade");
-        if (quantidadeLancamento && !ehInternacional) {
-            const quantidadeAtual = Number(String(quantidadeLancamento.value || "").replace(",", "."));
-            if (!Number.isFinite(quantidadeAtual) || quantidadeAtual <= 0) {
-                quantidadeLancamento.value = "1";
-            }
+        // Ao clicar em uma sugestão, o preço precisa pertencer EXATAMENTE
+        // ao ticker clicado. Portanto substituímos o preço anterior sempre.
+        const precoCompraInput = document.getElementById("precoCompraEdicao");
+        if (precoCompraInput) {
+            precoCompraInput.value = Number(cotacao.preco).toFixed(2);
+            precoCompraInput.dispatchEvent(new Event("input", { bubbles: true }));
         }
-
-        const precoCompraLancamento = document.getElementById("precoCompraEdicao");
-        if (precoCompraLancamento && Number(cotacao.preco) > 0) {
-            precoCompraLancamento.value = Number(cotacao.preco);
-        }
-
-        // Recalcula todos os campos derivados: preço, preview e valor total.
         atualizarTotalLancamento();
-        atualizarPreviewDolar();
 
-        const quantidadeFinal = Number(String(document.getElementById("quantidade")?.value || "1").replace(",", ".")) || 1;
+
         const total =
             cotacao.preco *
-            quantidadeFinal;
+            quantidade;
 
 
         preview.innerHTML = `
@@ -764,34 +761,36 @@ if (quantidadeInput) {
                     ?.trim()
                     ?.toUpperCase();
 
-            // Se o usuário digitou um ticker mas a cotação ainda não
-            // foi carregada, busca a cotação também ao alterar a quantidade.
-            // Isso garante que Ações, FIIs, ETFs, BDRs e outros ativos
-            // tenham o preço preenchido automaticamente.
-            if (ticker && !cotacoes[ticker]) {
-                atualizarPreviewCotacao();
-                return;
-            }
 
-            if (ticker && cotacoes[ticker]) {
+            if (
+                ticker &&
+                cotacoes[ticker]
+            ) {
 
-                const preview = document.getElementById("quotePreview");
-                if (!preview) return;
+                const preview =
+                    document.getElementById(
+                        "quotePreview"
+                    );
 
-                const quantidade =
-                    Number(String(quantidadeInput.value).replace(',', '.')) || 0;
-                const cotacao = cotacoes[ticker];
 
-                // Para ações, FIIs, ETFs, BDRs e demais ativos nacionais,
-                // o preço permanece sincronizado com a cotação encontrada.
-                const precoLancamento = document.getElementById("precoCompraEdicao");
-                if (precoLancamento && Number(cotacao.preco) > 0) {
-                    precoLancamento.value = Number(cotacao.preco);
+                if (!preview) {
+                    return;
                 }
 
-                const total = Number(cotacao.preco) * quantidade;
-                atualizarTotalLancamento();
-                atualizarPreviewDolar();
+
+                const quantidade =
+                    Number(
+                        quantidadeInput.value
+                    ) || 0;
+
+
+                const cotacao =
+                    cotacoes[ticker];
+
+
+                const total =
+                    cotacao.preco *
+                    quantidade;
 
 
                 preview.innerHTML = `
@@ -1066,200 +1065,6 @@ function gerarTickerInterno() {
     return `RF-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
 }
 
-// Vencimentos do Tesouro Direto usados no cadastro. As datas são separadas por
-// família para que o usuário escolha o título real em vez de digitar a data.
-// A lista pode ser atualizada sem alterar o restante do cadastro.
-const VENCIMENTOS_TESOURO = {
-    // Catálogo de séries de Tesouro Direto usado pelo FinTrack.
-    // A data abaixo é a data efetiva de vencimento do título.
-    "Selic": [
-        ["2031", "2031-03-01"]
-    ],
-    "IPCA+": [
-        ["2029", "2029-05-15"],
-        ["2032", "2032-08-15"],
-        ["2035", "2035-05-15"],
-        ["2040", "2040-08-15"],
-        ["2045", "2045-05-15"],
-        ["2050", "2050-08-15"]
-    ],
-    "IPCA+ Semestral": [
-        ["2030", "2030-08-15"],
-        ["2032", "2032-08-15"],
-        ["2035", "2035-05-15"],
-        ["2037", "2037-05-15"],
-        ["2040", "2040-08-15"],
-        ["2045", "2045-05-15"],
-        ["2050", "2050-08-15"],
-        ["2055", "2055-05-15"],
-        ["2060", "2060-08-15"]
-    ],
-    "Prefixado": [
-        ["2029", "2029-01-01"],
-        ["2032", "2032-01-01"]
-    ],
-    "Prefixado Semestral": [
-        ["2033", "2033-01-01"],
-        ["2035", "2035-01-01"],
-        ["2037", "2037-01-01"]
-    ],
-    // No RendA+, o ano exibido no título é o ano de conversão/início da renda.
-    // O vencimento da fase de acumulação é 19 anos depois, em 15/dez.
-    "Renda+": [
-        ["2030", "2049-12-15"],
-        ["2035", "2054-12-15"],
-        ["2040", "2059-12-15"],
-        ["2045", "2064-12-15"],
-        ["2050", "2069-12-15"],
-        ["2055", "2074-12-15"],
-        ["2060", "2079-12-15"],
-        ["2065", "2084-12-15"]
-    ],
-    // No Educa+, o ano exibido representa o ano de conversão/início da renda.
-    "Educa+": Array.from({ length: 18 }, (_, i) => {
-        const ano = 2027 + i;
-        return [String(ano), `${ano + 4}-12-15`];
-    })
-};
-
-const TESOURO_API_BASE = "https://api.tesouroemfoco.com/v1";
-const TESOURO_PRODUCT_IDS = {
-    "Selic": "selic",
-    "IPCA+": "ipca-mais",
-    "IPCA+ Semestral": "ipca-mais-semestral",
-    "Prefixado": "prefixado",
-    "Prefixado Semestral": "prefixado-semestral",
-    "Renda+": "renda-mais",
-    "Educa+": "educa-mais"
-};
-
-async function buscarCotacaoTesouroAoVivo(tipo, ano, vencimento) {
-    const productId = TESOURO_PRODUCT_IDS[tipo];
-    if (!productId) return null;
-
-    const query = { productId };
-    if (tipo === "Renda+" || tipo === "Educa+") {
-        query.conversionYear = Number(ano);
-    } else {
-        query.maturityYear = Number(ano);
-    }
-
-    try {
-        const resposta = await fetch(`${TESOURO_API_BASE}/live-quotes/lookup`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({ queries: [query] })
-        });
-        if (!resposta.ok) throw new Error(`Tesouro HTTP ${resposta.status}`);
-        const dados = await resposta.json();
-        const item = dados?.results?.[0] || dados?.data?.[0] || dados?.[0] || dados?.quotes?.[0];
-        if (!item) return null;
-
-        const buyPrice = Number(
-            item.buyPrice ?? item.buy_price ?? item.buyValue ?? item.buy_value ??
-            item.purchasePrice ?? item.purchase_price ?? item.puCompra ?? item.pu_compra ??
-            item.investorBuy?.price ?? item.investorBuy?.unitPrice ?? 0
-        );
-        const sellPrice = Number(
-            item.sellPrice ?? item.sell_price ?? item.sellValue ?? item.sell_value ??
-            item.puVenda ?? item.pu_venda ?? item.investorSell?.price ??
-            item.investorSell?.unitPrice ?? 0
-        );
-        const buyRate = Number(item.buyRate ?? item.buy_rate ?? item.rate ?? item.investorBuy?.rate ?? NaN);
-        const sellRate = Number(item.sellRate ?? item.sell_rate ?? item.investorSell?.rate ?? NaN);
-        const dueDate = item.maturityDate ?? item.maturity_date ?? item.dueDate ?? item.due_date ?? vencimento;
-
-        return {
-            preco: buyPrice > 0 ? buyPrice : 0,
-            precoVenda: sellPrice > 0 ? sellPrice : 0,
-            taxa: Number.isFinite(buyRate) ? buyRate * (Math.abs(buyRate) < 1 ? 100 : 1) : null,
-            taxaVenda: Number.isFinite(sellRate) ? sellRate * (Math.abs(sellRate) < 1 ? 100 : 1) : null,
-            vencimento: dueDate
-        };
-    } catch (erro) {
-        console.warn("Não foi possível atualizar a cotação do Tesouro agora:", erro);
-        return null;
-    }
-}
-
-function nomeTipoTesouro(tipo) {
-    const nomes = {
-        "Selic": "Tesouro Selic",
-        "IPCA+": "Tesouro IPCA+",
-        "IPCA+ Semestral": "Tesouro IPCA+ com Juros Semestrais",
-        "Prefixado": "Tesouro Prefixado",
-        "Prefixado Semestral": "Tesouro Prefixado com Juros Semestrais",
-        "Renda+": "Tesouro RendA+",
-        "Educa+": "Tesouro Educa+"
-    };
-    return nomes[tipo] || `Tesouro ${tipo}`;
-}
-
-function formatarDataTesouro(data) {
-    if (!data) return "";
-    const [ano, mes, dia] = String(data).split("-");
-    return `${dia}/${mes}/${ano}`;
-}
-
-function atualizarVencimentosTesouro(preservar = true) {
-    const tipoEl = document.getElementById("tipoTesouro");
-    const vencEl = document.getElementById("vencimentoTesouro");
-    const hiddenEl = document.getElementById("vencimento");
-    if (!tipoEl || !vencEl) return;
-
-    const anterior = preservar ? (hiddenEl?.value || vencEl.value || "") : "";
-    const opcoes = VENCIMENTOS_TESOURO[tipoEl.value] || [];
-    vencEl.innerHTML = '<option value="">Selecione o vencimento</option>';
-    opcoes.forEach(([ano, data]) => {
-        const option = document.createElement("option");
-        option.value = data;
-        option.textContent = `${nomeTipoTesouro(tipoEl.value)} ${ano} — ${formatarDataTesouro(data)}`;
-        vencEl.appendChild(option);
-    });
-
-    if (opcoes.some(([, data]) => data === anterior)) {
-        vencEl.value = anterior;
-    } else if (opcoes.length === 1) {
-        vencEl.value = opcoes[0][1];
-    }
-
-    if (hiddenEl) hiddenEl.value = vencEl.value || "";
-    atualizarResumoTesouro();
-}
-
-function atualizarResumoTesouro() {
-    const tipo = document.getElementById("tipoTesouro")?.value || "Selic";
-    const vencimento = document.getElementById("vencimentoTesouro")?.value || "";
-    const nome = document.getElementById("nomeInvestimento");
-    if (nome && vencimento) {
-        const ano = vencimento.slice(0, 4);
-        nome.value = `${nomeTipoTesouro(tipo)} ${ano}`;
-    }
-    const hidden = document.getElementById("vencimento");
-    if (hidden) hidden.value = vencimento;
-
-    const preview = document.getElementById("quotePreview");
-    if (!preview || document.getElementById("categoriaInvestimento")?.value !== "Tesouro Direto") return;
-
-    const qtd = Number(document.getElementById("quantidadeTesouro")?.value) || 0;
-    const puCompra = Number(document.getElementById("puCompraTesouro")?.value) || 0;
-    const puAtual = Number(document.getElementById("puAtualTesouro")?.value) || 0;
-    const investido = qtd * puCompra;
-    const atual = qtd * puAtual;
-    const resultado = atual - investido;
-    const retorno = investido > 0 ? (resultado / investido) * 100 : 0;
-    const temCupom = tipo.includes("Semestral");
-    const fluxo = temCupom ? "Juros semestrais + principal no vencimento" : (tipo === "Renda+" ? "Renda mensal após a fase de acumulação" : (tipo === "Educa+" ? "Renda mensal após a fase de acumulação" : "Pagamento no vencimento"));
-
-    preview.innerHTML = `<div class="quote-loading">
-        <i class="fa-solid fa-landmark"></i>
-        <strong>${nomeTipoTesouro(tipo)}${vencimento ? ` — ${formatarDataTesouro(vencimento)}` : ""}</strong>
-        <div style="margin-top:6px;">${fluxo}</div>
-        <div style="margin-top:6px;">Investido: <strong>R$ ${investido.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> · Atual: <strong>R$ ${atual.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></div>
-        <div style="margin-top:4px;">Resultado: <strong>${resultado >= 0 ? "+" : ""}R$ ${resultado.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> · ${retorno.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</div>
-    </div>`;
-}
-
 function atualizarCamposPorCategoria() {
     const categoria = document.getElementById("categoriaInvestimento")?.value || "Ações";
     const rendaFixa = document.getElementById("rendaFixaFields");
@@ -1280,96 +1085,56 @@ function atualizarCamposPorCategoria() {
     const ehInternacional = ["Stocks", "ETFs Internacionais", "REITs", "Fundos em Dólar"].includes(categoria);
 
     if (rendaFixa) rendaFixa.style.display = ehRenda ? "block" : "none";
-    // Tesouro usa o mesmo layout compacto do cadastro principal:
-    // Tipo de ativo | Ativo
-    // Data           | Quantidade
-    // Preço          | Outros custos
-    // Os campos específicos do Tesouro continuam existindo no DOM, mas ficam
-    // ocultos e sincronizados para preservar todas as informações salvas.
-    if (tickerGroup) tickerGroup.style.display = (ehMercado || ehInternacional || ehTesouro) ? "block" : "none";
+    if (tickerGroup) tickerGroup.style.display = (ehMercado || ehInternacional) ? "block" : "none";
     if (tipoMercado) tipoMercado.style.display = ehMercado ? "block" : "none";
     if (tipoRenda) tipoRenda.style.display = ehRenda ? "block" : "none";
-    if (tipoTesouro) tipoTesouro.style.display = "none";
-    if (tesouroQtd) tesouroQtd.style.display = "none";
+    if (tipoTesouro) tipoTesouro.style.display = ehTesouro ? "block" : "none";
+    if (tesouroQtd) tesouroQtd.style.display = ehTesouro ? "block" : "none";
     if (internacional) internacional.style.display = ehInternacional ? "block" : "none";
     if (marketFields) marketFields.style.display = (ehMercado || ehInternacional) ? "grid" : "none";
 
     const launchBasic = document.getElementById("launchMarketBasicFields");
     if (launchBasic) {
         launchBasic.style.display = "grid";
-        launchBasic.style.gridTemplateColumns = (ehMercado || ehInternacional || ehTesouro) ? "1fr 1fr" : "1fr";
+        launchBasic.style.gridTemplateColumns = (ehMercado || ehInternacional) ? "1fr 1fr" : "1fr";
     }
 
     const launchQuantity = document.getElementById("marketQuantityGroup");
-    if (launchQuantity) launchQuantity.style.display = (ehMercado || ehInternacional || ehTesouro) ? "grid" : "none";
+    if (launchQuantity) launchQuantity.style.display = (ehMercado || ehInternacional || ehTesouro) ? "block" : "none";
 
     const launchPrice = document.getElementById("launchPriceCosts");
-    // Ativos internacionais usam exclusivamente o bloco em dólar.
-    // Não mostramos os campos de preço/custo em reais.
-    if (launchPrice) launchPrice.style.display = (ehMercado || ehTesouro) ? "grid" : "none";
+    if (launchPrice) launchPrice.style.display = (ehMercado || ehInternacional || ehTesouro) ? "grid" : "none";
 
     if (ticker) {
-        ticker.required = ehMercado || ehInternacional || ehTesouro;
+        ticker.required = ehMercado || ehInternacional;
         if (!ehMercado && !ehInternacional && !ehTesouro) ticker.value = "";
-        ticker.placeholder = ehTesouro
-            ? "Selecionar"
-            : ehInternacional
-                ? "Ticker ou nome do ativo/fundo no exterior"
-                : "Digite o ticker ou nome do ativo";
-        if (ehTesouro) ticker.setAttribute("aria-label", "Título do Tesouro Direto");
-        else ticker.removeAttribute("aria-label");
+        ticker.placeholder = ehInternacional ? "Ticker ou nome do ativo/fundo no exterior" : "Digite o ticker ou nome do ativo";
     }
     if (quantidade) {
-        quantidade.required = ehMercado || ehInternacional || ehTesouro;
-
-        // Tesouro aceita frações de 0,01 título.
-        // Ativos internacionais aceitam frações menores; mercado nacional usa inteiros.
-        if (ehTesouro) {
-            quantidade.min = "0.01";
-            quantidade.step = "0.01";
-            if (!quantidade.value || Number(quantidade.value) <= 0) quantidade.value = "0.01";
-        } else if (ehInternacional) {
-            quantidade.min = "0.0001";
-            quantidade.step = "0.0001";
+        quantidade.required = ehMercado || ehInternacional;
+        if (ehInternacional) {
+            quantidade.min = "0.00000001";
+            quantidade.step = "0.00000001";
         } else {
             quantidade.min = "1";
             quantidade.step = "1";
+            quantidade.value = String(Math.max(1, Math.floor(Number(quantidade.value) || 1)));
         }
-
-        if (!ehMercado && !ehInternacional && !ehTesouro) quantidade.value = "1";
+        if (!ehMercado && !ehInternacional) quantidade.value = "1";
     }
 
-    const quantidadeTesouro = document.getElementById("quantidadeTesouro");
-    if (quantidadeTesouro) {
-        // Tesouro Direto aceita frações de 0,01 título.
-        quantidadeTesouro.min = "0.01";
-        quantidadeTesouro.step = "0.01";
-    }
-
-    if (ehTesouro) atualizarVencimentosTesouro(true);
-
-    const moedaAtual = "USD";
-    const moedaInput = document.getElementById("moedaInvestimento");
-    if (moedaInput) moedaInput.value = "USD";
+    const moedaAtual = document.getElementById("moedaInvestimento")?.value || "USD";
+    const simboloMoeda = moedaAtual === "EUR" ? "€" : "US$";
     ["moedaCompraLabel", "moedaAtualLabel", "precoMoedaLabel", "custosMoedaLabel"].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.textContent = ehInternacional ? "US$" : "R$";
-    });
-
-    // Câmbio é automático e permanece apenas como dado interno para o cálculo em BRL.
-    ["cambioCompra", "cambioAtual"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-            el.type = "hidden";
-            el.removeAttribute("required");
-        }
+        if (el) el.textContent = (ehInternacional ? simboloMoeda : "R$");
     });
 
     const label = document.getElementById("categoriaSelecionadaLabel");
     if (label) label.textContent = categoria;
 
     if (subtitulo) {
-        if (ehTesouro) subtitulo.textContent = "";
+        if (ehTesouro) subtitulo.textContent = "Informe o tipo de título, a quantidade, o PU e a taxa contratada.";
         else if (ehInternacional) subtitulo.textContent = "Cadastre o ativo no exterior usando a moeda e o câmbio da sua operação.";
         else if (ehRenda) subtitulo.textContent = "Cadastre sua aplicação de renda fixa sem precisar de cotação de bolsa.";
         else subtitulo.textContent = "Pesquise o ativo, confira a cotação e informe quantas cotas você possui.";
@@ -1377,7 +1142,7 @@ function atualizarCamposPorCategoria() {
 
     const preview = document.getElementById("quotePreview");
     if (preview && (ehRenda || ehTesouro || ehInternacional)) {
-        preview.innerHTML = `<div class="quote-loading"><i class="fa-solid ${ehInternacional ? "fa-dollar-sign" : ehTesouro ? "fa-landmark" : "fa-shield-halved"}"></i> ${ehInternacional ? "Informe o ativo, a quantidade e o preço em dólar." : "Preencha os dados da aplicação."}</div>`;
+        preview.innerHTML = `<div class="quote-loading"><i class="fa-solid ${ehInternacional ? "fa-dollar-sign" : ehTesouro ? "fa-landmark" : "fa-shield-halved"}"></i> Preencha os dados da aplicação.</div>`;
     }
 }
 
@@ -1884,14 +1649,13 @@ async function salvarInvestimento(evento) {
             if (Number.isFinite(quantidadeVisivel) && quantidadeVisivel > 0 && qtdTesouroInput) qtdTesouroInput.value = quantidadeVisivel;
             if (Number.isFinite(precoVisivel) && precoVisivel > 0 && puCompraInput) puCompraInput.value = precoVisivel;
             if ((!Number.isFinite(Number(puAtualInput?.value)) || Number(puAtualInput?.value) <= 0) && Number.isFinite(precoVisivel) && precoVisivel > 0 && puAtualInput) puAtualInput.value = precoVisivel;
+            const nome = document.getElementById("nomeInvestimento")?.value?.trim() || `Tesouro ${document.getElementById("tipoTesouro")?.value || "Direto"}`;
             const tipoTesouro = document.getElementById("tipoTesouro")?.value || "Selic";
-            const vencimentoSelecionado = document.getElementById("vencimentoTesouro")?.value || document.getElementById("vencimento")?.value || null;
-            const nome = document.getElementById("nomeInvestimento")?.value?.trim() || `${nomeTipoTesouro(tipoTesouro)}${vencimentoSelecionado ? ` ${vencimentoSelecionado.slice(0, 4)}` : ""}`;
             const qtd = Number(document.getElementById("quantidadeTesouro")?.value);
             const puCompra = Number(document.getElementById("puCompraTesouro")?.value);
             const puAtual = Number(document.getElementById("puAtualTesouro")?.value);
             const taxaTesouro = Number(document.getElementById("taxaTesouro")?.value);
-            const vencimento = vencimentoSelecionado;
+            const vencimento = document.getElementById("vencimento")?.value || null;
 
             if (!Number.isFinite(qtd) || qtd <= 0) throw new Error("Informe uma quantidade válida de títulos.");
             const centesimos = Math.round(qtd * 100);
@@ -2506,10 +2270,6 @@ function abrirModalParaComprar(id) {
     const categoria = normalizarCategoria(item);
     const categoriaInput = document.getElementById("categoriaInvestimento");
     if (categoriaInput) categoriaInput.value = categoria;
-    if (categoria === "Tesouro Direto") {
-        const quantidade = document.getElementById("quantidade");
-        if (quantidade) quantidade.value = "0.01";
-    }
     atualizarCamposPorCategoria();
     const ticker = document.getElementById("ticker");
     if (ticker) ticker.value = String(item.ticker || "").startsWith("RF-") ? "" : String(item.ticker || "").toUpperCase();
@@ -3306,8 +3066,6 @@ function configurarModalAdicao() {
     if (moeda) moeda.value = "USD";
     const tipoTesouro = document.getElementById("tipoTesouro");
     if (tipoTesouro) tipoTesouro.value = "Selic";
-    const vencimentoTesouro = document.getElementById("vencimentoTesouro");
-    if (vencimentoTesouro) vencimentoTesouro.innerHTML = '<option value="">Selecione o vencimento</option>';
     const tipoRenda = document.getElementById("tipoRendaFixa");
     if (tipoRenda) tipoRenda.value = "CDB";
     const indexador = document.getElementById("indexador");
@@ -3324,59 +3082,10 @@ function configurarModalAdicao() {
     atualizarTotalLancamento();
 }
 
-function limparCamposAoTrocarCategoria() {
-    // Ao trocar o tipo de ativo, não carregamos o ativo/quantidade
-    // da categoria anterior para a nova categoria.
-    ativoSelecionado = null;
-
-    const idsParaLimpar = [
-        "ticker",
-        "precoCompraEdicao",
-        "precoCompraMoeda",
-        "precoAtualMoeda",
-        "cambioCompra",
-        "cambioAtual",
-        "puCompraTesouro",
-        "puAtualTesouro",
-        "taxaTesouro",
-        "vencimentoTesouro",
-        "valorDolarPreview"
-    ];
-
-    idsParaLimpar.forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        if (id === "valorDolarPreview") {
-            el.textContent = "US$ 0,00";
-        } else {
-            el.value = "";
-        }
-    });
-
-    const quantidade = document.getElementById("quantidade");
-    if (quantidade) quantidade.value = document.getElementById("categoriaInvestimento")?.value === "Tesouro Direto" ? "0.01" : "1";
-
-    const quantidadeTesouro = document.getElementById("quantidadeTesouro");
-    if (quantidadeTesouro) quantidadeTesouro.value = "0.01";
-
-    const custos = document.getElementById("custosOperacao");
-    if (custos) custos.value = "0";
-
-    esconderAutocomplete();
-
-    const preview = document.getElementById("quotePreview");
-    if (preview) {
-        preview.innerHTML = `<div class="quote-loading"><i class="fa-solid fa-magnifying-glass"></i> Pesquise o ativo para carregar a cotação.</div>`;
-    }
-}
-
 function selecionarCategoriaInvestimento(categoria) {
-    limparCamposAoTrocarCategoria();
     const categoriaInput = document.getElementById("categoriaInvestimento");
     if (categoriaInput) categoriaInput.value = categoria;
     atualizarCamposPorCategoria();
-    atualizarTotalLancamento();
-    atualizarPreviewDolar();
 }
 
 function abrirSeletorCategoriaInvestimento() {
@@ -3423,15 +3132,7 @@ async function abrirModalEdicao(id) {
 
     if (titulo) titulo.textContent = `Editar ${investimento.nome || String(investimento.ticker || "investimento").toUpperCase()}`;
     if (categoriaInput) categoriaInput.value = categoria;
-    if (ticker) {
-        if (ehTesouro) {
-            ticker.value = investimento.nome || `${nomeTipoTesouro(investimento.tipo_tesouro || "Selic")} ${String(investimento.vencimento || "").slice(0, 4)}`;
-            ticker.readOnly = true;
-        } else {
-            ticker.value = ehInternacional || CATEGORIAS_BRAPI.has(categoria) ? String(investimento.ticker || "").toUpperCase() : "";
-            ticker.readOnly = CATEGORIAS_BRAPI.has(categoria) || ehInternacional;
-        }
-    }
+    if (ticker) { ticker.value = ehInternacional || CATEGORIAS_BRAPI.has(categoria) ? String(investimento.ticker || "").toUpperCase() : ""; ticker.readOnly = CATEGORIAS_BRAPI.has(categoria) || ehInternacional; }
     if (tipo) tipo.value = investimento.tipo || "auto";
     if (quantidade) quantidade.value = Number(investimento.quantidade) || 1;
     if (precoGroup) precoGroup.style.display = rendaFixa ? "none" : "block";
@@ -3440,7 +3141,7 @@ async function abrirModalEdicao(id) {
     if (ehTesouro) {
         document.getElementById("nomeInvestimento").value = investimento.nome || "";
         document.getElementById("vencimento").value = investimento.vencimento || "";
-        if (subtitulo) subtitulo.textContent = "";
+        if (subtitulo) subtitulo.textContent = "Altere o título, a quantidade, o PU e a taxa contratada.";
     } else if (ehInternacional) {
         document.getElementById("moedaInvestimento").value = investimento.moeda || "USD";
         document.getElementById("precoCompraMoeda").value = investimento.preco_compra_usd ?? "";
@@ -3473,19 +3174,10 @@ async function abrirModalEdicao(id) {
     document.getElementById("percentualIdeal") && (document.getElementById("percentualIdeal").value = investimento.percentual_ideal ?? "");
     document.getElementById("observacaoInvestimento") && (document.getElementById("observacaoInvestimento").value = investimento.observacao || "");
     document.getElementById("tipoTesouro") && (document.getElementById("tipoTesouro").value = investimento.tipo_tesouro || "Selic");
-    atualizarVencimentosTesouro(false);
-    document.getElementById("vencimentoTesouro") && (document.getElementById("vencimentoTesouro").value = investimento.vencimento || "");
-    document.getElementById("vencimento") && (document.getElementById("vencimento").value = investimento.vencimento || "");
     document.getElementById("quantidadeTesouro") && (document.getElementById("quantidadeTesouro").value = investimento.quantidade || "0.01");
     document.getElementById("puCompraTesouro") && (document.getElementById("puCompraTesouro").value = investimento.preco_compra || "");
     document.getElementById("puAtualTesouro") && (document.getElementById("puAtualTesouro").value = investimento.preco_atual || "");
     document.getElementById("taxaTesouro") && (document.getElementById("taxaTesouro").value = investimento.taxa_tesouro ?? "");
-    if (ehTesouro) {
-        document.getElementById("quantidade") && (document.getElementById("quantidade").value = investimento.quantidade || "0.01");
-        document.getElementById("precoCompraEdicao") && (document.getElementById("precoCompraEdicao").value = investimento.preco_compra || "");
-        document.getElementById("ticker") && (document.getElementById("ticker").value = investimento.nome || `${nomeTipoTesouro(investimento.tipo_tesouro || "Selic")} ${String(investimento.vencimento || "").slice(0, 4)}`);
-        document.getElementById("ticker") && (document.getElementById("ticker").readOnly = true);
-    }
     document.getElementById("moedaInvestimento") && (document.getElementById("moedaInvestimento").value = investimento.moeda || "USD");
     document.getElementById("precoCompraMoeda") && (document.getElementById("precoCompraMoeda").value = investimento.preco_compra_usd ?? "");
     document.getElementById("precoAtualMoeda") && (document.getElementById("precoAtualMoeda").value = investimento.preco_atual_usd ?? "");
@@ -3533,49 +3225,13 @@ function fecharModalInvestimento() {
 }
 
 
-async function preencherCambioInternacional() {
-    const compraEl = document.getElementById("cambioCompra");
-    const atualEl = document.getElementById("cambioAtual");
-    if (!compraEl || !atualEl) return;
-    if (Number(compraEl.value) > 0 && Number(atualEl.value) > 0) return;
-    try {
-        const resposta = await fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL", { cache: "no-store" });
-        if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
-        const dados = await resposta.json();
-        const cambio = Number(dados?.USDBRL?.bid);
-        if (!Number.isFinite(cambio) || cambio <= 0) throw new Error("Câmbio inválido");
-        if (Number(compraEl.value) <= 0) compraEl.value = String(cambio);
-        if (Number(atualEl.value) <= 0) atualEl.value = String(cambio);
-    } catch (erro) { console.warn("Câmbio USD/BRL automático indisponível:", erro); }
-}
-
-function atualizarPreviewDolar() {
-    const categoria = document.getElementById("categoriaInvestimento")?.value || "";
-    if (!["Stocks", "ETFs Internacionais", "REITs", "Fundos em Dólar"].includes(categoria)) return;
-    const quantidade = Number(document.getElementById("quantidade")?.value) || 0;
-    const preco = Number(document.getElementById("precoCompraMoeda")?.value) || 0;
-    const total = document.getElementById("valorDolarPreview");
-    if (total) total.textContent = `US$ ${(quantidade * preco).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
-
 function atualizarTotalLancamento() {
     const categoria = document.getElementById("categoriaInvestimento")?.value || "Ações";
     const totalEl = document.getElementById("launchTotalValue");
     if (!totalEl) return;
 
-    const quantidadeEl = document.getElementById("quantidade");
-    const precoEl = document.getElementById("precoCompraEdicao");
-    let quantidade = Number(String(quantidadeEl?.value ?? "").replace(',', '.')) || 0;
-    let preco = Number(String(precoEl?.value ?? "").replace(',', '.')) || 0;
-
-    // Para ações/FIIs/BDRs/ETFs nacionais, a cotação automática é a fonte
-    // do preço caso o campo de preço ainda não tenha sido preenchido.
-    const tickerAtual = document.getElementById("ticker")?.value?.trim()?.toUpperCase();
-    const cotacaoAtual = tickerAtual ? cotacoes[tickerAtual] : null;
-    if (cotacaoAtual && Number(cotacaoAtual.preco) > 0) {
-        preco = Number(cotacaoAtual.preco);
-        if (precoEl) precoEl.value = preco;
-    }
+    let quantidade = Number(document.getElementById("quantidade")?.value) || 0;
+    let preco = Number(document.getElementById("precoCompraEdicao")?.value) || 0;
     let custos = Number(document.getElementById("custosOperacao")?.value) || 0;
     let total = quantidade * preco + custos;
     let prefixo = "R$ ";
@@ -3586,10 +3242,8 @@ function atualizarTotalLancamento() {
         total = quantidade * preco + custos;
     } else if (["Stocks", "ETFs Internacionais", "REITs", "Fundos em Dólar"].includes(categoria)) {
         preco = Number(document.getElementById("precoCompraMoeda")?.value) || 0;
-        total = quantidade * preco;
-        prefixo = "US$ ";
-        const dolarTotal = document.getElementById("valorDolarPreview");
-        if (dolarTotal) dolarTotal.textContent = prefixo + total.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        total = quantidade * preco + custos;
+        prefixo = (document.getElementById("moedaInvestimento")?.value || "USD") === "EUR" ? "€ " : "US$ ";
     } else if (["Renda Fixa", "CDB", "LCI/LCA", "Fundos"].includes(categoria)) {
         total = Number(document.getElementById("valorAplicado")?.value) || 0;
         prefixo = "R$ ";
@@ -3600,8 +3254,7 @@ function atualizarTotalLancamento() {
         total += custos;
     }
 
-    totalEl.textContent = prefixo + total.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    if (categoria === "Tesouro Direto") atualizarResumoTesouro();
+    totalEl.textContent = prefixo + total.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 8 });
 }
 
 function configurarOperacaoLancamento() {
@@ -3616,66 +3269,33 @@ function configurarOperacaoLancamento() {
         });
     });
 
-    ["quantidade", "precoCompraEdicao", "custosOperacao", "quantidadeTesouro", "puCompraTesouro", "puAtualTesouro", "valorAplicado", "precoCompraMoeda", "moedaInvestimento", "categoriaInvestimento", "tipoTesouro", "vencimentoTesouro"].forEach(id => {
-        document.getElementById(id)?.addEventListener("input", () => {
-            const categoriaAtual = document.getElementById("categoriaInvestimento")?.value || "";
-            if (categoriaAtual === "Tesouro Direto") {
-                if (id === "quantidade") {
-                    const qtd = document.getElementById("quantidadeTesouro");
-                    if (qtd) qtd.value = document.getElementById("quantidade")?.value || "0.01";
-                }
-                if (id === "precoCompraEdicao") {
-                    const pu = document.getElementById("puCompraTesouro");
-                    const atual = document.getElementById("puAtualTesouro");
-                    const valor = document.getElementById("precoCompraEdicao")?.value || "";
-                    if (pu) pu.value = valor;
-                    if (atual && (!Number(atual.value) || Number(atual.value) <= 0)) atual.value = valor;
-                }
-            }
-            atualizarTotalLancamento();
-            atualizarPreviewDolar();
-            if (["quantidadeTesouro", "puCompraTesouro", "puAtualTesouro", "quantidade", "precoCompraEdicao"].includes(id)) atualizarResumoTesouro();
-        });
+    ["quantidade", "precoCompraEdicao", "custosOperacao", "quantidadeTesouro", "puCompraTesouro", "valorAplicado", "precoCompraMoeda", "moedaInvestimento", "categoriaInvestimento"].forEach(id => {
+        document.getElementById(id)?.addEventListener("input", atualizarTotalLancamento);
         document.getElementById(id)?.addEventListener("change", () => {
-            if (id === "categoriaInvestimento") {
-                limparCamposAoTrocarCategoria();
-            }
-            if (id === "tipoTesouro") {
-                atualizarVencimentosTesouro(false);
-            }
-            if (id === "vencimentoTesouro") {
-                const hidden = document.getElementById("vencimento");
-                if (hidden) hidden.value = document.getElementById("vencimentoTesouro")?.value || "";
-            }
-            const categoriaAtual = document.getElementById("categoriaInvestimento")?.value || "";
-            if (categoriaAtual === "Tesouro Direto") {
-                if (id === "quantidade") {
-                    const qtd = document.getElementById("quantidadeTesouro");
-                    if (qtd) qtd.value = document.getElementById("quantidade")?.value || "0.01";
-                }
-                if (id === "precoCompraEdicao") {
-                    const pu = document.getElementById("puCompraTesouro");
-                    const atual = document.getElementById("puAtualTesouro");
-                    const valor = document.getElementById("precoCompraEdicao")?.value || "";
-                    if (pu) pu.value = valor;
-                    if (atual && (!Number(atual.value) || Number(atual.value) <= 0)) atual.value = valor;
-                }
-            }
             atualizarCamposPorCategoria();
             atualizarTotalLancamento();
-            atualizarPreviewDolar();
         });
     });
 }
 
 configurarOperacaoLancamento();
 
+// Garante que o total seja recalculado também quando os campos
+// forem preenchidos/alterados por código após a seleção do ativo.
+document.addEventListener("input", (event) => {
+    if (["quantidade", "precoCompraEdicao", "custosOperacao"].includes(event.target?.id)) {
+        atualizarTotalLancamento();
+    }
+});
+
 // ============================================================
 // CATEGORIA - CAMPOS DINÂMICOS
 // ============================================================
 
-// A troca de categoria é tratada em configurarOperacaoLancamento(),
-// limpando os dados do ativo anterior antes de atualizar os campos.
+const categoriaInvestimentoInput = document.getElementById("categoriaInvestimento");
+if (categoriaInvestimentoInput) {
+    categoriaInvestimentoInput.addEventListener("change", atualizarCamposPorCategoria);
+}
 
 // ============================================================
 // BOTÃO ABRIR
@@ -3840,44 +3460,7 @@ const atualizarCotacoes =
 
 
 // ============================================================
-// BOTÃO ADICIONAR INVESTIMENTO — CABEÇALHO DA LISTA
-// ============================================================
-
-function criarBotaoAdicionarNoCabecalho() {
-
-    const refresh = document.getElementById("atualizarCotacoes");
-
-    if (!refresh || document.getElementById("adicionarInvestimentoCabecalho")) {
-        return;
-    }
-
-    const botao = document.createElement("button");
-
-    botao.type = "button";
-    botao.id = "adicionarInvestimentoCabecalho";
-    botao.className = "btn-add-investment-header";
-    botao.title = "Adicionar investimento";
-    botao.setAttribute("aria-label", "Adicionar investimento");
-    botao.innerHTML = `
-        <i class="fa-solid fa-plus"></i>
-        <span>Adicionar investimento</span>
-    `;
-
-    botao.addEventListener("click", () => {
-        abrirModalInvestimento();
-    });
-
-    const pai = refresh.parentElement;
-
-    if (!pai) return;
-
-    // Mantém o botão de atualizar ao lado do novo botão.
-    pai.classList.add("investment-header-actions");
-    pai.insertBefore(botao, refresh);
-}
-
-criarBotaoAdicionarNoCabecalho();
-
+// Botão de adicionar investimento: usa o botão original do HTML.
 
 if (atualizarCotacoes) {
 
@@ -4521,29 +4104,6 @@ const tickerSuggestions =
         "tickerSuggestions"
     );
 
-const ATIVOS_INTERNACIONAIS_AUTOCOMPLETE = [
-    { ticker: "AAPL", nome: "Apple Inc.", tipo: "Stock" },
-    { ticker: "MSFT", nome: "Microsoft Corporation", tipo: "Stock" },
-    { ticker: "AMZN", nome: "Amazon.com Inc.", tipo: "Stock" },
-    { ticker: "GOOGL", nome: "Alphabet Inc.", tipo: "Stock" },
-    { ticker: "META", nome: "Meta Platforms Inc.", tipo: "Stock" },
-    { ticker: "NVDA", nome: "NVIDIA Corporation", tipo: "Stock" },
-    { ticker: "TSLA", nome: "Tesla Inc.", tipo: "Stock" },
-    { ticker: "JPM", nome: "JPMorgan Chase & Co.", tipo: "Stock" },
-    { ticker: "KO", nome: "The Coca-Cola Company", tipo: "Stock" },
-    { ticker: "JNJ", nome: "Johnson & Johnson", tipo: "Stock" },
-    { ticker: "IVV", nome: "iShares Core S&P 500 ETF", tipo: "ETF Internacional" },
-    { ticker: "VOO", nome: "Vanguard S&P 500 ETF", tipo: "ETF Internacional" },
-    { ticker: "QQQ", nome: "Invesco QQQ Trust", tipo: "ETF Internacional" },
-    { ticker: "SCHD", nome: "Schwab U.S. Dividend Equity ETF", tipo: "ETF Internacional" },
-    { ticker: "TFLO", nome: "iShares Treasury Floating Rate Bond ETF", tipo: "ETF Internacional" },
-    { ticker: "VNQ", nome: "Vanguard Real Estate ETF", tipo: "ETF Internacional" },
-    { ticker: "O", nome: "Realty Income Corporation", tipo: "REIT" },
-    { ticker: "PLD", nome: "Prologis Inc.", tipo: "REIT" },
-    { ticker: "AMT", nome: "American Tower Corporation", tipo: "REIT" },
-    { ticker: "VICI", nome: "VICI Properties Inc.", tipo: "REIT" }
-];
-
 
 // ============================================================
 // ESCAPAR HTML
@@ -4776,80 +4336,6 @@ function esconderAutocomplete() {
 // RENDERIZAR SUGESTÕES
 // ============================================================
 
-function buscarSugestoesInternacionais(termo) {
-    const busca = String(termo || "").trim().toUpperCase();
-    if (!busca) return [];
-    return ATIVOS_INTERNACIONAIS_AUTOCOMPLETE.filter((ativo) =>
-        ativo.ticker.includes(busca) || ativo.nome.toUpperCase().includes(busca)
-    ).slice(0, 10);
-}
-
-function renderizarSugestoesInternacionais(ativos) {
-    if (!tickerSuggestions) return;
-    if (!ativos.length) { esconderAutocomplete(); return; }
-    tickerSuggestions.innerHTML = ativos.map((ativo) => `
-        <button type="button" class="ticker-suggestion" data-ticker="${escaparHTML(ativo.ticker)}">
-            <div class="ticker-suggestion-icon ticker-suggestion-logo"><span>${escaparHTML(ativo.ticker.slice(0, 2))}</span></div>
-            <div class="ticker-suggestion-info">
-                <span class="ticker-suggestion-symbol">${escaparHTML(ativo.ticker)}</span>
-                <span class="ticker-suggestion-name">${escaparHTML(ativo.nome)}</span>
-            </div>
-            <span class="ticker-suggestion-type">${escaparHTML(ativo.tipo)}</span>
-        </button>
-    `).join("");
-    tickerSuggestions.classList.add("active");
-}
-
-function buscarSugestoesTesouro(termo = "") {
-    const busca = String(termo || "").trim().toUpperCase();
-    const resultados = [];
-
-    Object.entries(VENCIMENTOS_TESOURO).forEach(([tipo, vencimentos]) => {
-        vencimentos.forEach(([ano, data]) => {
-            const nome = `${nomeTipoTesouro(tipo)} ${ano}`;
-            const textoBusca = `${nome} ${tipo} ${ano} ${formatarDataTesouro(data)}`.toUpperCase();
-            if (!busca || textoBusca.includes(busca)) {
-                resultados.push({
-                    ticker: `TD-${tipo.toUpperCase().replace(/[^A-Z0-9]+/g, "-")}-${ano}`,
-                    nome,
-                    tipo,
-                    vencimento: data,
-                    ano
-                });
-            }
-        });
-    });
-
-    return resultados
-        .sort((a, b) => String(a.vencimento).localeCompare(String(b.vencimento)))
-        .slice(0, 50);
-}
-
-function renderizarSugestoesTesouro(ativos) {
-    if (!tickerSuggestions) return;
-    if (!ativos.length) {
-        tickerSuggestions.innerHTML = `<div class="ticker-suggestions-empty">Nenhum título do Tesouro encontrado.</div>`;
-        tickerSuggestions.classList.add("active");
-        return;
-    }
-
-    tickerSuggestions.innerHTML = ativos.map((ativo) => `
-        <button type="button" class="ticker-suggestion"
-            data-ticker="${escaparHTML(ativo.ticker)}"
-            data-tesouro-tipo="${escaparHTML(ativo.tipo)}"
-            data-vencimento="${escaparHTML(ativo.vencimento)}"
-            data-tesouro-nome="${escaparHTML(ativo.nome)}">
-            <div class="ticker-suggestion-icon ticker-suggestion-logo"><span>TD</span></div>
-            <div class="ticker-suggestion-info">
-                <span class="ticker-suggestion-symbol">${escaparHTML(ativo.nome)}</span>
-                <span class="ticker-suggestion-name">Vencimento: ${escaparHTML(formatarDataTesouro(ativo.vencimento))}</span>
-            </div>
-            <span class="ticker-suggestion-type">Tesouro</span>
-        </button>
-    `).join("");
-    tickerSuggestions.classList.add("active");
-}
-
 function renderizarSugestoes(
     ativos
 ) {
@@ -4954,6 +4440,7 @@ function renderizarSugestoes(
                             type="button"
                             class="ticker-suggestion"
                             data-ticker="${ticker}"
+                            data-nome="${nome}"
                         >
 
                             <div
@@ -5080,106 +4567,35 @@ async function selecionarAtivo(
     }
 
 
-    ativoSelecionado = ativo;
+    // A seleção manual sempre vence o texto que estava sendo digitado.
+    // Incrementamos o ID antes da nova consulta para invalidar qualquer
+    // resposta pendente do termo anterior (ex.: VALE).
+    ++cotacaoRequestId;
+    ativoSelecionado = {
+        ...ativo,
+        ticker: String(ativo.ticker || "").trim().toUpperCase()
+    };
 
-    const categoriaAtual = document.getElementById("categoriaInvestimento")?.value || "";
-    const ehTesouro = categoriaAtual === "Tesouro Direto";
+    tickerAutocompleteInput.value =
+        ativoSelecionado.ticker;
 
-    if (ehTesouro && ativo.tipoTesouro && ativo.vencimento) {
-        const tipoTesouro = document.getElementById("tipoTesouro");
-        const vencimentoTesouro = document.getElementById("vencimentoTesouro");
-        const vencimento = document.getElementById("vencimento");
-        const nome = document.getElementById("nomeInvestimento");
-        const quantidade = document.getElementById("quantidade");
-        const precoCompra = document.getElementById("precoCompraEdicao");
-        const puCompra = document.getElementById("puCompraTesouro");
-        const puAtual = document.getElementById("puAtualTesouro");
-        const taxa = document.getElementById("taxaTesouro");
+    // O card da direita deve mostrar o TICKER selecionado (ex.: VALE3),
+    // e não apenas o nome comercial do ativo (ex.: VALE).
+    const previewAssetName = document.getElementById("previewAssetName");
+    const previewAssetSub = document.getElementById("previewAssetSub");
+    if (previewAssetName) previewAssetName.textContent = String(ativo.ticker || "").toUpperCase();
+    if (previewAssetSub) previewAssetSub.textContent = ativo.nome ? String(ativo.nome) : "Ativo selecionado";
 
-        if (tipoTesouro) tipoTesouro.value = ativo.tipoTesouro;
-        atualizarVencimentosTesouro(false);
-        if (vencimentoTesouro) vencimentoTesouro.value = ativo.vencimento;
-        if (vencimento) vencimento.value = ativo.vencimento;
-        if (nome) nome.value = ativo.nome || `${nomeTipoTesouro(ativo.tipoTesouro)} ${ativo.vencimento.slice(0, 4)}`;
-
-        tickerAutocompleteInput.value = ativo.nome || `Tesouro ${ativo.tipoTesouro} ${ativo.vencimento.slice(0, 4)}`;
-        tickerAutocompleteInput.readOnly = false;
-
-        if (quantidade) {
-            const atual = Number(String(quantidade.value || "").replace(",", "."));
-            if (!Number.isFinite(atual) || atual <= 0) quantidade.value = "0.01";
-            quantidade.min = "0.01";
-            quantidade.step = "0.01";
-        }
-
-        // A tela continua usando exatamente os campos compactos do modal:
-        // Tipo de ativo | Ativo | Data | Quantidade | Preço | Custos.
-        // Os campos avançados do Tesouro ficam ocultos, mas continuam sendo
-        // preenchidos para preservar todas as funcionalidades do cadastro.
-        const precoExistente = Number(precoCompra?.value);
-        if (Number.isFinite(precoExistente) && precoExistente > 0) {
-            if (puCompra) puCompra.value = precoExistente;
-            if (puAtual && (!Number(puAtual.value) || Number(puAtual.value) <= 0)) puAtual.value = precoExistente;
-        }
-
-        // Busca o PU e a taxa atuais. Se a fonte estiver indisponível, o usuário
-        // ainda pode informar o preço manualmente, sem perder o cadastro.
-        const cotacaoTesouro = await buscarCotacaoTesouroAoVivo(
-            ativo.tipoTesouro,
-            ativo.ano || String(ativo.vencimento || "").slice(0, 4),
-            ativo.vencimento
-        );
-        if (cotacaoTesouro) {
-            if (cotacaoTesouro.preco > 0) {
-                if (precoCompra) precoCompra.value = cotacaoTesouro.preco;
-                if (puCompra) puCompra.value = cotacaoTesouro.preco;
-            }
-            if (puAtual && cotacaoTesouro.preco > 0) puAtual.value = cotacaoTesouro.preco;
-            if (taxa && Number.isFinite(cotacaoTesouro.taxa)) taxa.value = cotacaoTesouro.taxa.toFixed(4);
-        }
-
-        esconderAutocomplete();
-        atualizarTotalLancamento();
-        atualizarResumoTesouro();
-        return;
-    }
-
-    tickerAutocompleteInput.value = ativo.ticker;
-    tickerAutocompleteInput.readOnly = false;
     esconderAutocomplete();
+
 
     // ========================================================
     // AGORA CONSULTA O PREÇO
     // ========================================================
 
     try {
-        const ehInternacional = ["Stocks", "ETFs Internacionais", "REITs", "Fundos em Dólar"].includes(categoriaAtual);
 
-        const cotacao = await buscarCotacao(ativo.ticker);
-        if (!cotacao) return;
-        cotacoes[cotacao.ticker] = cotacao;
-
-        // Todo ativo selecionado começa com 1 unidade/cota.
-        const quantidade = document.getElementById("quantidade");
-        if (quantidade) {
-            const atual = Number(String(quantidade.value || "").replace(",", "."));
-            if (!Number.isFinite(atual) || atual <= 0) quantidade.value = "1";
-        }
-
-        const preco = Number(cotacao.preco) || 0;
-
-        if (ehInternacional) {
-            const compra = document.getElementById("precoCompraMoeda");
-            const atual = document.getElementById("precoAtualMoeda");
-            if (compra && preco > 0) compra.value = preco;
-            if (atual && preco > 0) atual.value = preco;
-        } else {
-            const precoCompra = document.getElementById("precoCompraEdicao");
-            if (precoCompra && preco > 0) precoCompra.value = preco;
-        }
-
-        atualizarTotalLancamento();
-        atualizarPreviewDolar();
+        await atualizarPreviewCotacao();
 
     }
     catch (erro) {
@@ -5228,15 +4644,13 @@ if (tickerSuggestions) {
             }
 
 
-            const ehTesouro = document.getElementById("categoriaInvestimento")?.value === "Tesouro Direto";
-            selecionarAtivo(ehTesouro
-                ? {
-                    ticker,
-                    nome: botao.dataset.tesouroNome || botao.textContent.trim(),
-                    tipoTesouro: botao.dataset.tesouroTipo || "Selic",
-                    vencimento: botao.dataset.vencimento || ""
-                }
-                : { ticker });
+            selecionarAtivo({
+
+                ticker: ticker,
+                nome: botao.dataset.nome || ticker,
+                tipo: botao.dataset.tipo || ""
+
+            });
 
         }
     );
@@ -5258,74 +4672,49 @@ if (tickerAutocompleteInput) {
                 tickerAutocompleteInput.value
                     .trim();
 
-            // Ao informar um ativo, a quantidade inicial deve ser 1.
-            // Assim que a cotação for encontrada, o valor total já é calculado.
-            const quantidadeAtivo = document.getElementById("quantidade");
-            if (termo && quantidadeAtivo) {
-                const valorQuantidade = Number(String(quantidadeAtivo.value || "").replace(",", "."));
-                if (!Number.isFinite(valorQuantidade) || valorQuantidade <= 0) {
-                    quantidadeAtivo.value = "1";
-                }
-            }
 
-            ativoSelecionado = null;
+            ativoSelecionado =
+                null;
 
-            clearTimeout(autocompleteTimeout);
 
-            const categoriaAtual =
-                document.getElementById("categoriaInvestimento")?.value || "";
+            clearTimeout(
+                autocompleteTimeout
+            );
 
-            const ehInternacional = [
-                "Stocks",
-                "ETFs Internacionais",
-                "REITs",
-                "Fundos em Dólar"
-            ].includes(categoriaAtual);
 
             if (!termo) {
+
                 esconderAutocomplete();
+
                 return;
+
             }
 
-            // Tesouro Direto usa uma lista local de títulos e vencimentos;
-            // não consulta a BRAPI como ações/FIIs/ETFs.
-            if (categoriaAtual === "Tesouro Direto") {
-                renderizarSugestoesTesouro(buscarSugestoesTesouro(termo));
-                return;
-            }
-
-            // Para ativos internacionais, mostramos opções enquanto o usuário digita.
-            // A cotação só é consultada quando o ativo é selecionado.
-            if (ehInternacional) {
-                renderizarSugestoesInternacionais(buscarSugestoesInternacionais(termo));
-                return;
-            }
 
             mostrarAutocompleteLoading();
 
-            autocompleteTimeout = setTimeout(async () => {
-                const ativos = await buscarAtivos(termo);
-                renderizarSugestoes(ativos);
-            }, 300);
+
+            autocompleteTimeout =
+                setTimeout(
+                    async () => {
+
+                        const ativos =
+                            await buscarAtivos(
+                                termo
+                            );
+
+
+                        renderizarSugestoes(
+                            ativos
+                        );
+
+                    },
+                    300
+                );
+
         }
     );
 
-}
-
-
-// Evita exibir casas desnecessárias em quantidades fracionadas.
-if (tickerAutocompleteInput) {
-    const quantidadeInternacional = document.getElementById("quantidade");
-    if (quantidadeInternacional) {
-        quantidadeInternacional.addEventListener("blur", () => {
-            const categoria = document.getElementById("categoriaInvestimento")?.value || "";
-            const ehInternacional = ["Stocks", "ETFs Internacionais", "REITs", "Fundos em Dólar"].includes(categoria);
-            if (!ehInternacional) return;
-            const valor = Number(quantidadeInternacional.value);
-            if (!Number.isFinite(valor) || valor <= 0) return;
-            quantidadeInternacional.value = valor.toFixed(4).replace(/\.?0+$/, "");
-        });
-    }
 }
 
 
@@ -5339,30 +4728,10 @@ if (tickerAutocompleteInput) {
         "focus",
         async () => {
 
-            const categoriaAtual =
-                document.getElementById("categoriaInvestimento")?.value || "";
-            const ehInternacional = [
-                "Stocks",
-                "ETFs Internacionais",
-                "REITs",
-                "Fundos em Dólar"
-            ].includes(categoriaAtual);
-
-            if (categoriaAtual === "Tesouro Direto") {
-                const termo = tickerAutocompleteInput.value.trim();
-                renderizarSugestoesTesouro(buscarSugestoesTesouro(termo));
-                return;
-            }
-
-            if (ehInternacional) {
-                const termo = tickerAutocompleteInput.value.trim();
-                if (termo) renderizarSugestoesInternacionais(buscarSugestoesInternacionais(termo));
-                return;
-            }
-
             const termo =
                 tickerAutocompleteInput.value
                     .trim();
+
 
             if (!termo) {
 
